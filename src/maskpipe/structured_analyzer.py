@@ -23,7 +23,7 @@ from .entity_mapper import (
     HF_NER_MAPPER,
     OPENMED_MAPPER,
 )
-from .span_filter import hierarchical_merge_filter
+from .spans_filter import DEFAULT_HIERARCHY, HierarchicalMergeFilter
 
 NON_PII_LABEL = "NON_PII"
 DEFAULT_RANDOM_STATE = 123
@@ -53,7 +53,7 @@ class StructuredAnalyzer:
         *,
         label_mapping: Optional[Dict[str, str]] = None,
         spans_key: str = SPANS_KEY,
-        spans_filter: SpansFilterFunc = hierarchical_merge_filter,
+        spans_filter: SpansFilterFunc = HierarchicalMergeFilter(hierarchy=DEFAULT_HIERARCHY),
         default_score: float = 0.6,
     ):
         """

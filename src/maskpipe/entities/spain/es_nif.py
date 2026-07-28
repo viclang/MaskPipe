@@ -27,7 +27,7 @@ _CONTEXT_PATTERNS: list[ContextPattern] = [
 # BEGIN GENERATED: validator
 def _validator(span: Span) -> bool:
     pattern_text = span.text
-    pattern_text = sanitize_value(pattern_text, [('-', ''), (' ', '')])
+    pattern_text = sanitize_value(pattern_text, [('-', ''), (' ', '')]).upper()
     letter = pattern_text[-1]
     number = int(''.join(filter(str.isdigit, pattern_text)))
     letters = 'TRWAGMYFPDXBNJZSQVHLCKE'

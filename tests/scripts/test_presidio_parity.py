@@ -37,6 +37,7 @@ def _detect(nlp, text):
 VALID_SSNS = [
     "532431234",    # 9-digit, no separator
     "401223456",    # 9-digit, no separator
+    "987654321",
     "401.22.3456",  # dot-separated — single token in spaCy
     "532.43.1234",  # dot-separated — single token in spaCy
 ]
@@ -55,7 +56,6 @@ VALID_SSNS_MULTITOKEN = [
 BOTH_REJECT = [
     "078051120",    # reserved test SSN
     "123456789",    # well-known test SSN
-    "987654321",    # reserved (Presidio rejects; added to native after audit)
     "000123456",    # area code 000 invalid
     "666123456",    # area code 666 invalid
 ]

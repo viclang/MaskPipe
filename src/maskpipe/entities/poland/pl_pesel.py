@@ -20,11 +20,13 @@ _CONTEXT_PATTERNS: list[ContextPattern] = [
 # BEGIN GENERATED: validator
 def _validator(span: Span) -> bool:
     pattern_text = span.text
+    if len(pattern_text) != 11 or not pattern_text.isdigit():
+        return False
     digits = [int(digit) for digit in pattern_text]
     weights = [1, 3, 7, 9, 1, 3, 7, 9, 1, 3]
-    checksum = sum((digit * weight for digit, weight in zip(digits[:10], weights)))
-    checksum %= 10
-    return checksum == digits[10]
+    weighted_sum = sum((d * w for d, w in zip(digits[:10], weights)))
+    check_digit = (10 - weighted_sum % 10) % 10
+    return check_digit == digits[10]
 # END GENERATED: validator
 
 PL_PESEL = Entity(

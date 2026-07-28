@@ -2,7 +2,7 @@
 
 When extracting entities in `_process_doc`, the score for each entity is read from `ent._.score` if the spaCy `score` extension is registered. If the extension is absent, `self.default_score` is used instead.
 
-Not all spaCy pipelines register a `score` extension. Rule-based recognisers (e.g. the built-in `Recognizer` component) attach scores via the extension; plain NER models from spaCy or HuggingFace do not. Without a fallback, unscored entities would require special-casing at every call site or a mandatory pre-processing step.
+Not all spaCy pipelines register a `score` extension. Rule-based recognizers (e.g. the built-in `Recognizer` component) attach scores via the extension; plain NER models from spaCy or HuggingFace do not. Without a fallback, unscored entities would require special-casing at every call site or a mandatory pre-processing step.
 
 `default_score` is configurable on `StructuredAnalyzer` (default `0.6`) so that callers can tune the assumed confidence for their pipeline. A hardcoded fallback (e.g. `1.0`) would overstate confidence for rule-based matches that were never validated; `0.0` would suppress those entities from the `coverage × average_score` ranking entirely.
 

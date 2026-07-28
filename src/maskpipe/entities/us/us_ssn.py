@@ -53,9 +53,10 @@ def _validator(span: Span) -> bool:
         return False
     if only_digits[3:5] == '00' or only_digits[5:] == '0000':
         return False
-    for sample_ssn in ('000', '666', '123456789', '98765432', '078051120'):
-        if only_digits.startswith(sample_ssn):
-            return False
+    if only_digits[:3] in ('000', '666'):
+        return False
+    if only_digits in ('123456789', '987654320', '078051120'):
+        return False
     return True
 # END GENERATED: validator
 

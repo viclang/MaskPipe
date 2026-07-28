@@ -6,7 +6,7 @@ from spacy.pipeline import Pipe
 from spacy.tokens import Doc, Span
 
 from .constants import SPANS_KEY
-from .span_filter import DEFAULT_HIERARCHY, hierarchical_merge_filter
+from .spans_filter import DEFAULT_HIERARCHY, HierarchicalMergeFilter
 
 SpansFilterFunc = Callable[[Iterable[Span]], Iterable[Span]]
 
@@ -28,7 +28,7 @@ class ConflictResolver(Pipe):
         nlp: Optional[Language] = None,
         name: str = "conflict_resolver",
         spans_key: str = SPANS_KEY,
-        spans_filter: SpansFilterFunc = hierarchical_merge_filter,
+        spans_filter: SpansFilterFunc = HierarchicalMergeFilter(hierarchy=DEFAULT_HIERARCHY),
         threshold: float = 0.5
     ):
         """
@@ -37,8 +37,8 @@ class ConflictResolver(Pipe):
             name: Component name registered in the pipeline.
             spans_key: Key under ``doc.spans`` to read candidate spans from.
             spans_filter: Callable that resolves overlapping spans. Defaults to
-                :func:`hierarchical_merge_filter`, which keeps the longest span
-                per overlap group.
+                :class:`HierarchicalMergeFilter`, which resolves conflicts by
+                score then length, and merges adjacent same-group spans into one.
             threshold: Minimum ``span._.score`` a span must have to survive
                 into ``doc.ents``. Spans below this value are dropped.
         """

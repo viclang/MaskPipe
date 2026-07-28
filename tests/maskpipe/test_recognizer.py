@@ -1,10 +1,11 @@
 from spacy.lang.nl import Dutch
+from maskpipe import Recognizer
 
 def test_pattern_without_score_gets_default_score():
     nlp = Dutch()
     default_score = 0.8
     pattern_score = 0.9
-    recognizer = nlp.add_pipe("recognizer", config={ "default_score": default_score })
+    recognizer = Recognizer(nlp, default_score=default_score)
     recognizer.add_patterns([
         { "label": "persoon", "pattern": "Anna de Vries" },
         { "label": "organisatie", "pattern": "Acme Corp.", "score": pattern_score },
@@ -17,7 +18,7 @@ def test_pattern_without_score_gets_default_score():
 
 def test_add_pattern_without_label_raises_error():
     nlp = Dutch()
-    recognizer = nlp.add_pipe("recognizer")
+    recognizer = Recognizer(nlp)
 
     try:
         recognizer.add_patterns([
@@ -29,7 +30,7 @@ def test_add_pattern_without_label_raises_error():
 
 def test_add_pattern_without_pattern_raises_error():
     nlp = Dutch()
-    recognizer = nlp.add_pipe("recognizer")
+    recognizer = Recognizer(nlp)
 
     try:
         recognizer.add_patterns([
@@ -41,7 +42,7 @@ def test_add_pattern_without_pattern_raises_error():
 
 def test_add_pattern_with_id():
     nlp = Dutch()
-    recognizer = nlp.add_pipe("recognizer")
+    recognizer = Recognizer(nlp)
 
     recognizer.add_patterns([
         { "label": "persoon", "pattern": "Anna de Vries", "id": "anna" },
@@ -55,7 +56,7 @@ def test_recognizer_writes_to_spans_conflict_resolver_promotes_to_ents():
     nlp = Dutch()
     pattern = "Anna de Vries"
     label = "persoon"
-    recognizer = nlp.add_pipe("recognizer")
+    recognizer = Recognizer(nlp)
     nlp.add_pipe("conflict_resolver")
     recognizer.add_patterns([{"label": label, "pattern": pattern}])
 
@@ -68,7 +69,7 @@ def test_recognizer_writes_to_spans_conflict_resolver_promotes_to_ents():
 
 def test_limit_to_max_score():
     nlp = Dutch()
-    recognizer = nlp.add_pipe("recognizer")
+    recognizer = Recognizer(nlp)
     recognizer.add_patterns([
         { "label": "persoon", "pattern": "Anna de Vries", "score": 2.0 },
     ])
@@ -79,7 +80,7 @@ def test_limit_to_max_score():
 
 def test_no_duplicate_spans():
     nlp = Dutch()
-    recognizer = nlp.add_pipe("recognizer")
+    recognizer = Recognizer(nlp)
     recognizer.add_patterns([
         { "label": "persoon", "pattern": "Anna de Vries", "score": 0.9 },
         { "label": "persoon", "pattern": "Anna de Vries", "score": 0.8 },

@@ -16,7 +16,7 @@ from spacy.tokens import Doc, Span
 from spacy.util import SimpleFrozenList, ensure_path
 
 from .constants import SPANS_KEY
-from .span_filter import DEFAULT_HIERARCHY, hierarchical_merge_filter
+from .spans_filter import DEFAULT_HIERARCHY, HierarchicalMergeFilter
 from .util import read_pickle, write_pickle
 
 NoArgReplacement = Callable[[], str]
@@ -46,7 +46,7 @@ class Anonymizer(Pipe):
         nlp: Language,
         name: str = "anonymizer",
         spans_key: str = SPANS_KEY,
-        spans_filter: SpansFilterFunc = hierarchical_merge_filter,
+        spans_filter: SpansFilterFunc = HierarchicalMergeFilter(hierarchy=DEFAULT_HIERARCHY),
     ):
         """
         Args:

@@ -35,7 +35,7 @@ def _validator(span: Span) -> bool:
     for i in range(8):
         sum_product += acn_list[i] * weight[i]
     remainder = sum_product % 10
-    complement = 10 - remainder
+    complement = (10 - remainder) % 10
     return complement == acn_list[-1]
 # END GENERATED: validator
 

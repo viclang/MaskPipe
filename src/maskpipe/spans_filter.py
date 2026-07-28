@@ -24,7 +24,7 @@ class HierarchicalMergeFilter:
     But hierarchy is carried as object state, not as a call parameter.
     """
 
-    hierarchy: Dict[str, List[str]]
+    hierarchy: Dict[str, List[str]] = DEFAULT_HIERARCHY
 
     def __call__(
         self, *spans: Iterable[Span]
@@ -122,4 +122,3 @@ def make_hierarchical_merge_filter(
 ) -> HierarchicalMergeFilter:
     return HierarchicalMergeFilter(hierarchy=hierarchy)
 
-hierarchical_merge_filter = HierarchicalMergeFilter(hierarchy=DEFAULT_HIERARCHY)

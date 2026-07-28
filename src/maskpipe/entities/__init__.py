@@ -12,6 +12,12 @@ from . import singapore
 from . import spain
 from . import thai
 from . import uk
+from . import canada
+from . import germany
+from . import philippines
+from . import south_africa
+from . import sweden
+from . import turkey
 from .credit_card import CREDIT_CARD
 from .crypto import CRYPTO
 from .date import DATE
@@ -52,4 +58,10 @@ __all__ = [
     "thai",
     "uk",
     "us",
+    "canada",
+    "germany",
+    "philippines",
+    "south_africa",
+    "sweden",
+    "turkey",
 ]

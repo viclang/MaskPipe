@@ -1,6 +1,6 @@
 from spacy.tokens import Doc, Span
 
-from . import span_filter
+from .spans_filter import DEFAULT_HIERARCHY, HierarchicalMergeFilter, make_hierarchical_merge_filter
 from .anonymizer import Anonymizer
 from .conflict_resolver import ConflictResolver
 from .context_enhancer import ContextEnhancer
@@ -35,7 +35,9 @@ if not Span.has_extension("replacement"):
     Span.set_extension("replacement", default=None)
 
 __all__ = [
-    "span_filter",
+    "DEFAULT_HIERARCHY",
+    "HierarchicalMergeFilter",
+    "make_hierarchical_merge_filter",
     "Anonymizer",
     "ConflictResolver",
     "ContextEnhancer",

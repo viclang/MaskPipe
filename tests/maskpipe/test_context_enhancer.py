@@ -25,7 +25,7 @@ def test_no_patterns_added():
     doc.ents = [span(doc, 2, 4, "email", score=0.5)]
     original_score = doc.ents[0]._.score
     
-    context_enhancer = nlp.add_pipe("context_enhancer")
+    context_enhancer = ContextEnhancer(nlp)
     
     result = context_enhancer(doc)
     
@@ -41,7 +41,7 @@ def test_skip_already_enhanced_spans():
     s._.context = ["existing"]
     doc.ents = [s]
     
-    context_enhancer = nlp.add_pipe("context_enhancer")
+    context_enhancer = ContextEnhancer(nlp)
     context_enhancer.add_patterns([
         {"label": "email", "pattern": [{"LOWER": "geldig"}]}
     ])
@@ -59,7 +59,7 @@ def test_wrong_label_no_processing():
     doc.ents = [span(doc, 2, 4, "email", score=0.5)]
     original_score = doc.ents[0]._.score
     
-    context_enhancer = nlp.add_pipe("context_enhancer")
+    context_enhancer = ContextEnhancer(nlp)
     context_enhancer.add_patterns([
         {"label": "telefoon", "pattern": [{"LOWER": "geldig"}]}  # Different label
     ])
@@ -76,7 +76,7 @@ def test_token_pattern_with_lower_attribute():
     doc = nlp("De email contact@example.com is GELDIG")
     doc.ents = [span(doc, 2, 4, "email", score=0.5)]
     
-    context_enhancer = nlp.add_pipe("context_enhancer")
+    context_enhancer = ContextEnhancer(nlp)
     context_enhancer.add_patterns([
         {"label": "email", "pattern": [{"LOWER": "geldig"}]}
     ])
@@ -93,7 +93,7 @@ def test_context_window_before_span():
     doc = nlp("Contact email contact@example.com nu")
     doc.ents = [span(doc, 2, 4, "email", score=0.5)]
     
-    context_enhancer = nlp.add_pipe("context_enhancer", config={"context_window": (2, 1)})
+    context_enhancer = ContextEnhancer(nlp, context_window=(2, 1))
     context_enhancer.add_patterns([
         {"label": "email", "pattern": [{"LOWER": "contact"}]}
     ])
@@ -109,7 +109,7 @@ def test_context_window_after_span():
     doc = nlp("De email contact@example.com is geldig")
     doc.ents = [span(doc, 2, 4, "email", score=0.5)]
     
-    context_enhancer = nlp.add_pipe("context_enhancer", config={"context_window": (0, 3)})
+    context_enhancer = ContextEnhancer(nlp, context_window=(0, 3))
     context_enhancer.add_patterns([
         {"label": "email", "pattern": [{"LOWER": "geldig"}]}
     ])
@@ -127,7 +127,7 @@ def test_context_window_too_narrow():
     original_score = doc.ents[0]._.score
     
     # Narrow window: only 1 token before and after
-    context_enhancer = nlp.add_pipe("context_enhancer", config={"context_window": (1, 1)})
+    context_enhancer = ContextEnhancer(nlp, context_window=(1, 1))
     context_enhancer.add_patterns([
         {"label": "email", "pattern": [{"LOWER": "gevalideerd"}]}
     ])
@@ -147,7 +147,7 @@ def test_multiple_patterns_different_labels():
     phone_span = span(doc, 3, 5, "phone", score=0.5)
     doc.ents = [email_span, phone_span]
     
-    context_enhancer = nlp.add_pipe("context_enhancer")
+    context_enhancer = ContextEnhancer(nlp)
     context_enhancer.add_patterns([
         {"label": "email", "pattern": [{"LOWER": "contact"}]},
         {"label": "phone", "pattern": [{"LOWER": "telefoon"}]}
@@ -165,7 +165,7 @@ def test_default_score_capped_at_one():
     doc = nlp("Email contact@example.com is geldig")
     doc.ents = [span(doc, 1, 3, "email", score=0.8)]
     
-    context_enhancer = nlp.add_pipe("context_enhancer", config={"default_score": 0.5})
+    context_enhancer = ContextEnhancer(nlp, default_score=0.5)
     context_enhancer.add_patterns([
         {"label": "email", "pattern": [{"LOWER": "geldig"}]}
     ])
@@ -181,7 +181,7 @@ def test_empty_document():
     nlp = Dutch()
     doc = nlp("")
     
-    context_enhancer = nlp.add_pipe("context_enhancer")
+    context_enhancer = ContextEnhancer(nlp)
     context_enhancer.add_patterns([
         {"label": "email", "pattern": [{"LOWER": "test"}]}
     ])
@@ -196,7 +196,7 @@ def test_document_with_no_entities():
     nlp = Dutch()
     doc = nlp("De email contact@example.com is geldig")
     
-    context_enhancer = nlp.add_pipe("context_enhancer")
+    context_enhancer = ContextEnhancer(nlp)
     context_enhancer.add_patterns([
         {"label": "email", "pattern": [{"LOWER": "geldig"}]}
     ])
@@ -215,7 +215,7 @@ def test_multiple_entities_same_label():
         span(doc, 3, 5, "email", score=0.5)
     ]
     
-    context_enhancer = nlp.add_pipe("context_enhancer", config={"context_window": (0, 5)})
+    context_enhancer = ContextEnhancer(nlp, context_window=(0, 5))
     context_enhancer.add_patterns([
         {"label": "email", "pattern": [{"LOWER": "valide"}]}
     ])
@@ -232,7 +232,7 @@ def test_reads_and_writes_spans_key():
     doc = nlp("Email contact")
     doc.spans["sc"] = [span(doc, 0, 2, "email", score=0.5)]
 
-    context_enhancer = nlp.add_pipe("context_enhancer")
+    context_enhancer = ContextEnhancer(nlp)
 
     result = context_enhancer(doc)
 
@@ -244,7 +244,7 @@ def test_add_patterns_extends_list():
     """Test that add_patterns extends existing patterns."""
     nlp = Dutch()
     
-    context_enhancer = nlp.add_pipe("context_enhancer")
+    context_enhancer = ContextEnhancer(nlp)
     context_enhancer.add_patterns([
         {"label": "email", "pattern": [{"LOWER": "geldig"}]}
     ])
@@ -258,7 +258,7 @@ def test_add_patterns_extends_list():
 def test_default_initialization():
     """Test default initialization of context_enhancer."""
     nlp = Dutch()
-    context_enhancer = nlp.add_pipe("context_enhancer")
+    context_enhancer = ContextEnhancer(nlp)
     
     assert context_enhancer.name == "context_enhancer"
     assert context_enhancer.spans_key == "sc"
@@ -274,7 +274,7 @@ def test_custom_spans_key():
     doc = nlp("De email contact")
     doc.spans["custom_key"] = [span(doc, 1, 3, "email", score=0.5)]
     
-    context_enhancer = nlp.add_pipe("context_enhancer", config={"spans_key": "custom_key"})
+    context_enhancer =  ContextEnhancer(nlp, spans_key="custom_key")
     
     result = context_enhancer(doc)
     

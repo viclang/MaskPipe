@@ -32,7 +32,7 @@ def _validator(span: Span) -> bool:
     text = sanitize_value(pattern_text, [('-', ''), (' ', '')])
     abn_list = [int(digit) for digit in text if not digit.isspace()]
     weight = [10, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19]
-    abn_list[0] = 9 if abn_list[0] == 0 else abn_list[0] - 1
+    abn_list[0] = abn_list[0] - 1
     sum_product = 0
     for i in range(11):
         sum_product += abn_list[i] * weight[i]

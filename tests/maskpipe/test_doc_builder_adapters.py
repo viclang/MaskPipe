@@ -1,5 +1,4 @@
 """Tests for DocBuilder model-specific adapter methods."""
-import maskpipe  # registers spaCy extensions
 from spacy.lang.en import English
 
 from maskpipe.doc_builder import DocBuilder

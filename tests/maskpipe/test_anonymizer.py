@@ -161,7 +161,7 @@ def test_clear_redactors():
     anonymizer.add_redactors({"label": "SECRET"})
     d1 = nlp("token")
     d1.ents = [ent(d1, 0, 1, "label")]
-    
+
     d1 = anonymizer(d1)
     assert d1._.masked == "SECRET"
     anonymizer.clear()
@@ -169,3 +169,21 @@ def test_clear_redactors():
     d2.ents = [ent(d2, 0, 1, "label")]
     d2 = anonymizer(d2)
     assert d2._.masked == "[LABEL]"
+
+
+def test_fallback_to_spans_when_ents_empty():
+    """When doc.ents is empty, fallback to doc.spans[spans_key] (ADR-0012)."""
+    nlp = Dutch()
+    doc = nlp("Contact Anna please")
+
+    # Leave doc.ents empty, populate doc.spans
+    doc.ents = []
+    doc.spans["sc"] = [ent(doc, 1, 2, "persoon")]
+
+    anonymizer = Anonymizer(nlp, spans_key="sc")
+    anonymizer.add_redactors({"persoon": "[PERSON]"})
+
+    doc = anonymizer(doc)
+    out: str = doc._.masked
+
+    assert out == "Contact [PERSON] please"

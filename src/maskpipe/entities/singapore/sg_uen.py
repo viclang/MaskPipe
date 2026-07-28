@@ -8,7 +8,7 @@ from maskpipe.entities.entity import ContextPattern, Entity, Pattern
 
 # BEGIN GENERATED: patterns
 _PATTERNS: list[Pattern] = [
-    {"score": 0.3, "pattern": [{"TEXT": {"REGEX": r"\b\d{8}[A-Z]\b|\b\d{9}[A-Z]\b|\b(T|S)\d{2}[A-Z]{2}\d{4}[A-Z]\b"}}]},
+    {"score": 0.3, "pattern": [{"TEXT": {"REGEX": r"\b\d{8}[A-Z]\b|\b\d{9}[A-Z]\b|\b[TSR]\d{2}[A-Z]{2}\d{4}[A-Z]\b"}}]},
 ]
 # END GENERATED: patterns
 
@@ -49,6 +49,7 @@ def _validate_uen_format_b(uen: str) -> bool:
 
 def _validator(span: Span) -> bool:
     pattern_text = span.text
+    pattern_text = pattern_text.upper()
     if len(pattern_text) == 9:
         return _validate_uen_format_a(pattern_text)
     elif len(pattern_text) == 10 and pattern_text[0].isalpha():

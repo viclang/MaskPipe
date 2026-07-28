@@ -50,7 +50,7 @@ skip_no_transformers = pytest.mark.skipif(not HAS_TRANSFORMERS, reason="transfor
 
 @skip_no_transformers
 def test_with_transformers_integration():
-    ner = hf_pipeline("ner", model="dslim/distilbert-NER", aggregation_strategy="simple")
+    ner = hf_pipeline(task="token-classification", model="dslim/distilbert-NER", aggregation_strategy="simple")
     entities = ner(TEXT)
     doc = DocBuilder(_nlp(), TEXT).with_transformers(entities).build()
     spans = doc.spans["sc"]
@@ -99,7 +99,7 @@ skip_no_openmed = pytest.mark.skipif(not HAS_OPENMED, reason="openmed not instal
 
 @skip_no_openmed
 def test_with_openmed_integration():
-    result = extract_pii(TEXT, "OpenMed/OpenMed-PII-ClinicalE5-Small-33M-v1")
+    result = extract_pii(TEXT, "OpenMed/OpenMed-PII-SuperClinical-Small-44M-v1")
     doc = DocBuilder(_nlp(), TEXT).with_openmed(result).build()
     spans = doc.spans["sc"]
     assert len(spans) > 0
