@@ -1,12 +1,7 @@
 import inspect
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from pathlib import Path
-from typing import (
-    Callable,
-    Dict,
-    Union,
-    cast,
-)
+from typing import cast
 
 import srsly
 from spacy import util
@@ -46,7 +41,7 @@ class Anonymizer(Pipe):
         nlp: Language,
         name: str = "anonymizer",
         spans_key: str = SPANS_KEY,
-        spans_filter: SpansFilterFunc = HierarchicalMergeFilter(hierarchy=DEFAULT_HIERARCHY),
+        spans_filter: SpansFilterFunc = lambda spans: HierarchicalMergeFilter(hierarchy=DEFAULT_HIERARCHY)(spans),
     ):
         """
         Args:
@@ -72,7 +67,7 @@ class Anonymizer(Pipe):
         return doc
 
     def add_redactors(
-        self, redactors: Dict[str, Union[str, NoArgReplacement, TextReplacement]]
+        self, redactors: dict[str, str | NoArgReplacement | TextReplacement]
     ) -> None:
         """
         Register or update replacement rules for entity types.
@@ -104,7 +99,7 @@ class Anonymizer(Pipe):
 
     def clear(self) -> None:
         """Remove all registered redactors."""
-        self._redactors: Dict[str, TextReplacement] = {}
+        self._redactors: dict[str, TextReplacement] = {}
 
     def _get_spans(self, doc: Doc) -> Iterable[Span]:
         if doc.ents:
@@ -113,7 +108,7 @@ class Anonymizer(Pipe):
         return self.spans_filter(spans) if spans else []
 
     @staticmethod
-    def _normalize_redactor(redactor: Union[str, NoArgReplacement, TextReplacement]) -> TextReplacement:
+    def _normalize_redactor(redactor: str | NoArgReplacement | TextReplacement) -> TextReplacement:
         if isinstance(redactor, str):
             fixed = redactor
             return lambda _: fixed
@@ -219,7 +214,7 @@ class Anonymizer(Pipe):
 
     def from_disk(
         self,
-        path: Union[str, Path],
+        path: str | Path,
         *,
         exclude: Iterable[str] = SimpleFrozenList(),
     ) -> "Anonymizer":
@@ -247,7 +242,7 @@ class Anonymizer(Pipe):
         return self
 
     def to_disk(
-        self, path: Union[str, Path], *, exclude: Iterable[str] = SimpleFrozenList()
+        self, path: str | Path, *, exclude: Iterable[str] = SimpleFrozenList()
     ) -> None:
         """
         Save redactors to disk.

@@ -1,9 +1,8 @@
 import logging
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from pathlib import Path
 from typing import (
     Any,
-    Callable,
     Dict,
     List,
     NotRequired,
@@ -20,7 +19,9 @@ from spacy import registry, util
 from spacy.errors import Errors
 from spacy.language import Language
 from spacy.matcher import Matcher, PhraseMatcher
-from spacy.matcher.levenshtein import levenshtein_compare  # ty:ignore[unresolved-import]
+from spacy.matcher.levenshtein import (  # ty:ignore[unresolved-import]
+    levenshtein_compare,
+)
 from spacy.pipeline import Pipe
 from spacy.tokens import Doc, Span
 from spacy.util import SimpleFrozenList, ensure_path
@@ -32,7 +33,7 @@ logger = logging.getLogger("maskpipe.recognizer")
 
 class Pattern(TypedDict):
     label: Required[str]
-    pattern: Required[Union[str, List[Dict[str, Any]]]]
+    pattern: Required[str | list[dict[str, Any]]]
     score: NotRequired[float]
     id: NotRequired[str]
 
@@ -70,7 +71,7 @@ class Recognizer(Pipe):
         nlp: Language,
         name: str = "recognizer",
         spans_key: str = SPANS_KEY,
-        phrase_matcher_attr: Optional[Union[int, str]] = None,
+        phrase_matcher_attr: str | int | None = None,
         matcher_fuzzy_compare: Callable = anonymacy_levenshtein_compare,
         default_score: float = 0.6,
         validate_patterns: bool = False,
@@ -97,7 +98,7 @@ class Recognizer(Pipe):
         self.default_score = min(default_score, 1.0)
         self.phrase_matcher_attr = phrase_matcher_attr
         self.matcher_fuzzy_compare = matcher_fuzzy_compare
-        self._match_label_id_map: Dict[int, Dict[str, Any]] = {}
+        self._match_label_id_map: dict[int, dict[str, Any]] = {}
         self.validate_patterns = validate_patterns
         self.overwrite = overwrite
         self.clear()
@@ -105,9 +106,9 @@ class Recognizer(Pipe):
     def clear(self) -> None:
         """Reset all patterns.
         """
-        self._patterns: List[Pattern] = []
-        self._validators: Dict[str, Callable[[Span], bool]] = {}
-        self._custom_matchers: Dict[str, Callable[[Doc], List[Tuple[int, int, float]]]] = {}
+        self._patterns: list[Pattern] = []
+        self._validators: dict[str, Callable[[Span], bool]] = {}
+        self._custom_matchers: dict[str, Callable[[Doc], list[tuple[int, int, float]]]] = {}
         self.matcher: Matcher = Matcher(
             self.nlp.vocab,
             validate=self.validate_patterns,
@@ -119,14 +120,16 @@ class Recognizer(Pipe):
             validate=self.validate_patterns,
         )
         
-    def __call__(self, doc: Doc) -> Doc:
+    def __call__(self, doc: Doc | str) -> Doc:
         """Process document with automatic deduplication."""
+        if isinstance(doc, str):
+            doc = self.nlp.make_doc(doc)
         matches = self.match(doc)
         self.set_annotations(doc, matches)
         return doc
     
     @property
-    def labels(self) -> Tuple[str, ...]:
+    def labels(self) -> tuple[str, ...]:
         """All labels present in the match patterns."""
         labels = [p["label"] for p in self._patterns]
         if self._custom_matchers:
@@ -135,7 +138,7 @@ class Recognizer(Pipe):
         return tuple(sorted(set(labels)))
 
     @property
-    def patterns(self) -> List[Pattern]:
+    def patterns(self) -> list[Pattern]:
         """Get all patterns that were added."""
         return self._patterns
 
@@ -150,7 +153,7 @@ class Recognizer(Pipe):
                 return True
         return False
 
-    def match(self, doc: Doc) -> List[Span]:
+    def match(self, doc: Doc) -> list[Span]:
         """Find all matches in the document."""
         spans: dict[tuple[int, int], Span] = {}
         
@@ -215,7 +218,7 @@ class Recognizer(Pipe):
         spans.extend(matches)
         doc.spans[self.spans_key] = spans
 
-    def add_patterns(self, patterns: List[Pattern]) -> None:
+    def add_patterns(self, patterns: list[Pattern]) -> None:
         """Add patterns to the matcher."""
 
         phrase_pattern_labels = []
@@ -265,19 +268,19 @@ class Recognizer(Pipe):
             ):
                 self.phrase_matcher.add(label, [pattern])
 
-    def add_custom_matchers(self, matchers: Dict[str, Callable[[Doc], List[Tuple[int, int, float]]]]) -> None:
+    def add_custom_matchers(self, matchers: dict[str, Callable[[Doc], list[tuple[int, int, float]]]]) -> None:
         """Add custom matchers to the recognizer.
 
         Args:
-            matchers (Dict[str, Callable[[Doc], List[Tuple[int, int, float]]]]): A dictionary of custom matchers.
+            matchers (dict[str, Callable[[Doc], list[tuple[int, int, float]]]]): A dictionary of custom matchers.
         """
         self._custom_matchers.update(matchers)
 
-    def add_validators(self, validators: Dict[str, Callable[[Span], bool]]) -> None:
+    def add_validators(self, validators: dict[str, Callable[[Span], bool]]) -> None:
         """Add validation functions to the recognizer.
 
         Args:
-            validators: A Dict of functions that take a Span and return a bool.
+            validators: A dict of functions that take a Span and return a bool.
         """
         self._validators.update(validators)
 
@@ -334,9 +337,9 @@ class Recognizer(Pipe):
         """
         self.clear()
         deserializers = {
-            "patterns": lambda b: self.add_patterns(cast(List[Pattern], srsly.json_loads(b))),
-            "custom_matchers": lambda b: self.add_custom_matchers(cast(Dict[str, Callable[[Doc], List[Tuple[int, int, float]]]], srsly.pickle_loads(b))),
-            "validators": lambda b: self.add_validators(cast(Dict[str, Callable[[Span], bool]], srsly.pickle_loads(b))),
+            "patterns": lambda b: self.add_patterns(cast(list[Pattern], srsly.json_loads(b))),
+            "custom_matchers": lambda b: self.add_custom_matchers(cast(dict[str, Callable[[Doc], list[tuple[int, int, float]]]], srsly.pickle_loads(b))),
+            "validators": lambda b: self.add_validators(cast(dict[str, Callable[[Span], bool]], srsly.pickle_loads(b))),
         }
         util.from_bytes(bytes_data, deserializers, exclude) # ty:ignore[invalid-argument-type]
         return self
@@ -354,11 +357,11 @@ class Recognizer(Pipe):
         return util.to_bytes(serializers, exclude)  # ty:ignore[invalid-argument-type]
 
     def from_disk(
-        self, path: Union[str, Path], *, exclude: Iterable[str] = SimpleFrozenList()
+        self, path: str | Path, *, exclude: Iterable[str] = SimpleFrozenList()
     ) -> "Recognizer":
         """Load the span ruler from a directory.
 
-        path (Union[str, Path]): A path to a directory.
+        path (str | Path): A path to a directory.
         RETURNS (Recognizer): The loaded recognizer.
         """
         self.clear()
@@ -372,7 +375,7 @@ class Recognizer(Pipe):
         return self
 
     def to_disk(
-        self, path: Union[str, Path], *, exclude: Iterable[str] = SimpleFrozenList()
+        self, path: str | Path, *, exclude: Iterable[str] = SimpleFrozenList()
     ) -> None:
         """Save the recognizer patterns to a directory.
 

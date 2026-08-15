@@ -1,9 +1,11 @@
 """Entity generated from presidio_analyzer.predefined_recognizers.country_specific.india.in_aadhaar_recognizer.InAadhaarRecognizer."""
 
 # BEGIN GENERATED: imports
-from maskpipe.entities.util import is_verhoeff_number, sanitize_value
 from spacy.tokens import Span
+
 from maskpipe.entities.entity import ContextPattern, Entity, Pattern
+from maskpipe.entities.util import is_verhoeff_number, sanitize_value
+
 # END GENERATED: imports
 
 # BEGIN GENERATED: patterns

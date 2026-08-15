@@ -2,6 +2,7 @@
 
 # BEGIN GENERATED: imports
 from maskpipe.entities.entity import ContextPattern, Entity, Pattern
+
 # END GENERATED: imports
 from spacy.tokens import Span
 from ..util import sanitize_value

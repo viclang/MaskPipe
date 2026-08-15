@@ -1,7 +1,7 @@
 import inspect
+from collections.abc import Callable
 from typing import (
     Any,
-    Callable,
     Dict,
     List,
     Optional,
@@ -9,7 +9,7 @@ from typing import (
     cast,
 )
 
-from .structured_analyzer import ColumnAnalysis, NON_PII_LABEL
+from .structured_analyzer import NON_PII_LABEL, ColumnAnalysis
 
 NoArgReplacement = Callable[[], str]
 TextReplacement = Callable[[str], str]
@@ -35,11 +35,11 @@ class StructuredAnonymizer:
                 (anonymize all non-NON_PII columns regardless of score).
         """
         self.min_score = min_score
-        self._redactors: Dict[str, TextReplacement] = {}
+        self._redactors: dict[str, TextReplacement] = {}
 
     def add_redactors(
         self,
-        redactors: Dict[str, Union[str, NoArgReplacement, TextReplacement]],
+        redactors: dict[str, str | NoArgReplacement | TextReplacement],
     ) -> None:
         """Register or update replacement rules for entity labels.
 
@@ -56,9 +56,9 @@ class StructuredAnonymizer:
 
     def anonymize(
         self,
-        data: Dict[str, List[Any]],
-        analysis: Dict[str, ColumnAnalysis],
-    ) -> Dict[str, List[Any]]:
+        data: dict[str, list[Any]],
+        analysis: dict[str, ColumnAnalysis],
+    ) -> dict[str, list[Any]]:
         """Return a copy of *data* with PII columns redacted.
 
         Columns are redacted when their ``ColumnAnalysis.label`` is not
@@ -75,7 +75,7 @@ class StructuredAnonymizer:
             New dict with the same columns; PII column values are replaced,
             all other values are shallow-copied.
         """
-        result: Dict[str, List[Any]] = {}
+        result: dict[str, list[Any]] = {}
         for col, values in data.items():
             col_analysis = analysis.get(col)
             if (
@@ -98,7 +98,7 @@ class StructuredAnonymizer:
 
     @staticmethod
     def _normalize_redactor(
-        redactor: Union[str, NoArgReplacement, TextReplacement],
+        redactor: str | NoArgReplacement | TextReplacement,
     ) -> TextReplacement:
         if isinstance(redactor, str):
             fixed = redactor

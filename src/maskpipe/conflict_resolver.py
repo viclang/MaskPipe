@@ -1,5 +1,4 @@
-from collections.abc import Iterable
-from typing import Callable, Optional
+from collections.abc import Callable, Iterable
 
 from spacy.language import Language
 from spacy.pipeline import Pipe
@@ -25,10 +24,10 @@ class ConflictResolver(Pipe):
 
     def __init__(
         self,
-        nlp: Optional[Language] = None,
+        nlp: Language | None = None,
         name: str = "conflict_resolver",
         spans_key: str = SPANS_KEY,
-        spans_filter: SpansFilterFunc = HierarchicalMergeFilter(hierarchy=DEFAULT_HIERARCHY),
+        spans_filter: SpansFilterFunc = lambda spans: HierarchicalMergeFilter(hierarchy=DEFAULT_HIERARCHY)(spans),
         threshold: float = 0.5
     ):
         """

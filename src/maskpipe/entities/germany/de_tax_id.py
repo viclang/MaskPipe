@@ -2,8 +2,11 @@
 
 # BEGIN GENERATED: imports
 from collections import Counter
+
 from spacy.tokens import Span
+
 from maskpipe.entities.entity import ContextPattern, Entity, Pattern
+
 # END GENERATED: imports
 
 # BEGIN GENERATED: patterns

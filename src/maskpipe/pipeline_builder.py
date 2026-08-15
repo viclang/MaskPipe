@@ -14,12 +14,13 @@ from .context_enhancer import ContextEnhancer
 from .entities.entity import Entity
 from .recognizer import Recognizer
 
+
 def partition_entities(
-    entities: List[Entity],
-    components: List[str],
-    label_mapping: Dict[str, str],
-) -> Dict[str, Dict[str, Any]]:
-    batch: Dict[str, Dict[str, Any]] = {
+    entities: list[Entity],
+    components: list[str],
+    label_mapping: dict[str, str],
+) -> dict[str, dict[str, Any]]:
+    batch: dict[str, dict[str, Any]] = {
         "recognizer": {"patterns": [], "custom_matchers": {}, "validators": {}},
         "context_enhancer": {"patterns": []},
         "anonymizer": {"redactors": {}},
@@ -57,8 +58,8 @@ class PipelineBuilder:
             self,
             nlp: Language,
             *,
-            label_mapping: Optional[Dict[str, str]] = None,
-            disable: Optional[List[str]] = None,
+            label_mapping: dict[str, str] | None = None,
+            disable: list[str] | None = None,
             spans_key: str = SPANS_KEY,
         ):
         self.components = ["recognizer", "context_enhancer", "conflict_resolver", "anonymizer"]
@@ -76,7 +77,7 @@ class PipelineBuilder:
             if not nlp.has_pipe(component):
                 nlp.add_pipe(component, config={"spans_key": spans_key})
         
-    def add_entities(self, entities: List[Entity]):
+    def add_entities(self, entities: list[Entity]):
         """Partition entities and add their patterns, matchers, and redactors to relevant components."""
 
         batch = partition_entities(entities, self.components, self.label_mapping)
@@ -96,12 +97,4 @@ class PipelineBuilder:
             anonymizer.add_redactors(batch["anonymizer"]["redactors"])
 
     def build(self) -> Language:
-        """Return the configured Language object.
-        
-        Use the returned nlp object with process_with_entities() or pipe_with_entities()
-        from anonymacy.processing for entity processing.
-        
-        Returns:
-            The configured Language object.
-        """
         return self.nlp

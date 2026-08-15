@@ -14,17 +14,16 @@ import argparse
 import sys
 from pathlib import Path
 
-# scripts/ is not a package, so add it to sys.path for sibling imports
 sys.path.insert(0, str(Path(__file__).parent))
-from codegen import generate  # noqa: E402
-from paths import derive_output_path, write_entity_file  # noqa: E402
-from update_init import refresh_country_init, refresh_root_init  # noqa: E402
+from codegen import generate
+from paths import derive_output_path, write_entity_file
+from update_init import refresh_country_init, refresh_root_init
 
 try:
+    import presidio_analyzer.predefined_recognizers  # noqa: F401 — registers all subclasses
+    from batch_update import update_all
     from presidio_converter import PresidioConverter
     from resolve_recognizer import resolve_recognizer
-    from batch_update import update_all
-    import presidio_analyzer.predefined_recognizers  # noqa: F401 — registers all subclasses
 except ImportError:
     print("error: presidio-analyzer is required. Install with: uv sync --group codegen", file=sys.stderr)
     sys.exit(1)

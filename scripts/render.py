@@ -84,18 +84,32 @@ _env.filters["format_context_pattern"] = _format_context_pattern
 # Import assembly
 # ---------------------------------------------------------------------------
 
+def _import_category(mod: str) -> int:
+    """Ruff/isort section ordering: stdlib, then third-party, then first-party (maskpipe)."""
+    if mod in _STDLIB:
+        return 0
+    if mod == "maskpipe":
+        return 2
+    return 1
+
+
 def _import_sort_key(imp: str) -> tuple[int, str]:
     mod = imp.split()[1].split(".")[0]
-    return (0 if mod in _STDLIB else 1, imp)
+    return (_import_category(mod), imp)
 
 
-def _build_imports_block(validator: ValidatorComponent | None, analyze: AnalyzeComponent | None) -> str:
-    """Collect imports from validator and analyze components, deduped, stdlib-first, multi-line blocks last.
+def _build_imports_block(
+    entity_import: str,
+    validator: ValidatorComponent | None,
+    analyze: AnalyzeComponent | None,
+) -> str:
+    """Collect all imports, deduped and grouped stdlib / third-party / first-party, multi-line blocks last.
 
     Same-module `from X import a` / `from X import b` lines are merged into
-    `from X import a, b` to comply with PEP 8.
+    `from X import a, b` to comply with PEP 8. Blank lines separate the
+    stdlib / third-party / first-party groups per ruff's unsorted-imports rule.
     """
-    raw: list[str] = []
+    raw: list[str] = [entity_import]
     if analyze:
         raw.append("from spacy.tokens import Doc")
     if validator:
@@ -125,7 +139,15 @@ def _build_imports_block(validator: ValidatorComponent | None, analyze: AnalyzeC
     merged = [f"from {mod} import {', '.join(sorted(names))}" for mod, names in from_imports.items()]
     single = sorted(bare + merged, key=_import_sort_key)
 
-    lines: list[str] = list(single)
+    lines: list[str] = []
+    prev_category: int | None = None
+    for imp in single:
+        mod = imp.split()[1].split(".")[0]
+        category = _import_category(mod)
+        if prev_category is not None and category != prev_category:
+            lines.append("")
+        lines.append(imp)
+        prev_category = category
     for imp in multi:
         lines.extend(["", imp, ""])
     return "\n".join(lines)
@@ -140,13 +162,13 @@ def render(entity: RecognizerEntity) -> str:
     analyze = entity.get(AnalyzeComponent)
     patterns = entity.get(PatternsComponent)
     context = entity.get(ContextComponent)
-    imports_block = _build_imports_block(validator, analyze)
     entity_import_names = ["Entity"]
     if patterns:
         entity_import_names.append("Pattern")
     if context:
         entity_import_names.append("ContextPattern")
     entity_import = f"from maskpipe.entities.entity import {', '.join(sorted(entity_import_names))}"
+    imports_block = _build_imports_block(entity_import, validator, analyze)
     src = _env.get_template("entity.j2").render(
         identity=entity.get(IdentityComponent),
         patterns=patterns,
@@ -155,6 +177,5 @@ def render(entity: RecognizerEntity) -> str:
         validator_todo=entity.get(ValidatorTodoComponent),
         analyze=analyze,
         imports_block=imports_block,
-        entity_import=entity_import,
     )
     return re.sub(r"\n{3,}", "\n\n", src)

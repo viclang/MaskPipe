@@ -2,9 +2,12 @@
 
 # BEGIN GENERATED: imports
 from typing import List
-from maskpipe.entities.util import sanitize_value
+
 from spacy.tokens import Span
+
 from maskpipe.entities.entity import ContextPattern, Entity, Pattern
+from maskpipe.entities.util import sanitize_value
+
 # END GENERATED: imports
 
 # BEGIN GENERATED: patterns

@@ -1,15 +1,5 @@
-from collections.abc import Set
-from typing import (
-    Any,
-    Dict,
-    List,
-    NotRequired,
-    Optional,
-    Required,
-    Tuple,
-    TypedDict,
-    Union,
-)
+from collections.abc import Set as AbstractSet
+from typing import Any, NotRequired, Required, TypedDict
 
 from spacy.language import Language
 from spacy.matcher import Matcher
@@ -18,9 +8,10 @@ from spacy.tokens import Doc, Span
 
 from .constants import SPANS_KEY
 
+
 class ContextPattern(TypedDict):
     label: Required[str]
-    pattern: Required[Union[str, List[Dict[str, Any]]]]
+    pattern: Required[str | list[dict[str, Any]]]
     score: NotRequired[float]
     context_label: NotRequired[str]
 
@@ -35,7 +26,7 @@ class ContextEnhancer(Pipe):
         spans_key: str = SPANS_KEY,
         default_score: float = 0.35,
         min_enhanced_score: float = 0.4,
-        context_window: Tuple[int, int] = (5, 3),
+        context_window: tuple[int, int] = (5, 3),
         allow_dependency_link: bool = True,
     ):
         """
@@ -112,7 +103,7 @@ class ContextEnhancer(Pipe):
                 continue
          
             context_label = None
-            context: Set[str] = set()
+            context: AbstractSet[str] = set()
             
             # Check all matches for this span
             for match_id, start, end in matches:
@@ -140,11 +131,11 @@ class ContextEnhancer(Pipe):
         doc.spans[self.spans_key] = processed_spans
         return doc
 
-    def add_patterns(self, patterns: List[ContextPattern]) -> None:
+    def add_patterns(self, patterns: list[ContextPattern]) -> None:
         """Add patterns to the context enhancer."""
         self._patterns.extend(patterns)
 
-    def _get_spans(self, doc: Doc) -> List[Span]:
+    def _get_spans(self, doc: Doc) -> list[Span]:
         return list(doc.spans.get(self.spans_key, []))
 
     def _has_dependency_link(self, span: Span, match_tokens: Span) -> bool:
@@ -182,7 +173,7 @@ class ContextEnhancer(Pipe):
         
         return False
     
-    def _create_enhanced_span(self, span: Span, context: Set[str], context_label: Optional[str] = None) -> Span:
+    def _create_enhanced_span(self, span: Span, context: AbstractSet[str], context_label: str | None = None) -> Span:
         """Create enhanced version of span."""
         label = context_label if context_label else span.label_
         enhanced = Span(span.doc, span.start, span.end, label=label)

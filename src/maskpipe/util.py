@@ -3,6 +3,7 @@ from typing import Any
 
 import srsly
 
+
 def read_pickle(path: Path) -> Any:
     """Load object from a pickle file using srsly."""
     with path.open("rb") as f:
