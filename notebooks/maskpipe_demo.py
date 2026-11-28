@@ -2,7 +2,7 @@
 # requires-python = ">=3.11,<3.14"
 # dependencies = [
 #     "maskpipe",
-#     "marimo>=0.23.3",
+#     "marimo>=0.23.11",
 #     "ipython",
 #     "gliner==0.2.26",
 #     "gliner[tokenizers]",
@@ -10,6 +10,7 @@
 #     "faker==38.2.0",
 #     "nl_core_news_sm @ https://github.com/explosion/spacy-models/releases/download/nl_core_news_sm-3.8.0/nl_core_news_sm-3.8.0-py3-none-any.whl",
 #     "pyzmq>=27.1.0",
+#     "spacy==3.8.18",
 # ]
 #
 # [tool.uv.sources]
@@ -19,7 +20,7 @@
 
 import marimo
 
-__generated_with = "0.23.9"
+__generated_with = "0.25.2"
 app = marimo.App(width="medium")
 
 
@@ -38,11 +39,9 @@ def _():
 
     return (
         Any,
-        dict,
         DocBuilder,
         Faker,
         GLiNER,
-        list,
         PipelineBuilder,
         displacy,
         entities,
@@ -80,12 +79,13 @@ def _(Faker, GLiNER, PipelineBuilder, entities, nl, spacy):
 @app.cell
 def _(nlp):
     print(nlp.pipe_names)
+    return
 
 
 @app.cell
-def _(Any, Dict, List, model, text_area):
+def _(Any, model, text_area):
     text = text_area.value
-    predicted_entities: List[Dict[str, Any]] = model.predict_entities(
+    predicted_entities: list[dict[str, Any]] = model.predict_entities(
         text,
         threshold=0.5,
         labels=[
@@ -105,7 +105,7 @@ def _(Any, Dict, List, model, text_area):
 
 
 @app.cell
-def _(DocBuilder, nlp, predicted_entities, text):
+def _(DocBuilder, nlp, predicted_entities: "list[dict[str, Any]]", text):
     doc = (DocBuilder(nlp, text)
         .with_gliner(predicted_entities)
         .build())
@@ -137,11 +137,13 @@ def _(displacy, doc, mo):
     )
 
     mo.iframe(html, width="100%")
+    return
 
 
 @app.cell
 def _(doc):
     print(doc._.masked)
+    return
 
 
 @app.cell
@@ -156,6 +158,7 @@ def _(doc):
         print(f"Text: {span.text}, Label: {span.label_}, Score: {span._.score:.2f}")
         if span._.context:
             print(f"Context Found: {span._.context}")
+    return
 
 
 if __name__ == "__main__":

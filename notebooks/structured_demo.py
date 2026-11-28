@@ -2,7 +2,7 @@
 # requires-python = ">=3.11,<3.14"
 # dependencies = [
 #     "maskpipe",
-#     "marimo>=0.23.3",
+#     "marimo>=0.23.11",
 #     "ipython",
 #     "gliner==0.2.26",
 #     "gliner[tokenizers]",
@@ -20,7 +20,7 @@
 
 import marimo
 
-__generated_with = "0.23.6"
+__generated_with = "0.25.2"
 app = marimo.App(width="medium")
 
 
@@ -53,6 +53,7 @@ def _(GLiNER, PipelineBuilder, spacy):
 @app.cell
 def _(nlp):
     print(nlp.pipe_names)
+    return
 
 
 @app.cell
@@ -80,7 +81,8 @@ def _(GLINER_MAPPER, StructuredAnalyzer, model, nlp, pd):
         ),
         entity_mapper=GLINER_MAPPER,
     )
-    results  # noqa: B018 - marimo cell output
+    results
+    return
 
 
 if __name__ == "__main__":
