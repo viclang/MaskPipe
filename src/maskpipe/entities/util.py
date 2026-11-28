@@ -1,6 +1,6 @@
-from typing import List, Tuple
 
-def sanitize_value(text: str, replacement_pairs: List[Tuple[str, str]]) -> str:
+
+def sanitize_value(text: str, replacement_pairs: list[tuple[str, str]]) -> str:
     for search_string, replacement_string in replacement_pairs:
         text = text.replace(search_string, replacement_string)
     return text

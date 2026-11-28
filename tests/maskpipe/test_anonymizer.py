@@ -1,9 +1,13 @@
 from __future__ import annotations
+
 import uuid
+
 import pytest  # type:ignore[import-untyped]
-from spacy.tokens import Doc, Span
 from spacy.lang.nl import Dutch
+from spacy.tokens import Doc, Span
+
 from maskpipe import Anonymizer
+
 
 def ent(doc: Doc, start: int, end: int, label: str, score: float = 0.9) -> Span:
     span = Span(doc, start, end, label=label)
@@ -111,7 +115,7 @@ def test_overlapping_spans_only_longest_kept():
 
 def test_whole_doc_replaced():
     nlp = Dutch()
-    words = "Dit is een test".split()
+    words = ["Dit", "is", "een", "test"]
     doc = nlp("Dit is een test")
     doc.ents = [ent(doc, 0, len(words), "sentence")]
     anonymizer = Anonymizer(nlp)

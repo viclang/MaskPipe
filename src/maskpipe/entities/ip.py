@@ -4,6 +4,7 @@ from spacy.tokens import Span
 
 from .entity import Entity
 
+
 def _valid_ip(span: Span) -> bool:
     try:
         ipaddress.ip_interface(span.text)

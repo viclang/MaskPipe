@@ -1,6 +1,7 @@
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from typing import Any, Dict, List, Optional, TypedDict, Union, Required, cast
+from typing import Any, Required, TypedDict, cast
+
 
 class EntityResult(TypedDict):
     start: Required[int]
@@ -14,10 +15,10 @@ class BaseEntityMapper(ABC):
     start: str = "start"
     end: str = "end"
     label: str = "label"
-    label_fallback: Optional[str] = None
+    label_fallback: str | None = None
     score: str = "score"    
     
-    def _get_label(self, entity: Dict[str, Any]) -> str:
+    def _get_label(self, entity: dict[str, Any]) -> str:
         """Extract label from entity, raising KeyError if not found."""
         label = entity.get(self.label)
         if label:
@@ -27,7 +28,7 @@ class BaseEntityMapper(ABC):
         raise KeyError(self.label)
 
     @abstractmethod
-    def map(self, result: Any, default_score: float) -> List[EntityResult]:
+    def map(self, result: Any, default_score: float) -> list[EntityResult]:
         """Map external format to canonical EntityResult list."""
         raise NotImplementedError
 
@@ -37,16 +38,13 @@ class EntityMapper(BaseEntityMapper):
 
     def map(
         self,
-        result: Union[
-            List[Dict[str, Any]],
-            Dict[str, List[Dict[str, Any]]]
-        ],
+        result: list[dict[str, Any]] | dict[str, list[dict[str, Any]]],
         default_score: float = 0.5
-    ) -> List[EntityResult]:
+    ) -> list[EntityResult]:
         """Remap keys for each batch item."""
         
         if isinstance(result, dict) and "entities" in result:
-            result: List[Dict[str, Any]] = result["entities"]
+            result: list[dict[str, Any]] = result["entities"]
         
         entities = [
             EntityResult(
@@ -65,16 +63,13 @@ class Gliner2Mapper(BaseEntityMapper):
 
     def map(
         self,
-        result: Union[
-            Dict[str, Dict[str, Any]],
-            Dict[str, Dict[str, Dict[str, Any]]]
-        ],
+        result: dict[str, dict[str, Any]] | dict[str, dict[str, dict[str, Any]]],
         default_score: float = 0.5
-    ) -> List[EntityResult]:
+    ) -> list[EntityResult]:
         """Flatten nested structure per batch item."""
         
         if "entities" in result:
-            result: Dict[str, Dict[str, Any]] = result["entities"]
+            result: dict[str, dict[str, Any]] = result["entities"]
             
         entities = []
         for label_key, value in result.items():

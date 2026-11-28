@@ -1,10 +1,11 @@
 """Entity generated from presidio_analyzer.predefined_recognizers.country_specific.us.medical_license_recognizer.MedicalLicenseRecognizer."""
 
 # BEGIN GENERATED: imports
-from typing import List
-from maskpipe.entities.util import sanitize_value
 from spacy.tokens import Span
+
 from maskpipe.entities.entity import ContextPattern, Entity, Pattern
+from maskpipe.entities.util import sanitize_value
+
 # END GENERATED: imports
 
 # BEGIN GENERATED: patterns
@@ -22,7 +23,7 @@ _CONTEXT_PATTERNS: list[ContextPattern] = [
 # BEGIN GENERATED: validator
 def _luhn_checksum(sanitized_value: str) -> bool:
 
-    def digits_of(n: str) -> List[int]:
+    def digits_of(n: str) -> list[int]:
         return [int(dig) for dig in str(n)]
     digits = digits_of(sanitized_value[2:])
     checksum = digits.pop()

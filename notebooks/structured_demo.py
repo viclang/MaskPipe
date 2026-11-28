@@ -2,7 +2,7 @@
 # requires-python = ">=3.11,<3.14"
 # dependencies = [
 #     "maskpipe",
-#     "marimo>=0.23.3",
+#     "marimo>=0.23.11",
 #     "ipython",
 #     "gliner==0.2.26",
 #     "gliner[tokenizers]",
@@ -20,18 +20,17 @@
 
 import marimo
 
-__generated_with = "0.23.6"
+__generated_with = "0.25.2"
 app = marimo.App(width="medium")
 
 
 @app.cell
 def _():
     import pandas as pd
-    from maskpipe import PipelineBuilder, StructuredAnalyzer, GLINER_MAPPER
-    from maskpipe import entities
-    from maskpipe.entities import nl
     import spacy
     from gliner import GLiNER
+
+    from maskpipe import GLINER_MAPPER, PipelineBuilder, StructuredAnalyzer
 
     return (
         GLINER_MAPPER,

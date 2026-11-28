@@ -1,5 +1,4 @@
 from hashlib import sha256
-from typing import List, Tuple
 
 from spacy.tokens import Doc, Span
 
@@ -9,7 +8,7 @@ from .entity import Entity
 CHARSET = "qpzry9x8gf2tvdw0s3jn54khce6mua7l"
 BECH32M_CONST = 0x2BC830A3
 
-def _bech32_polymod(values: List[int]) -> int:
+def _bech32_polymod(values: list[int]) -> int:
     """Compute the Bech32 checksum."""
     generator = [0x3B6A57B2, 0x26508E6D, 0x1EA119FA, 0x3D4233DD, 0x2A1462B3]
     chk = 1
@@ -20,11 +19,11 @@ def _bech32_polymod(values: List[int]) -> int:
             chk ^= generator[i] if ((top >> i) & 1) else 0
     return chk
 
-def _bech32_hrp_expand(hrp: str) -> List[int]:
+def _bech32_hrp_expand(hrp: str) -> list[int]:
     """Expand the HRP into values for checksum computation."""
     return [ord(x) >> 5 for x in hrp] + [0] + [ord(x) & 31 for x in hrp]
 
-def _bech32_verify_checksum(hrp: str, data: List[int]) -> int | None:
+def _bech32_verify_checksum(hrp: str, data: list[int]) -> int | None:
     """Verify a checksum given HRP and converted data characters."""
     const = _bech32_polymod(_bech32_hrp_expand(hrp) + data)
     if const == 1:
@@ -74,7 +73,7 @@ def _valid_crypto(span: Span) -> bool:
     """
     addr = span.text.strip()
 
-    if addr.startswith("1") or addr.startswith("3"):
+    if addr.startswith(("1", "3")):
         # P2PKH or P2SH address validation
         try:
             bcbytes = _decode_base58(addr.encode("ascii"))
@@ -84,17 +83,14 @@ def _valid_crypto(span: Span) -> bool:
             return False
     elif addr.startswith("bc1"):
         # Bech32 or Bech32m address validation
-        try:
-            hrp, data, spec = _bech32_decode(addr)
-            return hrp is not None and data is not None
-        except Exception:
-            return False
+        hrp, data, _spec = _bech32_decode(addr)
+        return hrp is not None and data is not None
     return False
 
 class CryptoMatcher:
     """Matcher for crypto wallet addresses using regex."""
 
-    def __call__(self, doc: Doc) -> List[Tuple[int, int, float]]:
+    def __call__(self, doc: Doc) -> list[tuple[int, int, float]]:
         """Find crypto addresses in the document."""
         import re
 

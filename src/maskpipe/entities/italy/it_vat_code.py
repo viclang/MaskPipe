@@ -1,9 +1,11 @@
 """Entity generated from presidio_analyzer.predefined_recognizers.country_specific.italy.it_vat_code.ItVatCodeRecognizer."""
 
 # BEGIN GENERATED: imports
-from maskpipe.entities.util import sanitize_value
 from spacy.tokens import Span
+
 from maskpipe.entities.entity import ContextPattern, Entity, Pattern
+from maskpipe.entities.util import sanitize_value
+
 # END GENERATED: imports
 
 # BEGIN GENERATED: patterns
@@ -27,7 +29,7 @@ def _validator(span: Span) -> bool:
         return False
     x = 0
     y = 0
-    for i in range(0, 5):
+    for i in range(5):
         x += int(text[2 * i])
         tmp_y = int(text[2 * i + 1]) * 2
         if tmp_y > 9:

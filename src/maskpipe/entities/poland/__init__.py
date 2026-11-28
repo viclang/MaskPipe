@@ -4,6 +4,6 @@ from .pl_pesel import PL_PESEL
 PL = [PL_PESEL]
 
 __all__ = [
-    "PL_PESEL",
     "PL",
+    "PL_PESEL",
 ]

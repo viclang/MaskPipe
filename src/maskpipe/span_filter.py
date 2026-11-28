@@ -1,7 +1,6 @@
 import itertools
 from collections.abc import Iterable
 from dataclasses import dataclass
-from typing import Dict, List
 
 from spacy import registry
 from spacy.tokens import Span
@@ -24,12 +23,12 @@ class HierarchicalMergeFilter:
     But hierarchy is carried as object state, not as a call parameter.
     """
 
-    hierarchy: Dict[str, List[str]]
+    hierarchy: dict[str, list[str]]
 
     def __call__(
         self, *spans: Iterable[Span]
     ) -> Iterable[Span]:
-        label_to_group: Dict[str, str] = {}
+        label_to_group: dict[str, str] = {}
         for parent, children in self.hierarchy.items():
             label_to_group[parent.lower()] = parent.lower()
             label_to_group.update({child.lower(): parent.lower() for child in children})
@@ -40,8 +39,8 @@ class HierarchicalMergeFilter:
     def _merge_hierarchical(
         self,
         *inputs: Iterable[Span],
-        label_to_group: Dict[str, str],
-    ) -> List[Span]:
+        label_to_group: dict[str, str],
+    ) -> list[Span]:
         """Filter and merge overlapping spans respecting label hierarchy.
 
         Args:
@@ -62,8 +61,8 @@ class HierarchicalMergeFilter:
             reverse=True,
         )
 
-        token_group: Dict[int, str] = {}
-        accepted: List[Span] = []
+        token_group: dict[int, str] = {}
+        accepted: list[Span] = []
 
         for span in spans:
             group = label_to_group.get(span.label_.lower(), span.label_.lower())
@@ -82,7 +81,7 @@ class HierarchicalMergeFilter:
 
         accepted.sort(key=lambda s: s.start)
 
-        merged: List[Span] = [accepted[0]]
+        merged: list[Span] = [accepted[0]]
 
         for current in accepted[1:]:
             previous = merged[-1]
@@ -118,7 +117,7 @@ class HierarchicalMergeFilter:
 
 @registry.misc("maskpipe.hierarchical_merge_filter.v1")
 def make_hierarchical_merge_filter(
-    hierarchy: Dict[str, List[str]] = DEFAULT_HIERARCHY,
+    hierarchy: dict[str, list[str]] = DEFAULT_HIERARCHY,
 ) -> HierarchicalMergeFilter:
     return HierarchicalMergeFilter(hierarchy=hierarchy)
 

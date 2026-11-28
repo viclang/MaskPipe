@@ -4,6 +4,6 @@ from .nl_bsn import NL_BSN
 NL = [NL_BSN]
 
 __all__ = [
-    "NL_BSN",
     "NL",
+    "NL_BSN",
 ]

@@ -6,10 +6,18 @@ import ast
 import logging
 
 from presidio_analyzer import PatternRecognizer
+
 from .ast_utils import deduplicate
 from .extraction import extract_instance_method
-from .normalize import sort_set_literals
-from .presidio_fixes import fix_blank_lines, fold_helpers_into_validator, has_super_calls, normalize_bool_tristate, remove_unused_imports, replace_util_functions
+from .normalize import normalize_source
+from .presidio_fixes import (
+    fix_blank_lines,
+    fold_helpers_into_validator,
+    has_super_calls,
+    normalize_bool_tristate,
+    remove_unused_imports,
+    replace_util_functions,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -71,8 +79,9 @@ def extract_validator(recognizer) -> tuple[str, list[str]] | None:
         logger.warning("extract_validator: skipping %s — extracted code contains unresolvable super() call", type(recognizer).__name__)
         return None
     src, util_imports = replace_util_functions(src)
-    src = sort_set_literals(src)
-    return src, remove_unused_imports(src, deduplicate(all_imports + util_imports))
+    imports = deduplicate(all_imports + util_imports)
+    src = normalize_source(src, imports)
+    return src, remove_unused_imports(src, imports)
 
 def _inject_invalidate_check(src: str) -> str:
     """Insert 'if _invalidate(text): return False' into _validator after the span.text assignment."""

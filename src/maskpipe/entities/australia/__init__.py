@@ -7,9 +7,9 @@ from .au_tfn import AU_TFN
 AU = [AU_ABN, AU_ACN, AU_MEDICARE, AU_TFN]
 
 __all__ = [
+    "AU",
     "AU_ABN",
     "AU_ACN",
     "AU_MEDICARE",
     "AU_TFN",
-    "AU",
 ]

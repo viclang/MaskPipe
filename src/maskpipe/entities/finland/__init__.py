@@ -4,6 +4,6 @@ from .fi_personal_identity_code import FI_PERSONAL_IDENTITY_CODE
 FI = [FI_PERSONAL_IDENTITY_CODE]
 
 __all__ = [
-    "FI_PERSONAL_IDENTITY_CODE",
     "FI",
+    "FI_PERSONAL_IDENTITY_CODE",
 ]

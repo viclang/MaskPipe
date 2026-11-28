@@ -6,14 +6,16 @@ where the two agree and where they intentionally diverge (e.g. the native entity
 has stricter validation than Presidio's regex-only approach).
 """
 import pytest
+from presidio_converter import PresidioConverter
+from presidio_helpers import _convert_recognizer, skip_no_presidio
 from spacy.lang.en import English
 
 from maskpipe import PipelineBuilder
-from presidio_helpers import _convert_recognizer, skip_no_presidio
-from presidio_converter import PresidioConverter
 
 try:
-    from presidio_analyzer.predefined_recognizers.country_specific.us.us_ssn_recognizer import UsSsnRecognizer
+    from presidio_analyzer.predefined_recognizers.country_specific.us.us_ssn_recognizer import (
+        UsSsnRecognizer,
+    )
     HAS_PRESIDIO = True
 except ImportError:
     HAS_PRESIDIO = False

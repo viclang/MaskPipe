@@ -8,10 +8,10 @@ from .uk_vehicle_registration import UK_VEHICLE_REGISTRATION
 UK = [UK_NHS, UK_NINO, UK_PASSPORT, UK_POSTCODE, UK_VEHICLE_REGISTRATION]
 
 __all__ = [
+    "UK",
     "UK_NHS",
     "UK_NINO",
     "UK_PASSPORT",
     "UK_POSTCODE",
     "UK_VEHICLE_REGISTRATION",
-    "UK",
 ]

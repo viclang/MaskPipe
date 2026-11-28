@@ -3,6 +3,7 @@ from spacy.tokens import Span
 from .entity import Entity
 from .util import luhn_checksum
 
+
 def _validator(span: Span) -> bool:
     return luhn_checksum(''.join(filter(str.isdigit, span.text)))
 

@@ -4,13 +4,14 @@ Each component is a pure-data dataclass. Each system attaches one component.
 render.py consumes the entity; this file knows nothing about formatting.
 """
 from __future__ import annotations
+
 from dataclasses import dataclass
 from typing import Any, TypeVar
 
-from presidio_converter import PresidioConverter
-from presidio_analyzer import EntityRecognizer, PatternRecognizer
-
 from extractor import extract_custom_matcher, extract_validator
+from presidio_analyzer import EntityRecognizer, PatternRecognizer
+from presidio_converter import PresidioConverter
+
 from maskpipe.entities.entity import ContextPattern, Pattern
 
 T = TypeVar("T")
@@ -65,7 +66,7 @@ class RecognizerEntity:
     def __init__(self) -> None:
         self._components: dict[type, Any] = {}
 
-    def attach(self, component: Any) -> "RecognizerEntity":
+    def attach(self, component: Any) -> RecognizerEntity:
         self._components[type(component)] = component
         return self
 

@@ -6,9 +6,8 @@ It can:
 - Boost confidence scores based on context
 - Optionally change labels based on context
 """
-from spacy.tokens import Doc, Span
 from spacy.lang.nl import Dutch
-from maskpipe import ContextEnhancer
+from spacy.tokens import Doc, Span
 
 
 def span(doc: Doc, start: int, end: int, label: str, score: float = 0.6) -> Span:

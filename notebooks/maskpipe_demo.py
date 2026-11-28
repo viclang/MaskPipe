@@ -2,7 +2,7 @@
 # requires-python = ">=3.11,<3.14"
 # dependencies = [
 #     "maskpipe",
-#     "marimo>=0.23.3",
+#     "marimo>=0.23.11",
 #     "ipython",
 #     "gliner==0.2.26",
 #     "gliner[tokenizers]",
@@ -10,6 +10,7 @@
 #     "faker==38.2.0",
 #     "nl_core_news_sm @ https://github.com/explosion/spacy-models/releases/download/nl_core_news_sm-3.8.0/nl_core_news_sm-3.8.0-py3-none-any.whl",
 #     "pyzmq>=27.1.0",
+#     "spacy==3.8.18",
 # ]
 #
 # [tool.uv.sources]
@@ -19,34 +20,28 @@
 
 import marimo
 
-__generated_with = "0.23.9"
+__generated_with = "0.25.2"
 app = marimo.App(width="medium")
 
 
 @app.cell
 def _():
+    from typing import Any
+
     import marimo as mo
-    from spacy import displacy
     import spacy
-    from gliner import GLiNER
-    from maskpipe import PipelineBuilder, DocBuilder
-    from maskpipe.entity_mapper import GLINER_MAPPER
-    from maskpipe import entities
-    from maskpipe.entities import nl
     from faker import Faker
-    from typing import (
-        Any,
-        Dict,
-        List
-    )
+    from gliner import GLiNER
+    from spacy import displacy
+
+    from maskpipe import DocBuilder, PipelineBuilder, entities
+    from maskpipe.entities import nl
 
     return (
         Any,
-        Dict,
         DocBuilder,
         Faker,
         GLiNER,
-        List,
         PipelineBuilder,
         displacy,
         entities,
@@ -88,9 +83,9 @@ def _(nlp):
 
 
 @app.cell
-def _(Any, Dict, List, model, text_area):
+def _(Any, model, text_area):
     text = text_area.value
-    predicted_entities: List[Dict[str, Any]] = model.predict_entities(
+    predicted_entities: list[dict[str, Any]] = model.predict_entities(
         text,
         threshold=0.5,
         labels=[
@@ -110,7 +105,7 @@ def _(Any, Dict, List, model, text_area):
 
 
 @app.cell
-def _(DocBuilder, nlp, predicted_entities: "List[Dict[str, Any]]", text):
+def _(DocBuilder, nlp, predicted_entities: "list[dict[str, Any]]", text):
     doc = (DocBuilder(nlp, text)
         .with_gliner(predicted_entities)
         .build())

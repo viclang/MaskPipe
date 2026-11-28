@@ -1,9 +1,11 @@
 """Entity generated from presidio_analyzer.predefined_recognizers.country_specific.spain.es_nie_recognizer.EsNieRecognizer."""
 
 # BEGIN GENERATED: imports
-from maskpipe.entities.util import sanitize_value
 from spacy.tokens import Span
+
 from maskpipe.entities.entity import ContextPattern, Entity, Pattern
+from maskpipe.entities.util import sanitize_value
+
 # END GENERATED: imports
 
 # BEGIN GENERATED: patterns
@@ -27,10 +29,10 @@ _CONTEXT_PATTERNS: list[ContextPattern] = [
 # BEGIN GENERATED: validator
 def _validator(span: Span) -> bool:
     pattern_text = span.text
-    pattern_text = sanitize_value(pattern_text, [('-', ''), (' ', '')])
+    pattern_text = sanitize_value(pattern_text, [('-', ''), (' ', '')]).upper()
     letters = 'TRWAGMYFPDXBNJZSQVHLCKE'
     letter = pattern_text[-1]
-    if not pattern_text[1:-1].isdigit or pattern_text[:1] not in 'XYZ':
+    if not pattern_text[1:-1].isdigit() or pattern_text[:1] not in 'XYZ':
         return False
     if len(pattern_text) < 8 or len(pattern_text) > 9:
         return False

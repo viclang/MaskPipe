@@ -8,10 +8,10 @@ from .it_vat_code import IT_VAT_CODE
 IT = [IT_DRIVER_LICENSE, IT_FISCAL_CODE, IT_IDENTITY_CARD, IT_PASSPORT, IT_VAT_CODE]
 
 __all__ = [
+    "IT",
     "IT_DRIVER_LICENSE",
     "IT_FISCAL_CODE",
     "IT_IDENTITY_CARD",
     "IT_PASSPORT",
     "IT_VAT_CODE",
-    "IT",
 ]

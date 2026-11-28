@@ -5,7 +5,7 @@ from .sg_uen import SG_UEN
 SG = [SG_NRIC_FIN, SG_UEN]
 
 __all__ = [
+    "SG",
     "SG_NRIC_FIN",
     "SG_UEN",
-    "SG",
 ]

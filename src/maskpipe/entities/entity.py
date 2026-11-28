@@ -1,30 +1,24 @@
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, replace
 from typing import (
     Any,
-    Callable,
-    Dict,
-    List,
     NotRequired,
-    Optional,
     Required,
-    Tuple,
     TypedDict,
-    Union,
 )
 
 from spacy.tokens import Doc, Span
 
-RedactorFunc = Union[str, Callable[[], str], Callable[[str], str]]
-CustomMatcherFunc = Callable[[Doc], List[Tuple[int, int, float]]]
+RedactorFunc = str | Callable[[], str] | Callable[[str], str]
+CustomMatcherFunc = Callable[[Doc], list[tuple[int, int, float]]]
 
 class Pattern(TypedDict):
-    pattern: Required[Union[str, List[Dict[str, Any]]]]
+    pattern: Required[str | list[dict[str, Any]]]
     score: NotRequired[float]
     id: NotRequired[str]
 
 class ContextPattern(TypedDict):
-    pattern: Required[Union[str, List[Dict[str, Any]]]]
+    pattern: Required[str | list[dict[str, Any]]]
     score: NotRequired[float]
     context_label: NotRequired[str]
 
@@ -33,11 +27,11 @@ class Entity:
     """Configuration for a sensitive entity type."""
     
     label: str
-    patterns: Optional[Sequence[Pattern]] = None
-    custom_matcher: Optional[CustomMatcherFunc] = None
-    validator: Optional[Callable[[Span], bool]] = None
-    context_patterns: Optional[Sequence[ContextPattern]] = None
-    redactor: Optional[RedactorFunc] = None
+    patterns: Sequence[Pattern] | None = None
+    custom_matcher: CustomMatcherFunc | None = None
+    validator: Callable[[Span], bool] | None = None
+    context_patterns: Sequence[ContextPattern] | None = None
+    redactor: RedactorFunc | None = None
 
     def __post_init__(self):
         """Convert sequences to tuples for immutability."""

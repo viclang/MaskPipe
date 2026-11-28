@@ -1,9 +1,11 @@
 """Entity generated from presidio_analyzer.predefined_recognizers.country_specific.korea.kr_rrn_recognizer.KrRrnRecognizer."""
 
 # BEGIN GENERATED: imports
-from maskpipe.entities.util import sanitize_value
 from spacy.tokens import Span
+
 from maskpipe.entities.entity import ContextPattern, Entity, Pattern
+from maskpipe.entities.util import sanitize_value
+
 # END GENERATED: imports
 from .util import compute_checksum, validate_region_code
 
@@ -35,9 +37,7 @@ def _validator(span: Span) -> bool:
     if not sanitized_value.isdigit():
         return False
     region_code = int(sanitized_value[7:9])
-    if validate_region_code(region_code) and _validate_checksum(sanitized_value):
-        return True
-    return False
+    return validate_region_code(region_code) and _validate_checksum(sanitized_value)
 
 KR_RRN = Entity(
     label="KR_RRN",

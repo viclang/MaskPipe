@@ -1,10 +1,7 @@
 import inspect
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from pathlib import Path
 from typing import (
-    Callable,
-    Dict,
-    Union,
     cast,
 )
 
@@ -65,7 +62,7 @@ class Anonymizer(Pipe):
         return doc
 
     def add_redactors(
-        self, redactors: Dict[str, Union[str, NoArgReplacement, TextReplacement]]
+        self, redactors: dict[str, str | NoArgReplacement | TextReplacement]
     ) -> None:
         """
         Register or update replacement rules for entity types.
@@ -97,7 +94,7 @@ class Anonymizer(Pipe):
 
     def clear(self) -> None:
         """Remove all registered redactors."""
-        self._redactors: Dict[str, TextReplacement] = {}
+        self._redactors: dict[str, TextReplacement] = {}
 
     def _get_spans(self, doc: Doc) -> Iterable[Span]:
         if self.style == "ent":
@@ -106,7 +103,7 @@ class Anonymizer(Pipe):
         return self.spans_filter(spans)
 
     @staticmethod
-    def _normalize_redactor(redactor: Union[str, NoArgReplacement, TextReplacement]) -> TextReplacement:
+    def _normalize_redactor(redactor: str | NoArgReplacement | TextReplacement) -> TextReplacement:
         if isinstance(redactor, str):
             fixed = redactor
             return lambda _: fixed
@@ -187,8 +184,8 @@ class Anonymizer(Pipe):
             self, with redactors restored.
         """
         self.clear()
-        deserializers = {"redactors": lambda b: self._redactors.update(srsly.pickle_loads(b))} # ty:ignore[no-matching-overload]
-        util.from_bytes(bytes_data, deserializers, exclude) # ty:ignore[invalid-argument-type]
+        deserializers: dict[str, callable] = {"redactors": lambda b: self._redactors.update(srsly.pickle_loads(b))} # ty:ignore[no-matching-overload, invalid-type-form]
+        util.from_bytes(bytes_data, deserializers, exclude) 
         return self
 
     def to_bytes(
@@ -212,7 +209,7 @@ class Anonymizer(Pipe):
 
     def from_disk(
         self,
-        path: Union[str, Path],
+        path: str | Path,
         *,
         exclude: Iterable[str] = SimpleFrozenList(),
     ) -> "Anonymizer":
@@ -233,14 +230,14 @@ class Anonymizer(Pipe):
         """
         self.clear()
         path = ensure_path(path)
-        deserializers = {
+        deserializers: dict[str, callable] = {  # ty: ignore[invalid-type-form]
             "redactors": lambda p: self._redactors.update(read_pickle(p))
         }
-        util.from_disk(path, deserializers, exclude)  # ty:ignore[invalid-argument-type]
+        util.from_disk(path, deserializers, exclude)
         return self
 
     def to_disk(
-        self, path: Union[str, Path], *, exclude: Iterable[str] = SimpleFrozenList()
+        self, path: str | Path, *, exclude: Iterable[str] = SimpleFrozenList()
     ) -> None:
         """
         Save redactors to disk.
@@ -253,5 +250,5 @@ class Anonymizer(Pipe):
             Ignored; kept for compatibility with spaCy's serialisation protocol.
         """
         path = ensure_path(path)
-        serializers = {"redactors": lambda p: write_pickle(p, self._redactors)}
-        util.to_disk(path, serializers, exclude)  # ty:ignore[invalid-argument-type]
+        serializers: dict[str, callable] = {"redactors": lambda p: write_pickle(p, self._redactors)}  # ty: ignore[invalid-type-form]
+        util.to_disk(path, serializers, exclude)
