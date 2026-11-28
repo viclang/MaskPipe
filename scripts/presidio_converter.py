@@ -1,12 +1,11 @@
 from __future__ import annotations
 
 import re
-from typing import List, Optional
 
 from maskpipe.entities.entity import ContextPattern, Pattern
 
 try:
-    from presidio_analyzer import PatternRecognizer
+    from presidio_analyzer import PatternRecognizer  # noqa: F401 - availability check
 except ImportError:
     raise ImportError(
         "presidio-analyzer is required to use presidio_converter. "
@@ -50,7 +49,7 @@ class PresidioConverter:
     _CC_MASK = re.compile(r"\[[^\]]*\]")
     _MARKER = "\x00"
 
-    def translate_pattern(self, regex: str, score: float) -> List[Pattern]:
+    def translate_pattern(self, regex: str, score: float) -> list[Pattern]:
         """Translate a Presidio regex to one or two maskpipe Pattern dicts.
 
         Always produces the original as a single-token pattern (covers tokenizers
@@ -98,7 +97,7 @@ class PresidioConverter:
         else:
             sep_token = {}
 
-        tokens: List[dict] = []
+        tokens: list[dict] = []
         for part in bounded[:-1]:
             tokens.append({"TEXT": {"REGEX": part}})
             if sep_token:
@@ -111,7 +110,7 @@ class PresidioConverter:
     def _split_at_matches(regex: str, matches: list) -> tuple:
         """Split regex at separator match positions; return (parts, has_hyphen, has_space, has_dot, has_slash)."""
         has_hyphen = has_space = has_dot = has_slash = False
-        parts: List[str] = []
+        parts: list[str] = []
         prev = 0
         for m in matches:
             parts.append(regex[prev:m.start()])
@@ -131,7 +130,7 @@ class PresidioConverter:
     @staticmethod
     def _split_at_positions(regex: str, positions: list) -> list:
         """Split regex at specific character positions (width 1)."""
-        parts: List[str] = []
+        parts: list[str] = []
         prev = 0
         for pos in positions:
             parts.append(regex[prev:pos])
@@ -157,12 +156,12 @@ class PresidioConverter:
         return True
 
     def translate_context(
-        self, context: Optional[List[str]]
-    ) -> Optional[List[ContextPattern]]:
+        self, context: list[str] | None
+    ) -> list[ContextPattern] | None:
         if not context:
             return None
-        single_words: List[str] = []
-        patterns: List[ContextPattern] = []
+        single_words: list[str] = []
+        patterns: list[ContextPattern] = []
         for phrase in context:
             tokens = phrase.lower().split()
             if len(tokens) == 1:

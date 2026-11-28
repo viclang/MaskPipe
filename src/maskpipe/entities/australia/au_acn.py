@@ -1,9 +1,11 @@
 """Entity generated from presidio_analyzer.predefined_recognizers.country_specific.australia.au_acn_recognizer.AuAcnRecognizer."""
 
 # BEGIN GENERATED: imports
-from maskpipe.entities.util import sanitize_value
 from spacy.tokens import Span
+
 from maskpipe.entities.entity import ContextPattern, Entity, Pattern
+from maskpipe.entities.util import sanitize_value
+
 # END GENERATED: imports
 
 # BEGIN GENERATED: patterns
@@ -35,7 +37,7 @@ def _validator(span: Span) -> bool:
     for i in range(8):
         sum_product += acn_list[i] * weight[i]
     remainder = sum_product % 10
-    complement = 10 - remainder
+    complement = (10 - remainder) % 10
     return complement == acn_list[-1]
 # END GENERATED: validator
 

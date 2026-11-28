@@ -25,28 +25,24 @@ app = marimo.App(width="medium")
 
 @app.cell
 def _():
+    from typing import Any
+
     import marimo as mo
-    from spacy import displacy
     import spacy
-    from gliner import GLiNER
-    from maskpipe import PipelineBuilder, DocBuilder
-    from maskpipe.entity_mapper import GLINER_MAPPER
-    from maskpipe import entities
-    from maskpipe.entities import nl
     from faker import Faker
-    from typing import (
-        Any,
-        Dict,
-        List
-    )
+    from gliner import GLiNER
+    from spacy import displacy
+
+    from maskpipe import DocBuilder, PipelineBuilder, entities
+    from maskpipe.entities import nl
 
     return (
         Any,
-        Dict,
+        dict,
         DocBuilder,
         Faker,
         GLiNER,
-        List,
+        list,
         PipelineBuilder,
         displacy,
         entities,
@@ -61,7 +57,7 @@ def _(mo):
     text_area = mo.ui.text_area(
               value="Mijn naam is Anna de Vries en ik wil graag een melding doen over een probleem dat ik heb ervaren bij het Medisch Centrum Amsterdam. Tijdens mijn opname in het ziekenhuis vorig jaar ontving ik een onjuiste behandeling, wat heeft geleid tot ernstige bijwerkingen van het medicijn metoprolol. Ik heb dit meerdere keren besproken met mijn behandelend arts, maar zonder resultaat. Mijn bsnnummer is 692 015 644 en mijn telefoonnummer is 0612345678. Ik ben woonachtig aan de Dorpsstraat 42 in Haarlem en ben verzekerd bij Zorgzaam Verzekeringen. Ik werk zelf als verpleegkundige bij het Woonzorgcentrum De Lentehof, waar ik dagelijks mensen help met dementiezorg. Mijn e-mailadres is anna.devries1980@gmail.com en ik wil erop aandringen dat deze klacht serieus wordt genomen. De communicatie met de organisatie houdt te wensen over. Ik voel mij onvoldoende gehoord en wil dat hier iets aan wordt gedaan. Uiteindelijk wil ik benadrukken dat deze situatie mijn vertrouwen in de zorginstelling aanzienlijk heeft geschaad. geboren 2024-01-15T14:30:45.123Z of de veertiende van januari 2025",
      rows= 10)
-    text_area
+    text_area  # noqa: B018 - marimo cell output
     return (text_area,)
 
 
@@ -84,7 +80,6 @@ def _(Faker, GLiNER, PipelineBuilder, entities, nl, spacy):
 @app.cell
 def _(nlp):
     print(nlp.pipe_names)
-    return
 
 
 @app.cell
@@ -110,7 +105,7 @@ def _(Any, Dict, List, model, text_area):
 
 
 @app.cell
-def _(DocBuilder, nlp, predicted_entities: "List[Dict[str, Any]]", text):
+def _(DocBuilder, nlp, predicted_entities, text):
     doc = (DocBuilder(nlp, text)
         .with_gliner(predicted_entities)
         .build())
@@ -142,13 +137,11 @@ def _(displacy, doc, mo):
     )
 
     mo.iframe(html, width="100%")
-    return
 
 
 @app.cell
 def _(doc):
     print(doc._.masked)
-    return
 
 
 @app.cell
@@ -163,7 +156,6 @@ def _(doc):
         print(f"Text: {span.text}, Label: {span.label_}, Score: {span._.score:.2f}")
         if span._.context:
             print(f"Context Found: {span._.context}")
-    return
 
 
 if __name__ == "__main__":

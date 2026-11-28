@@ -5,7 +5,7 @@ from .es_nif import ES_NIF
 ES = [ES_NIE, ES_NIF]
 
 __all__ = [
+    "ES",
     "ES_NIE",
     "ES_NIF",
-    "ES",
 ]

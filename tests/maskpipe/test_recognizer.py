@@ -1,5 +1,6 @@
 from spacy.lang.nl import Dutch
 
+
 def test_pattern_without_score_gets_default_score():
     nlp = Dutch()
     default_score = 0.8

@@ -1,13 +1,17 @@
-from typing import List, Tuple
+
+from collections.abc import Sequence
+
 from phonenumbers import PhoneNumberMatcher as Matcher
 from spacy.tokens import Doc
+
 from .entity import Entity
 
-class PhoneNumberMatcher():
+
+class PhoneNumberMatcher:
     """Custom matcher for phone numbers using the phonenumbers library."""
     
     def __init__(self,
-        regions: List[str]= ["NL", "BE", "DE", "FR", "IT", "ES", "US", "UK"],
+        regions: Sequence[str] = ("NL", "BE", "DE", "FR", "IT", "ES", "US", "UK"),
         leniency: int = 1,
         score: float = 0.4
     ):
@@ -15,7 +19,7 @@ class PhoneNumberMatcher():
         self.leniency = leniency
         self.score = score
     
-    def __call__(self, doc: Doc) -> List[Tuple[int, int, float]]:
+    def __call__(self, doc: Doc) -> list[tuple[int, int, float]]:
         matches = []
         for region in self.regions:
             for match in Matcher(text=doc.text, region=region, leniency=self.leniency):
@@ -23,7 +27,7 @@ class PhoneNumberMatcher():
                     span = doc.char_span(match.start, match.end)
                     if span:
                         matches.append((span.start, span.end, self.score))                            
-                except Exception:
+                except Exception:  # noqa: BLE001, S112 - skip matches spaCy can't map to tokens
                     continue
         return matches 
 

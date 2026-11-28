@@ -27,11 +27,10 @@ app = marimo.App(width="medium")
 @app.cell
 def _():
     import pandas as pd
-    from maskpipe import PipelineBuilder, StructuredAnalyzer, GLINER_MAPPER
-    from maskpipe import entities
-    from maskpipe.entities import nl
     import spacy
     from gliner import GLiNER
+
+    from maskpipe import GLINER_MAPPER, PipelineBuilder, StructuredAnalyzer
 
     return (
         GLINER_MAPPER,
@@ -54,7 +53,6 @@ def _(GLiNER, PipelineBuilder, spacy):
 @app.cell
 def _(nlp):
     print(nlp.pipe_names)
-    return
 
 
 @app.cell
@@ -82,8 +80,7 @@ def _(GLINER_MAPPER, StructuredAnalyzer, model, nlp, pd):
         ),
         entity_mapper=GLINER_MAPPER,
     )
-    results
-    return
+    results  # noqa: B018 - marimo cell output
 
 
 if __name__ == "__main__":

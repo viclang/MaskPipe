@@ -4,6 +4,6 @@ from .th_tnin import TH_TNIN
 TH = [TH_TNIN]
 
 __all__ = [
-    "TH_TNIN",
     "TH",
+    "TH_TNIN",
 ]

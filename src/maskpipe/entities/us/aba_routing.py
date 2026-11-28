@@ -1,9 +1,11 @@
 """Entity generated from presidio_analyzer.predefined_recognizers.country_specific.us.aba_routing_recognizer.AbaRoutingRecognizer."""
 
 # BEGIN GENERATED: imports
-from maskpipe.entities.util import sanitize_value
 from spacy.tokens import Span
+
 from maskpipe.entities.entity import ContextPattern, Entity, Pattern
+from maskpipe.entities.util import sanitize_value
+
 # END GENERATED: imports
 
 # BEGIN GENERATED: patterns

@@ -23,25 +23,25 @@ def _build_util_fingerprints() -> None:
     _CANONICAL = {
         "_sanitize_value": (
             "sanitize_value",
-            "def _sanitize_value(text, replacement_pairs):\n"
+            ("def _sanitize_value(text, replacement_pairs):\n"
             "    for search_string, replacement_string in replacement_pairs:\n"
             "        text = text.replace(search_string, replacement_string)\n"
-            "    return text",
+            "    return text"),
         ),
         "_luhn_checksum": (
             "luhn_checksum",
-            "def _luhn_checksum(digits):\n"
+            ("def _luhn_checksum(digits):\n"
             "    nums = [int(d) for d in digits]\n"
             "    odd_digits = nums[-1::-2]\n"
             "    even_digits = nums[-2::-2]\n"
             "    checksum = sum(odd_digits)\n"
             "    for d in even_digits:\n"
             "        checksum += sum(int(dig) for dig in str(d * 2))\n"
-            "    return checksum % 10 == 0",
+            "    return checksum % 10 == 0"),
         ),
         "_is_verhoeff_number": (
             "is_verhoeff_number",
-            "def _is_verhoeff_number(input_number):\n"
+            ("def _is_verhoeff_number(input_number):\n"
             "    __d__ = [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], [1, 2, 3, 4, 0, 6, 7, 8, 9, 5], [2, 3, 4, 0, 1, 7, 8, 9, 5, 6], [3, 4, 0, 1, 2, 8, 9, 5, 6, 7], [4, 0, 1, 2, 3, 9, 5, 6, 7, 8], [5, 9, 8, 7, 6, 0, 4, 3, 2, 1], [6, 5, 9, 8, 7, 1, 0, 4, 3, 2], [7, 6, 5, 9, 8, 2, 1, 0, 4, 3], [8, 7, 6, 5, 9, 3, 2, 1, 0, 4], [9, 8, 7, 6, 5, 4, 3, 2, 1, 0]]\n"
             "    __p__ = [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], [1, 5, 7, 6, 2, 8, 3, 0, 9, 4], [5, 8, 0, 3, 7, 9, 6, 1, 4, 2], [8, 9, 1, 6, 0, 4, 3, 5, 2, 7], [9, 4, 5, 3, 1, 2, 6, 8, 7, 0], [4, 2, 8, 6, 5, 7, 3, 9, 0, 1], [2, 7, 9, 3, 8, 0, 6, 4, 1, 5], [7, 0, 4, 6, 9, 1, 3, 2, 5, 8]]\n"
             "    __inv__ = [0, 4, 3, 2, 1, 5, 6, 7, 8, 9]\n"
@@ -49,7 +49,7 @@ def _build_util_fingerprints() -> None:
             "    inverted_number = list(map(int, reversed(str(input_number))))\n"
             "    for i in range(len(inverted_number)):\n"
             "        c = __d__[c][__p__[i % 8][inverted_number[i]]]\n"
-            "    return __inv__[c] == 0",
+            "    return __inv__[c] == 0"),
         ),
     }
     for extracted_name, (util_name, src) in _CANONICAL.items():
@@ -262,9 +262,7 @@ def inline_single_return_functions(src: str, keep: set[str] = frozenset()) -> st
                     and isinstance(body[1].value, ast.Name)
                     and len(body[0].targets) == 1
                     and isinstance(body[0].targets[0], ast.Name)
-                    and body[0].targets[0].id == body[1].value.id):
-                inlineable[node.name] = ([a.arg for a in node.args.args], body[0].value)
-            elif len(body) == 1 and isinstance(body[0], ast.Return) and body[0].value is not None:
+                    and body[0].targets[0].id == body[1].value.id) or len(body) == 1 and isinstance(body[0], ast.Return) and body[0].value is not None:
                 inlineable[node.name] = ([a.arg for a in node.args.args], body[0].value)
 
         if not inlineable:

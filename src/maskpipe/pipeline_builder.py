@@ -1,8 +1,5 @@
 from typing import (
     Any,
-    Dict,
-    List,
-    Optional,
     cast,
 )
 
@@ -13,12 +10,13 @@ from .context_enhancer import ContextEnhancer
 from .entities.entity import Entity
 from .recognizer import Recognizer
 
+
 def partition_entities(
-    entities: List[Entity],
-    components: List[str],
-    label_mapping: Dict[str, str],
-) -> Dict[str, Dict[str, Any]]:
-    batch: Dict[str, Dict[str, Any]] = {
+    entities: list[Entity],
+    components: list[str],
+    label_mapping: dict[str, str],
+) -> dict[str, dict[str, Any]]:
+    batch: dict[str, dict[str, Any]] = {
         "recognizer": {"patterns": [], "custom_matchers": {}, "validators": {}},
         "context_enhancer": {"patterns": []},
         "anonymizer": {"redactors": {}},
@@ -36,15 +34,13 @@ def partition_entities(
             if entity.validator:
                 batch["recognizer"]["validators"][label] = entity.validator
 
-        if "context_enhancer" in components:
-            if entity.context_patterns:
-                batch["context_enhancer"]["patterns"].extend(
-                    {**pattern, "label": label} for pattern in entity.context_patterns
-                )
+        if "context_enhancer" in components and entity.context_patterns:
+            batch["context_enhancer"]["patterns"].extend(
+                {**pattern, "label": label} for pattern in entity.context_patterns
+            )
 
-        if "anonymizer" in components:
-            if entity.redactor:
-                batch["anonymizer"]["redactors"][label] = entity.redactor
+        if "anonymizer" in components and entity.redactor:
+            batch["anonymizer"]["redactors"][label] = entity.redactor
 
     return batch
 
@@ -56,8 +52,8 @@ class PipelineBuilder:
             self,
             nlp: Language,
             *,
-            label_mapping: Optional[Dict[str, str]] = None,
-            disable: Optional[List[str]] = None
+            label_mapping: dict[str, str] | None = None,
+            disable: list[str] | None = None
         ):
         self.components = ["recognizer", "context_enhancer", "conflict_resolver", "anonymizer"]
         self.nlp = nlp
@@ -73,7 +69,7 @@ class PipelineBuilder:
             if not nlp.has_pipe(component):
                 nlp.add_pipe(component)
         
-    def add_entities(self, entities: List[Entity]):
+    def add_entities(self, entities: list[Entity]):
         """Partition entities and add their patterns, matchers, and redactors to relevant components."""
 
         batch = partition_entities(entities, self.components, self.label_mapping)

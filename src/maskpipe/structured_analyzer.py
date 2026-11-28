@@ -1,27 +1,24 @@
 import random
-from collections import Counter, defaultdict
-from collections.abc import Iterable
+from collections import defaultdict
+from collections.abc import Callable, Iterable
 from typing import (
     Any,
-    Callable,
-    Dict,
-    List,
     NotRequired,
-    Optional,
-    Set,
     TypedDict,
 )
+
 from spacy.language import Language
 from spacy.tokens import Span
+
 from .constants import SPANS_KEY
 from .doc_builder import DocBuilder
 from .entity_mapper import (
-    BaseEntityMapper,
-    EntityResult,
-    GLINER_MAPPER,
     GLINER2_MAPPER,
+    GLINER_MAPPER,
     HF_NER_MAPPER,
     OPENMED_MAPPER,
+    BaseEntityMapper,
+    EntityResult,
 )
 from .span_filter import hierarchical_merge_filter
 
@@ -37,8 +34,8 @@ class LabelStats(TypedDict):
 class ColumnAnalysis(TypedDict):
     label: str
     score: float  # coverage × average entity confidence for the winning label
-    entity_distribution: Dict[str, LabelStats]
-    entities: NotRequired[List[EntityResult]]
+    entity_distribution: dict[str, LabelStats]
+    entities: NotRequired[list[EntityResult]]
 
 SpansFilterFunc = Callable[[Iterable[Span]], Iterable[Span]]
 
@@ -49,7 +46,7 @@ class StructuredAnalyzer:
         self,
         nlp: Language,
         *,
-        label_mapping: Optional[Dict[str, str]] = None,
+        label_mapping: dict[str, str] | None = None,
         spans_key: str = SPANS_KEY,
         spans_filter: SpansFilterFunc = hierarchical_merge_filter,
         default_score: float = 0.6,
@@ -62,15 +59,15 @@ class StructuredAnalyzer:
 
     def analyze(
         self,
-        data: Dict[str, List[Any]],
-        batch_extractor: Optional[Callable[[List[str]], List[Any]]] = None,
+        data: dict[str, list[Any]],
+        batch_extractor: Callable[[list[str]], list[Any]] | None = None,
         *,
-        n: Optional[int] = None,
-        entity_mapper: Optional[BaseEntityMapper] = None,
+        n: int | None = None,
+        entity_mapper: BaseEntityMapper | None = None,
         alignment_mode: str = "strict",
-        random_state: Optional[int] = DEFAULT_RANDOM_STATE,
+        random_state: int | None = DEFAULT_RANDOM_STATE,
         include_entities: bool = False,
-    ) -> Dict[str, ColumnAnalysis]:
+    ) -> dict[str, ColumnAnalysis]:
         if not data:
             return {}
 
@@ -81,7 +78,7 @@ class StructuredAnalyzer:
             n = len(first_values)
 
         rng = random.Random(random_state)
-        results: Dict[str, ColumnAnalysis] = {}
+        results: dict[str, ColumnAnalysis] = {}
 
         for column, values in data.items():
             non_null_values = [v for v in values if v is not None and str(v).strip()]
@@ -103,8 +100,8 @@ class StructuredAnalyzer:
                 default_score=self.default_score,
             )
 
-            all_entities: List[EntityResult] = []
-            cell_label_sets: List[Set[str]] = []
+            all_entities: list[EntityResult] = []
+            cell_label_sets: list[set[str]] = []
 
             for doc in self.nlp.pipe(docs):
                 cell_label_set, doc_entities = self._process_doc(doc)
@@ -117,14 +114,14 @@ class StructuredAnalyzer:
 
     def analyze_gliner(
         self,
-        data: Dict[str, List[Any]],
-        batch_extractor: Callable[[List[str]], List[Any]],
+        data: dict[str, list[Any]],
+        batch_extractor: Callable[[list[str]], list[Any]],
         *,
-        n: Optional[int] = None,
+        n: int | None = None,
         alignment_mode: str = "strict",
-        random_state: Optional[int] = DEFAULT_RANDOM_STATE,
+        random_state: int | None = DEFAULT_RANDOM_STATE,
         include_entities: bool = False,
-    ) -> Dict[str, ColumnAnalysis]:
+    ) -> dict[str, ColumnAnalysis]:
         """Analyze with GLiNER. ``batch_extractor`` should return raw ``predict_entities()`` output."""
         return self.analyze(
             data,
@@ -138,14 +135,14 @@ class StructuredAnalyzer:
 
     def analyze_transformers(
         self,
-        data: Dict[str, List[Any]],
-        batch_extractor: Callable[[List[str]], List[Any]],
+        data: dict[str, list[Any]],
+        batch_extractor: Callable[[list[str]], list[Any]],
         *,
-        n: Optional[int] = None,
+        n: int | None = None,
         alignment_mode: str = "strict",
-        random_state: Optional[int] = DEFAULT_RANDOM_STATE,
+        random_state: int | None = DEFAULT_RANDOM_STATE,
         include_entities: bool = False,
-    ) -> Dict[str, ColumnAnalysis]:
+    ) -> dict[str, ColumnAnalysis]:
         """Analyze with HuggingFace NER pipeline output."""
         return self.analyze(
             data,
@@ -159,16 +156,16 @@ class StructuredAnalyzer:
 
     def analyze_gliner2(
         self,
-        data: Dict[str, List[Any]],
-        batch_extractor: Callable[[List[str]], List[Any]],
+        data: dict[str, list[Any]],
+        batch_extractor: Callable[[list[str]], list[Any]],
         *,
-        n: Optional[int] = None,
+        n: int | None = None,
         alignment_mode: str = "strict",
-        random_state: Optional[int] = DEFAULT_RANDOM_STATE,
+        random_state: int | None = DEFAULT_RANDOM_STATE,
         include_entities: bool = False,
-    ) -> Dict[str, ColumnAnalysis]:
+    ) -> dict[str, ColumnAnalysis]:
         """Analyze with GLiNER2. Unwraps the outer list from each result before mapping."""
-        def _extract(texts: List[str]) -> List[Any]:
+        def _extract(texts: list[str]) -> list[Any]:
             return [r[0] if r else {} for r in batch_extractor(texts)]
         return self.analyze(
             data,
@@ -182,16 +179,16 @@ class StructuredAnalyzer:
 
     def analyze_openmed(
         self,
-        data: Dict[str, List[Any]],
-        batch_extractor: Callable[[List[str]], List[Any]],
+        data: dict[str, list[Any]],
+        batch_extractor: Callable[[list[str]], list[Any]],
         *,
-        n: Optional[int] = None,
+        n: int | None = None,
         alignment_mode: str = "strict",
-        random_state: Optional[int] = DEFAULT_RANDOM_STATE,
+        random_state: int | None = DEFAULT_RANDOM_STATE,
         include_entities: bool = False,
-    ) -> Dict[str, ColumnAnalysis]:
+    ) -> dict[str, ColumnAnalysis]:
         """Analyze with OpenMed. Calls ``.to_dict()`` on each PredictionResult before mapping."""
-        def _extract(texts: List[str]) -> List[Any]:
+        def _extract(texts: list[str]) -> list[Any]:
             return [r.to_dict() if r else {} for r in batch_extractor(texts)]
         return self.analyze(
             data,
@@ -203,7 +200,7 @@ class StructuredAnalyzer:
             include_entities=include_entities,
         )
 
-    def _process_doc(self, doc) -> tuple[Set[str], List[EntityResult]]:
+    def _process_doc(self, doc) -> tuple[set[str], list[EntityResult]]:
         if doc.ents:
             ents = doc.ents
         else:
@@ -212,8 +209,8 @@ class StructuredAnalyzer:
         if not ents:
             return set(), []
 
-        unique_labels: Set[str] = set()
-        entities: List[EntityResult] = []
+        unique_labels: set[str] = set()
+        entities: list[EntityResult] = []
 
         for ent in ents:
             unique_labels.add(ent.label_)
@@ -234,8 +231,8 @@ class StructuredAnalyzer:
 
     def _classify_column(
         self,
-        cell_label_sets: List[Set[str]],
-        all_entities: List[EntityResult],
+        cell_label_sets: list[set[str]],
+        all_entities: list[EntityResult],
         include_entities: bool,
     ) -> ColumnAnalysis:
         _empty = ColumnAnalysis(
@@ -252,12 +249,12 @@ class StructuredAnalyzer:
         if non_pii_count == total_cells:
             return _empty
 
-        label_cell_counts: Dict[str, int] = defaultdict(int)
+        label_cell_counts: dict[str, int] = defaultdict(int)
         for label_set in cell_label_sets:
             for label in label_set:
                 label_cell_counts[label] += 1
 
-        label_score_lists: Dict[str, List[float]] = defaultdict(list)
+        label_score_lists: dict[str, list[float]] = defaultdict(list)
         for e in all_entities:
             label_score_lists[e['label']].append(e['score'])
 
@@ -265,7 +262,7 @@ class StructuredAnalyzer:
             scores = label_score_lists.get(label, [])
             return sum(scores) / len(scores) if scores else 0.0
 
-        entity_distribution: Dict[str, LabelStats] = {
+        entity_distribution: dict[str, LabelStats] = {
             label: LabelStats(
                 coverage=count / total_cells,
                 score=avg_label_score(label),

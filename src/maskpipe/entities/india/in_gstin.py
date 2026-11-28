@@ -2,7 +2,9 @@
 
 # BEGIN GENERATED: imports
 from spacy.tokens import Span
+
 from maskpipe.entities.entity import ContextPattern, Entity, Pattern
+
 # END GENERATED: imports
 
 # BEGIN GENERATED: patterns
@@ -39,14 +41,12 @@ def _validate_pan_format(pan: str) -> bool:
     if len(pan) != 10:
         return False
     first_five = pan[:5]
-    letter_count = sum((1 for c in first_five if c.isalpha()))
+    letter_count = sum(1 for c in first_five if c.isalpha())
     if letter_count < 3:
         return False
     if not pan[5:9].isdigit():
         return False
-    if not pan[9].isalpha():
-        return False
-    return True
+    return pan[9].isalpha()
 
 def _validate_gstin(gstin: str) -> bool:
     if len(gstin) != 15:
@@ -63,9 +63,7 @@ def _validate_gstin(gstin: str) -> bool:
     if gstin[13] != 'Z':
         return False
     checksum = gstin[14]
-    if not checksum.isalnum():
-        return False
-    return True
+    return checksum.isalnum()
 
 def _validator(span: Span) -> bool:
     pattern_text = span.text

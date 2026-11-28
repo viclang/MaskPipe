@@ -3,11 +3,11 @@
 Integration tests that require presidio-analyzer are skipped when
 the package is not installed.
 """
-import pytest
-from spacy.lang.en import English
+from typing import ClassVar
 
-from presidio_helpers import _convert_recognizer, skip_no_presidio
 from presidio_converter import PresidioConverter
+from presidio_helpers import _convert_recognizer, skip_no_presidio
+from spacy.lang.en import English
 
 try:
     from presidio_analyzer import Pattern, PatternRecognizer
@@ -50,8 +50,8 @@ def test_translate_context_uses_context_boost():
 @skip_no_presidio
 def test_convert_pattern_recognizer_produces_entity():
     class SimpleRecognizer(PatternRecognizer):
-        PATTERNS = [Pattern("test", r"\b\d{9}\b", 0.5)]
-        CONTEXT = ["test", "number"]
+        PATTERNS: ClassVar = [Pattern("test", r"\b\d{9}\b", 0.5)]
+        CONTEXT: ClassVar = ["test", "number"]
 
         def __init__(self):
             super().__init__(supported_entity="TEST_NUM", patterns=self.PATTERNS, context=self.CONTEXT)
@@ -69,8 +69,8 @@ def test_convert_pattern_recognizer_produces_entity():
 @skip_no_presidio
 def test_convert_pattern_recognizer_with_validator():
     class ValidatedRecognizer(PatternRecognizer):
-        PATTERNS = [Pattern("test", r"\b\d{9}\b", 0.5)]
-        CONTEXT = []
+        PATTERNS: ClassVar = [Pattern("test", r"\b\d{9}\b", 0.5)]
+        CONTEXT: ClassVar = []
 
         def __init__(self):
             super().__init__(supported_entity="VALIDATED", patterns=self.PATTERNS, context=self.CONTEXT)
@@ -105,7 +105,9 @@ def test_convert_all_returns_list():
 
 @skip_no_presidio
 def test_convert_au_abn_recognizer():
-    from presidio_analyzer.predefined_recognizers.country_specific.australia.au_abn_recognizer import AuAbnRecognizer
+    from presidio_analyzer.predefined_recognizers.country_specific.australia.au_abn_recognizer import (
+        AuAbnRecognizer,
+    )
 
     entity = _convert_recognizer(PresidioConverter(), AuAbnRecognizer())
 
@@ -117,7 +119,9 @@ def test_convert_au_abn_recognizer():
 
 @skip_no_presidio
 def test_au_abn_validator_rejects_invalid():
-    from presidio_analyzer.predefined_recognizers.country_specific.australia.au_abn_recognizer import AuAbnRecognizer
+    from presidio_analyzer.predefined_recognizers.country_specific.australia.au_abn_recognizer import (
+        AuAbnRecognizer,
+    )
 
     entity = _convert_recognizer(PresidioConverter(), AuAbnRecognizer())
 
@@ -129,7 +133,9 @@ def test_au_abn_validator_rejects_invalid():
 
 @skip_no_presidio
 def test_convert_uk_nhs_recognizer():
-    from presidio_analyzer.predefined_recognizers.country_specific.uk.uk_nhs_recognizer import NhsRecognizer
+    from presidio_analyzer.predefined_recognizers.country_specific.uk.uk_nhs_recognizer import (
+        NhsRecognizer,
+    )
 
     entity = _convert_recognizer(PresidioConverter(), NhsRecognizer())
 

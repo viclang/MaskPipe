@@ -13,17 +13,18 @@ from presidio_analyzer import RecognizerResult as _RC
 logger = logging.getLogger(__name__)
 
 from .ast_utils import (
-    is_presidio,
-    SelfAttrInliner,
     GlobalConstantInliner,
-    local_names,
-    free_names,
-    resolve_imports,
-    drop_presidio_return_type,
-    remove_docstring,
+    SelfAttrInliner,
     deduplicate,
+    drop_presidio_return_type,
+    free_names,
+    is_presidio,
+    local_names,
+    remove_docstring,
+    resolve_imports,
 )
-from .presidio_fixes import wrap_bool_returns, remove_unused_imports
+from .presidio_fixes import remove_unused_imports, wrap_bool_returns
+
 
 class SelfMethodInliner(ast.NodeTransformer):
     """Replace self.method(args) with extracted helper _method(args)."""

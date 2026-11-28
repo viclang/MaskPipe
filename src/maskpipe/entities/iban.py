@@ -2,6 +2,7 @@ from schwifty import IBAN as schwiftyIBAN
 
 from .entity import Entity
 
+
 def _iban_validator(iban) -> bool:
     iban =schwiftyIBAN(iban, allow_invalid=True)
     return iban.is_valid

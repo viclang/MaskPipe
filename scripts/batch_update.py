@@ -5,7 +5,7 @@ Change this file when the update strategy or init-refresh logic needs to change.
 import sys
 from pathlib import Path
 
-from codegen import generate, GENERATED_MARKER
+from codegen import GENERATED_MARKER, generate
 from paths import derive_output_path, write_entity_file
 from presidio_analyzer import EntityRecognizer
 from presidio_converter import PresidioConverter
@@ -50,7 +50,7 @@ def update_all(entities_root: Path, context_boost: float, *, add_new: bool = Fal
                 recognizer = cls()
                 if not recognizer.supported_entities:
                     continue
-            except Exception:
+            except Exception:  # noqa: BLE001, S112 - skip recognizers that can't be built standalone
                 continue
             out = derive_output_path(
                 cls.__module__,

@@ -2,8 +2,11 @@
 
 # BEGIN GENERATED: imports
 from collections import defaultdict
+
 from spacy.tokens import Span
+
 from maskpipe.entities.entity import ContextPattern, Entity, Pattern
+
 # END GENERATED: imports
 
 # BEGIN GENERATED: patterns
@@ -48,15 +51,14 @@ def _validator(span: Span) -> bool:
             delimiter_counts[c] += 1
     if len(delimiter_counts.keys()) > 1:
         return False
-    only_digits = ''.join((c for c in pattern_text if c.isdigit()))
-    if all((only_digits[0] == c for c in only_digits)):
+    only_digits = ''.join(c for c in pattern_text if c.isdigit())
+    if all(only_digits[0] == c for c in only_digits):
         return False
     if only_digits[3:5] == '00' or only_digits[5:] == '0000':
         return False
-    for sample_ssn in ('000', '666', '123456789', '98765432', '078051120'):
-        if only_digits.startswith(sample_ssn):
-            return False
-    return True
+    if only_digits[:3] in ('000', '666'):
+        return False
+    return only_digits not in ('123456789', '987654320', '078051120')
 # END GENERATED: validator
 
 US_SSN = Entity(

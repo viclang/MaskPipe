@@ -8,10 +8,10 @@ from .kr_rrn import KR_RRN
 KR = [KR_BRN, KR_DRIVER_LICENSE, KR_FRN, KR_PASSPORT, KR_RRN]
 
 __all__ = [
+    "KR",
     "KR_BRN",
     "KR_DRIVER_LICENSE",
     "KR_FRN",
     "KR_PASSPORT",
     "KR_RRN",
-    "KR",
 ]

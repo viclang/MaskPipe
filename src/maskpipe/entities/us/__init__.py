@@ -14,8 +14,9 @@ US = [ABA_ROUTING_NUMBER, US_BANK_ACCOUNT, MEDICAL_LICENSE, US_BANK_NUMBER, US_D
 
 __all__ = [
     "ABA_ROUTING_NUMBER",
-    "US_BANK_ACCOUNT",
     "MEDICAL_LICENSE",
+    "US",
+    "US_BANK_ACCOUNT",
     "US_BANK_NUMBER",
     "US_DRIVER_LICENSE",
     "US_ITIN",
@@ -23,5 +24,4 @@ __all__ = [
     "US_NPI",
     "US_PASSPORT",
     "US_SSN",
-    "US",
 ]

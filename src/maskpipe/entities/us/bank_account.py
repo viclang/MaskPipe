@@ -8,6 +8,7 @@ from spacy.tokens import Span
 
 from ..entity import Entity
 
+
 def _valid_bank_account(span: Span) -> bool:
     """Basic validation for bank account numbers."""
     text = span.text.strip()

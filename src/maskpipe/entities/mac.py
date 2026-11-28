@@ -4,6 +4,7 @@ from spacy.tokens import Span
 
 from .entity import Entity
 
+
 def _valid_mac(span: Span) -> bool:
     """
     Validate MAC address format (48-bit address with hex groups).
@@ -25,10 +26,7 @@ def _valid_mac(span: Span) -> bool:
         return False
     
     # Reject broadcast (FF:FF:FF:FF:FF:FF) and all-zeros (00:00:00:00:00:00)
-    if cleaned.upper() in ('FFFFFFFFFFFF', '000000000000'):
-        return False
-    
-    return True
+    return cleaned.upper() not in ('FFFFFFFFFFFF', '000000000000')
 
 MAC_ADDRESS = Entity(
     label="MAC_ADDRESS",

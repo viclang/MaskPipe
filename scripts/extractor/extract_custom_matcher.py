@@ -8,29 +8,30 @@ import inspect
 import textwrap
 
 from .ast_utils import (
-    SelfAttrInliner,
-    LiteralParamInliner,
     GlobalConstantInliner,
+    LiteralParamInliner,
+    SelfAttrInliner,
+    deduplicate,
+    drop_presidio_return_type,
     free_names,
     local_names,
-    resolve_imports,
-    drop_presidio_return_type,
     remove_docstring,
-    deduplicate,
+    resolve_imports,
 )
-from .extraction import SelfMethodInliner, PresidioReferenceInliner
+from .extraction import PresidioReferenceInliner, SelfMethodInliner
+from .normalize import normalize_source
 from .presidio_fixes import (
     RECOGNIZER_RESULT_FALLBACK,
-    replace_result_objects_with_tuples,
-    remove_uncalled_functions,
     inline_single_return_functions,
+    remove_uncalled_functions,
     remove_unused_imports,
-    fix_blank_lines,
+    replace_result_objects_with_tuples,
 )
+
 
 def _parse_analyze_method(recognizer) -> tuple[ast.Module, ast.FunctionDef, dict]:
     """Get the analyze method's AST, the top-level FunctionDef, and its globals."""
-    method = getattr(type(recognizer), "analyze")
+    method = type(recognizer).analyze
     source = textwrap.dedent(inspect.getsource(method))
     tree = ast.parse(source)
     func_def = next((n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)), None)
@@ -101,8 +102,8 @@ def _assemble_source(
     src = inline_single_return_functions(src, keep={"_analyze"})
     if "_RecognizerResult(" in src:
         all_imports = [RECOGNIZER_RESULT_FALLBACK] + all_imports
+    src = normalize_source(src, all_imports)
     all_imports = remove_unused_imports(src, all_imports)
-    src = fix_blank_lines(src)
     return src, all_imports
 
 def extract_custom_matcher(recognizer) -> tuple[str, list[str]]:
