@@ -14,6 +14,7 @@ from .ast_utils import (
     SelfAttrInliner,
     deduplicate,
     drop_presidio_return_type,
+    extract_type_aliases,
     free_names,
     local_names,
     remove_docstring,
@@ -131,10 +132,14 @@ def extract_custom_matcher(recognizer) -> tuple[str, list[str]]:
         tree, func_def, globals_, extracted_names
     )
 
+    alias_srcs, alias_imports = extract_type_aliases(
+        free_names(func_def), globals_, extracted_names
+    )
+
     return _assemble_source(
         tree,
         func_def,
         globals_,
-        helper_srcs=self_helpers + presidio_helpers,
-        raw_imports=self_imports + presidio_imports,
+        helper_srcs=alias_srcs + self_helpers + presidio_helpers,
+        raw_imports=alias_imports + self_imports + presidio_imports,
     )

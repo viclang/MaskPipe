@@ -3,11 +3,17 @@ from .aba_routing import ABA_ROUTING_NUMBER
 from .bank_account import US_BANK_ACCOUNT
 from .medical_license import MEDICAL_LICENSE
 from .us_bank import US_BANK_NUMBER
+from .us_claim_number import US_CLAIM_NUMBER
 from .us_driver_license import US_DRIVER_LICENSE
+from .us_health_insurance_member_id import US_HEALTH_INSURANCE_MEMBER_ID
 from .us_itin import US_ITIN
 from .us_mbi import US_MBI
 from .us_npi import US_NPI
 from .us_passport import US_PASSPORT
+from .us_prescription_number import US_PRESCRIPTION_NUMBER
+from .us_prior_authorization_number import US_PRIOR_AUTHORIZATION_NUMBER
+from .us_provider_tax_id import US_PROVIDER_TAX_ID
+from .us_referral_number import US_REFERRAL_NUMBER
 from .us_ssn import US_SSN
 
 US = [
@@ -15,11 +21,17 @@ US = [
     US_BANK_ACCOUNT,
     MEDICAL_LICENSE,
     US_BANK_NUMBER,
+    US_CLAIM_NUMBER,
     US_DRIVER_LICENSE,
+    US_HEALTH_INSURANCE_MEMBER_ID,
     US_ITIN,
     US_MBI,
     US_NPI,
     US_PASSPORT,
+    US_PRESCRIPTION_NUMBER,
+    US_PRIOR_AUTHORIZATION_NUMBER,
+    US_PROVIDER_TAX_ID,
+    US_REFERRAL_NUMBER,
     US_SSN,
 ]
 
@@ -29,10 +41,16 @@ __all__ = [
     "US",
     "US_BANK_ACCOUNT",
     "US_BANK_NUMBER",
+    "US_CLAIM_NUMBER",
     "US_DRIVER_LICENSE",
+    "US_HEALTH_INSURANCE_MEMBER_ID",
     "US_ITIN",
     "US_MBI",
     "US_NPI",
     "US_PASSPORT",
+    "US_PRESCRIPTION_NUMBER",
+    "US_PRIOR_AUTHORIZATION_NUMBER",
+    "US_PROVIDER_TAX_ID",
+    "US_REFERRAL_NUMBER",
     "US_SSN",
 ]

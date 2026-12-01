@@ -267,9 +267,14 @@ class _LintFixer(ast.NodeTransformer):
                 and prev is not None
                 and _affix_call_key(prev) == key
             ):
-                prev_arg = prev.args[0]  # type: ignore[attr-defined]
-                elts = prev_arg.elts if isinstance(prev_arg, ast.Tuple) else [prev_arg]
-                prev.args = [ast.Tuple(elts=[*elts, value.args[0]], ctx=ast.Load())]  # type: ignore[attr-defined]
+                # Either side may already be a tuple: s.startswith(("a", "b"))
+                elts = [
+                    elt
+                    for call in (prev, value)
+                    for arg in call.args  # type: ignore[attr-defined]
+                    for elt in (arg.elts if isinstance(arg, ast.Tuple) else [arg])
+                ]
+                prev.args = [ast.Tuple(elts=elts, ctx=ast.Load())]  # type: ignore[attr-defined]
                 continue
             values.append(value)
         return values[0] if len(values) == 1 else ast.BoolOp(op=ast.Or(), values=values)
@@ -317,6 +322,17 @@ class _LintFixer(ast.NodeTransformer):
         return node
 
     visit_For = visit_comprehension = _tuple_iter
+
+    # UP045: Optional[X] → X | None (only when Optional is imported from typing)
+    def visit_Subscript(self, node: ast.Subscript) -> ast.expr:
+        self.generic_visit(node)
+        if (
+            isinstance(node.value, ast.Name)
+            and node.value.id == "Optional"
+            and "Optional" in self.typing_names
+        ):
+            return ast.BinOp(left=node.slice, op=ast.BitOr(), right=ast.Constant(None))
+        return node
 
     # UP006: List[int] → list[int]
     def visit_Name(self, node: ast.Name) -> ast.Name:

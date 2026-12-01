@@ -3,12 +3,29 @@
 Change this file when the output directory layout or file naming conventions change.
 """
 
+import re
 import subprocess
 import sys
 from pathlib import Path
 
 
-def derive_output_path(module: str, entities_root: Path) -> Path:
+def _snake_case(name: str) -> str:
+    name = re.sub(r"([A-Z]+)([A-Z][a-z])", r"\1_\2", name)
+    return re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", name).lower()
+
+
+def derive_output_path(
+    module: str,
+    entities_root: Path,
+    class_name: str | None = None,
+) -> Path:
+    """Output path for a recognizer's entity file.
+
+    The filename comes from the recognizer module, stripping only the _recognizer
+    suffix (us_bank_recognizer → us_bank). Pass ``class_name`` when the module defines
+    several recognizers, so each gets its own file named after its class
+    (ZaMobileNumberRecognizer → za_mobile_number).
+    """
     parts = module.split(".")
     subdir = ""
     if "country_specific" in parts:
@@ -16,10 +33,10 @@ def derive_output_path(module: str, entities_root: Path) -> Path:
         if idx + 1 < len(parts):
             subdir = parts[idx + 1]
 
-    # Derive filename from the recognizer module file, stripping only the _recognizer
-    # suffix.
-    # e.g. us_bank_recognizer → us_bank, aba_routing_recognizer → aba_routing
-    name = parts[-1].removesuffix("_recognizer")
+    if class_name is not None:
+        name = _snake_case(class_name.removesuffix("Recognizer"))
+    else:
+        name = parts[-1].removesuffix("_recognizer")
 
     return entities_root / subdir / (name + ".py")
 

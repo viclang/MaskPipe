@@ -27,7 +27,7 @@ try:
 
     from batch_update import update_all
     from presidio_converter import PresidioConverter
-    from resolve_recognizer import resolve_recognizer
+    from resolve_recognizer import resolve_recognizer, shares_module
 except ImportError:
     print(
         "error: presidio-analyzer is required. Install with: uv sync --group codegen",
@@ -121,6 +121,9 @@ def main() -> None:
         else derive_output_path(
             type(recognizer).__module__,
             entities_root,
+            class_name=(
+                type(recognizer).__name__ if shares_module(type(recognizer)) else None
+            ),
         )
     )
 

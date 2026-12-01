@@ -4,6 +4,7 @@ Change this file when the __init__.py structure, block-marker format, or country
 naming convention changes.
 """
 
+import ast
 import re
 import sys
 from pathlib import Path
@@ -98,33 +99,56 @@ def refresh_country_init(directory: Path) -> bool:
 
 
 def refresh_root_init(entities_root: Path, new_packages: set[str]) -> None:
-    """Add missing country subpackage imports to the root entities __init__.py."""
+    """Add missing country subpackage imports to the root entities __init__.py.
+
+    Packages already imported are skipped, so passing every package is safe.
+    """
     if not new_packages:
         return
     init_path = entities_root / "__init__.py"
     if not init_path.exists():
         return
     content = init_path.read_text(encoding="utf-8")
-    already = set(re.findall(r"from \. import (\w+)", content))
+    tree = ast.parse(content)
+    # `from . import a, b`, in any layout (one line or parenthesized, as ruff writes it)
+    rel_imports = [
+        node
+        for node in tree.body
+        if isinstance(node, ast.ImportFrom) and node.level == 1 and node.module is None
+    ]
+    already = {alias.name for node in rel_imports for alias in node.names}
     missing = sorted(new_packages - already)
     if not missing:
         return
 
     lines = content.splitlines()
-    last_import_idx = max(
-        (i for i, ln in enumerate(lines) if ln.startswith("from . import ")),
-        default=-1,
-    )
-    lines[last_import_idx + 1 : last_import_idx + 1] = [
-        f"from . import {pkg}" for pkg in missing
-    ]
 
+    # __all__ is further down than the imports, so edit it first to keep the import
+    # line numbers valid.
     all_start = next(
         (i for i, ln in enumerate(lines) if ln.strip() == "__all__ = ["), None
     )
     if all_start is not None:
         close = next(i for i in range(all_start, len(lines)) if lines[i].strip() == "]")
         lines[close:close] = [f'    "{pkg}",' for pkg in missing]
+
+    if rel_imports:
+        # Merge into the existing statement; ruff format wraps it when it gets long.
+        first = rel_imports[0]
+        names = sorted(
+            {f"{a.name} as {a.asname}" if a.asname else a.name for a in first.names}
+            | set(missing),
+            key=str.lower,
+        )
+        lines[first.lineno - 1 : first.end_lineno] = [
+            f"from . import {', '.join(names)}"
+        ]
+    else:
+        first_import = next(
+            (n for n in tree.body if isinstance(n, ast.Import | ast.ImportFrom)), None
+        )
+        at = first_import.lineno - 1 if first_import else 0
+        lines[at:at] = [f"from . import {pkg}" for pkg in missing]
 
     source = format_source("\n".join(lines) + "\n", init_path)
     init_path.write_text(source, encoding="utf-8")

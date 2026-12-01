@@ -6,6 +6,7 @@ import copy
 import inspect
 import logging
 import sys
+import typing
 
 _BUILTINS = frozenset(dir(builtins))
 logger = logging.getLogger(__name__)
@@ -136,6 +137,60 @@ def resolve_imports(names: set[str], globals_: dict) -> list[str]:
             continue
         imports.append(f"from {own_mod} import {name}")
     return imports
+
+
+def _module_level_assignment(module, name: str) -> ast.stmt | None:
+    try:
+        tree = ast.parse(inspect.getsource(module))
+    except (OSError, TypeError):
+        return None
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(
+            isinstance(t, ast.Name) and t.id == name for t in node.targets
+        ):
+            return node
+        if (
+            isinstance(node, ast.AnnAssign)
+            and isinstance(node.target, ast.Name)
+            and node.target.id == name
+            and node.value is not None
+        ):
+            return node
+    return None
+
+
+def extract_type_aliases(
+    names: set[str], globals_: dict, extracted_names: set[str]
+) -> tuple[list[str], list[str]]:
+    """Copy module-level typing aliases (e.g. ``X = Literal["a", "b"]``) in ``names``.
+
+    They have no importable origin and aren't plain constants, so neither
+    resolve_imports nor GlobalConstantInliner can carry them over. Returns the alias
+    definitions (dependencies first) and the imports they need. Names are added to
+    ``extracted_names`` so an alias shared by several helpers is emitted once.
+    """
+    module = sys.modules.get(globals_.get("__name__", ""))
+    if module is None:
+        return [], []
+    srcs: list[str] = []
+    imports: list[str] = []
+    for name in sorted(names):
+        obj = globals_.get(name)
+        if name in extracted_names or obj is None or typing.get_origin(obj) is None:
+            continue
+        node = _module_level_assignment(module, name)
+        if node is None:
+            continue
+        extracted_names.add(name)
+        used = {
+            n.id
+            for n in ast.walk(node.value)  # type: ignore[arg-type]
+            if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)
+        } - _BUILTINS
+        dep_srcs, dep_imports = extract_type_aliases(used, globals_, extracted_names)
+        srcs += [*dep_srcs, ast.unparse(node)]
+        imports += [*dep_imports, *resolve_imports(used, globals_)]
+    return srcs, imports
 
 
 def drop_presidio_return_type(func_def: ast.FunctionDef, globals_: dict) -> None:

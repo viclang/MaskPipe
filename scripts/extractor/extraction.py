@@ -16,6 +16,7 @@ from .ast_utils import (
     SelfAttrInliner,
     deduplicate,
     drop_presidio_return_type,
+    extract_type_aliases,
     free_names,
     is_presidio,
     local_names,
@@ -28,7 +29,12 @@ logger = logging.getLogger(__name__)
 
 
 class SelfMethodInliner(ast.NodeTransformer):
-    """Replace self.method(args) with extracted helper _method(args)."""
+    """Replace self.method(args) with extracted helper _method(args).
+
+    Also handles self.attr.method(args) where ``attr`` holds another Presidio
+    recognizer (e.g. one recognizer delegating validation to another), extracted as
+    helper _attr_method(args).
+    """
 
     def __init__(self, recognizer, extracted_names: set[str]):
         self._recognizer = recognizer
@@ -36,8 +42,49 @@ class SelfMethodInliner(ast.NodeTransformer):
         self.helper_srcs: dict[str, str] = {}
         self.imports: list[str] = []
 
+    def _delegated_call(self, node):
+        """Inline self.attr.method(args) when attr is a Presidio recognizer."""
+        func = node.func
+        holder_name = func.value.attr
+        holder = getattr(self._recognizer, holder_name, None)
+        if holder is None or not is_presidio(type(holder)):
+            return node
+        if not callable(getattr(holder, func.attr, None)):
+            return node
+        helper_name = f"_{holder_name.lstrip('_')}_{func.attr.lstrip('_')}"
+        try:
+            if helper_name not in self._extracted_names:
+                src, imports = extract_instance_method(
+                    holder, func.attr, helper_name, self._extracted_names
+                )
+                self.helper_srcs[helper_name] = src
+                self.imports.extend(imports)
+        except Exception:
+            logger.exception(
+                "SelfMethodInliner: failed to extract %s.%s.%s",
+                type(self._recognizer).__name__,
+                holder_name,
+                func.attr,
+            )
+            return node
+        return ast.copy_location(
+            ast.Call(
+                func=ast.Name(id=helper_name, ctx=ast.Load()),
+                args=node.args,
+                keywords=node.keywords,
+            ),
+            node,
+        )
+
     def visit_Call(self, node):
         self.generic_visit(node)
+        if (
+            isinstance(node.func, ast.Attribute)
+            and isinstance(node.func.value, ast.Attribute)
+            and isinstance(node.func.value.value, ast.Name)
+            and node.func.value.value.id == "self"
+        ):
+            return self._delegated_call(node)
         if not (
             isinstance(node.func, ast.Attribute)
             and isinstance(node.func.value, ast.Name)
@@ -193,11 +240,16 @@ def _finalize_extracted_function(
     ast.fix_missing_locations(tree)
     tree = GlobalConstantInliner(globals_, local_names(func_def)).visit(tree)
     ast.fix_missing_locations(tree)
-    imports = resolve_imports(free_names(func_def), globals_)
-    helper_srcs = prior_helper_srcs + list(presidio_inliner.helper_srcs.values())
+    names = free_names(func_def)
+    alias_srcs, alias_imports = extract_type_aliases(names, globals_, extracted_names)
+    imports = resolve_imports(names, globals_)
+    helper_srcs = (
+        alias_srcs + prior_helper_srcs + list(presidio_inliner.helper_srcs.values())
+    )
     src = wrap_bool_returns("\n\n".join(helper_srcs + [ast.unparse(tree)]))
     all_imports = remove_unused_imports(
-        src, deduplicate(prior_imports + presidio_inliner.imports + imports)
+        src,
+        deduplicate(prior_imports + presidio_inliner.imports + alias_imports + imports),
     )
     return src, all_imports
 

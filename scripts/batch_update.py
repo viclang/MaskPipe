@@ -4,14 +4,13 @@ Change this file when the update strategy or init-refresh logic needs to change.
 """
 
 import sys
+from collections import Counter
 from pathlib import Path
-
-from presidio_analyzer import EntityRecognizer
 
 from codegen import GENERATED_MARKER, generate
 from paths import derive_output_path, write_entity_file
 from presidio_converter import PresidioConverter
-from resolve_recognizer import collect_recognizer_subclasses, resolve_recognizer
+from resolve_recognizer import generatable_recognizers, resolve_recognizer
 from update_init import refresh_country_init, refresh_root_init, update_gen_blocks
 
 
@@ -48,26 +47,17 @@ def update_all(
 
     # Phase 2 (opt-in): generate files for Presidio recognizers not yet present
     if add_new:
-        for cls in sorted(
-            collect_recognizer_subclasses(EntityRecognizer), key=lambda c: c.__name__
-        ):
-            if (
-                "generic" not in cls.__module__
-                and "country_specific" not in cls.__module__
-            ):
-                continue
+        candidates = generatable_recognizers()
+        per_module = Counter(cls.__module__ for cls, _ in candidates)
+        for cls, recognizer in candidates:
             dotted_path = f"{cls.__module__}.{cls.__name__}"
             if dotted_path in covered:
                 continue  # already handled in phase 1
-            try:
-                recognizer = cls()
-                if not recognizer.supported_entities:
-                    continue
-            except Exception:  # noqa: BLE001, S112 - skip recognizers that can't be built standalone
-                continue
+            # A module with several recognizers gets one file per class.
             out = derive_output_path(
                 cls.__module__,
                 entities_root,
+                class_name=cls.__name__ if per_module[cls.__module__] > 1 else None,
             )
             if out.exists():
                 continue  # hand-written file takes precedence — skip
@@ -82,13 +72,14 @@ def update_all(
         sys.exit(1)
 
     # Refresh __init__.py for every country subdirectory that has entity files.
-    new_packages: set[str] = set()
+    packages: set[str] = set()
     for subdir in sorted(entities_root.iterdir()):
         if subdir.is_dir() and any(
             p for p in subdir.glob("*.py") if p.name != "__init__.py"
         ):
-            was_new = refresh_country_init(subdir)
-            if was_new:
-                new_packages.add(subdir.name)
+            refresh_country_init(subdir)
+            packages.add(subdir.name)
             print(f"refreshed {subdir.name}/__init__.py", file=sys.stderr)
-    refresh_root_init(entities_root, new_packages)
+    # Pass every package, not just newly created ones: refresh_root_init skips those
+    # already imported, and a re-run can then recover from an interrupted run.
+    refresh_root_init(entities_root, packages)

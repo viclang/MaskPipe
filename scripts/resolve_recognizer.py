@@ -15,6 +15,36 @@ def collect_recognizer_subclasses(root: type) -> set[type]:
     )
 
 
+def generatable_recognizers(
+    module: str | None = None,
+) -> list[tuple[type, EntityRecognizer]]:
+    """Generic and country-specific recognizers that --add-new can generate.
+
+    Those that build without arguments and report at least one entity, sorted by
+    class name. ``module`` limits the search to one Presidio module.
+    """
+    found = []
+    for cls in sorted(
+        collect_recognizer_subclasses(EntityRecognizer), key=lambda c: c.__name__
+    ):
+        if module is not None and cls.__module__ != module:
+            continue
+        if "generic" not in cls.__module__ and "country_specific" not in cls.__module__:
+            continue
+        try:
+            recognizer = cls()
+        except Exception:  # noqa: BLE001, S112 - skip recognizers that can't be built standalone
+            continue
+        if recognizer.supported_entities:
+            found.append((cls, recognizer))
+    return found
+
+
+def shares_module(cls: type) -> bool:
+    """True when cls's Presidio module defines more than one generatable recognizer."""
+    return len(generatable_recognizers(cls.__module__)) > 1
+
+
 def _find_recognizer_class(name: str, candidates: set[type]) -> type:
     for cls in candidates:
         if cls.__name__ == name:
