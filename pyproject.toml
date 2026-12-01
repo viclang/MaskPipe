@@ -34,6 +34,7 @@ dev = [
     "gliner2>=0.1",
     "transformers>=4.0",
     "openmed>=0.1",
+    "ruff>=0.17.6",
 ]
 codegen = [
     "presidio-analyzer>=2.2",
@@ -44,3 +45,17 @@ allow-direct-references = true
 
 [tool.ty.environment]
 extra-paths = ["scripts"]
+
+[tool.ruff]
+src = ["src", "scripts", "tests"]
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = [
+    "B",  # flake8-bugbear
+    "E",  # pycodestyle error
+    "F",  # pyflakes
+    "I",  # isort
+    "UP",  # pyupgrade
+    "W",  # pycodestyle warning
+]
