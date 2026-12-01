@@ -11,7 +11,7 @@ def _elf_proef(span: Span) -> bool:
 
     if len(only_digits) == 8:
         only_digits = "0" + only_digits
-        
+
     if len(only_digits) != 9:
         return False
 
@@ -31,7 +31,7 @@ NL_BSN = Entity(
     ],
     validator=_elf_proef,
     context_patterns=[
-        # --- Dutch: Official single tokens --- 
+        # --- Dutch: Official single tokens ---
         {
             "pattern": [
                 {"LEMMA": {"IN": ["bsn", "sofi", "sofinummer", "bsnnummer", "burgerservicenummer", "persoonsnummer"]}}

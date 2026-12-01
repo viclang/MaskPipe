@@ -8,11 +8,11 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, TypeVar
 
-from extractor import extract_custom_matcher, extract_validator
 from presidio_analyzer import EntityRecognizer, PatternRecognizer
-from presidio_converter import PresidioConverter
 
+from extractor import extract_custom_matcher, extract_validator
 from maskpipe.entities.entity import ContextPattern, Pattern
+from presidio_converter import PresidioConverter
 
 T = TypeVar("T")
 

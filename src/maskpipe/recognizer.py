@@ -39,7 +39,7 @@ RECOGNIZER_DEFAULT_SPANS_KEY = "sc"
 # Compatibility function for registry
 def anonymacy_levenshtein_compare(s1: str, s2: str, max_dist: int) -> bool:
     return  levenshtein_compare(s1, s2, max_dist)
-    
+
 @registry.misc("spacy.levenshtein_compare.v1")
 def make_levenshtein_compare():
     return anonymacy_levenshtein_compare
@@ -61,7 +61,7 @@ DEFAULT_RECOGNIZER_CONFIG = {
 
 @Language.factory("recognizer", assigns=["doc.spans"], default_config=DEFAULT_RECOGNIZER_CONFIG,)
 class Recognizer(Pipe):
-    
+
     def __init__(
         self,
         nlp: Language,
@@ -89,7 +89,7 @@ class Recognizer(Pipe):
         self.validate_patterns = validate_patterns
         self.overwrite = overwrite
         self.clear()
-    
+
     def clear(self) -> None:
         """Reset all patterns.
         """
@@ -106,13 +106,13 @@ class Recognizer(Pipe):
             attr=self.phrase_matcher_attr,
             validate=self.validate_patterns,
         )
-        
+
     def __call__(self, doc: Doc) -> Doc:
         """Process document with automatic deduplication."""
         matches = self.match(doc)
         self.set_annotations(doc, matches)
         return doc
-    
+
     @property
     def labels(self) -> tuple[str, ...]:
         """All labels present in the match patterns."""
@@ -141,22 +141,22 @@ class Recognizer(Pipe):
     def match(self, doc: Doc) -> list[Span]:
         """Find all matches in the document."""
         spans: dict[tuple[int, int], Span] = {}
-        
+
         # Get matches from the main pattern matcher
         matches = list(self.matcher(doc)) + list(self.phrase_matcher(doc))
 
         for match_id, start, end in matches:
             if match_id not in self._match_label_id_map or start == end:
                 continue
-            
+
             pattern_info = self._match_label_id_map[match_id]
             label = pattern_info["label"]
             score = min(pattern_info.get("score", self.default_score), 1.0)
-            
+
             key = (start, end)
             if key in spans and spans[key]._.score >= score:
                 continue
-            
+
             span = doc[start:end]
             span.label_ = label
             span_id = pattern_info.get("id", "")
@@ -172,14 +172,14 @@ class Recognizer(Pipe):
         if self._custom_matchers:
             for label, custom_matcher in self._custom_matchers.items():
                 custom_matches = custom_matcher(doc)
-                
+
                 for start, end, score in custom_matches:
                     key = (start, end)
-                    
+
                     score = min(score, 1.0)
                     if score <= 0.0:
                         score = self.default_score
-                    
+
                     if key in spans and spans[key]._.score >= score:
                         continue
 
@@ -190,7 +190,7 @@ class Recognizer(Pipe):
                     if self._validators and not self._is_valid(span):
                         logger.debug("dropped span %r label=%s validator=False", span.text, span.label_)
                         continue
-                
+
                     spans[key] = span
 
         return sorted(spans.values(), key=lambda s: (s.start, s.end))
@@ -206,7 +206,7 @@ class Recognizer(Pipe):
             )
 
             doc.spans[self.spans_key] = spans
-        
+
         # set doc.ents if annotate_ents is set
         if self.annotate_ents:
             spans = []
@@ -226,7 +226,7 @@ class Recognizer(Pipe):
             p_label = entry["label"]
             p_id = entry.get("id", "")
             p_score = entry.get("score", self.default_score)
-            
+
             label = f"{p_label}_{len(self._patterns)}"
 
             self._match_label_id_map[self.nlp.vocab.strings.as_int(label)] = {
@@ -234,7 +234,7 @@ class Recognizer(Pipe):
                 "id": p_id,
                 "score": p_score
             }
-            
+
             if isinstance(entry["pattern"], str):
                 # Phrase pattern - store for later processing
                 phrase_pattern_labels.append(label)
@@ -244,7 +244,7 @@ class Recognizer(Pipe):
                 self.matcher.add(label, [entry["pattern"]])
             else:
                 raise TypeError(f"Pattern must be string or list of dicts, got {type(entry['pattern'])}")
-            
+
             self._patterns.append(entry)
 
         # Temporarily disable the nlp components after this one in case they haven't been
@@ -314,10 +314,10 @@ class Recognizer(Pipe):
             raise ValueError(
                 Errors.E1024.format(attr_type="ID", label=pattern_id, component=self.name)
             )
-        
+
         # Remove patterns from internal list
         self._patterns = [p for p in self._patterns if p.get("id") != pattern_id]
-        
+
         for m_label in self._match_label_id_map:
             if self._match_label_id_map[m_label]["id"] == pattern_id:
                 m_label_str = self.nlp.vocab.strings.as_string(m_label)

@@ -27,10 +27,9 @@ IPV6 = Entity(
     label="IPV6",
     patterns=[
         {"score": 0.6, "pattern": [{"TEXT": {"REGEX": r"\b(?:[0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}\b"}}]},
-    ], 
+    ],
     validator=_valid_ip,
     context_patterns=[
         {"pattern": [{"LEMMA": {"IN": ["ip", "ipv4", "ipv6"]}}]},
     ]
 )
-    

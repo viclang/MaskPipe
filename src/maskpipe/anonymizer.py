@@ -130,7 +130,7 @@ class Anonymizer(Pipe):
 
         if not sensitive_spans:
             return original_doc.text
-        
+
         new_tokens: list[str] = []
         span_index: int = 0
         token_index: int = 0
@@ -185,7 +185,7 @@ class Anonymizer(Pipe):
         """
         self.clear()
         deserializers: dict[str, callable] = {"redactors": lambda b: self._redactors.update(srsly.pickle_loads(b))} # ty:ignore[no-matching-overload, invalid-type-form]
-        util.from_bytes(bytes_data, deserializers, exclude) 
+        util.from_bytes(bytes_data, deserializers, exclude)
         return self
 
     def to_bytes(

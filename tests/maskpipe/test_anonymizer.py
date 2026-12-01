@@ -19,7 +19,7 @@ def test_no_redactors_registered():
     doc = nlp("Mijn naam is Anna de Vries")
     doc.ents = [ent(doc, 3, 6, "persoon")]
     anonymizer = Anonymizer(nlp)
-    
+
     doc = anonymizer(doc)
     out: str = doc._.masked
 
@@ -30,13 +30,13 @@ def test_no_redactors_registered():
 def test_fixed_string_redactor():
     nlp = Dutch()
     doc = nlp("Contact foo@bar.com")
-    doc.ents = [ent(doc, 1, 2, "email")]    
+    doc.ents = [ent(doc, 1, 2, "email")]
     anonymizer = Anonymizer(nlp)
     anonymizer.add_redactors({"email": "[EMAIL]"})
-    
+
     doc = anonymizer(doc)
     out: str = doc._.masked
-    
+
     assert out == "Contact [EMAIL]"
     assert doc.ents[0]._.replacement == "[EMAIL]"
 
@@ -48,7 +48,7 @@ def test_zero_arg_callable():
     doc.ents = [ent(doc, 1, 2, "BSN")]
     anonymizer = Anonymizer(nlp)
     anonymizer.add_redactors({"BSN": lambda: str(uuid.uuid4())[:8]})
-    
+
     doc = anonymizer(doc)
     replacement = doc.ents[0]._.replacement
     assert replacement != fake_bsn
@@ -62,10 +62,10 @@ def test_one_arg_callable():
         return txt[::-1]
     anonymizer = Anonymizer(nlp)
     anonymizer.add_redactors({"persoon": reverse})
-    
+
     doc = anonymizer(doc)
     out: str = doc._.masked
-    
+
     assert out == "Naam aralC"
 
 
@@ -84,15 +84,15 @@ def test_operator_exception_bubbles():
 
 def test_empty_redactor():
     nlp = Dutch()
-    
+
     doc = nlp("Delete [PIN] 1234 ok")
     doc.ents = [ent(doc, 1, 4, "PIN")]
     anonymizer = Anonymizer(nlp)
     anonymizer.add_redactors({"PIN": ""})
-    
+
     doc = anonymizer(doc)
     out: str = doc._.masked
-    
+
     assert out == "Delete 1234 ok"
     assert doc.ents[0]._.replacement == ""
 
@@ -105,10 +105,10 @@ def test_overlapping_spans_only_longest_kept():
     doc.spans["sc"] = [span1, span2]
     anonymizer = Anonymizer(nlp, style="span", spans_key="sc")
     anonymizer.add_redactors({"BSN": "[B]"})
-    
+
     doc = anonymizer(doc)
     out: str = doc._.masked
-    
+
     assert out.count("[B]") == 1
     assert out == "[B] is BSN"
 
@@ -120,10 +120,10 @@ def test_whole_doc_replaced():
     doc.ents = [ent(doc, 0, len(words), "sentence")]
     anonymizer = Anonymizer(nlp)
     anonymizer.add_redactors({"sentence": "XXX"})
-    
+
     doc = anonymizer(doc)
     out: str = doc._.masked
-    
+
     assert out == "XXX"
     assert doc.ents[0]._.replacement == "XXX"
 
@@ -135,13 +135,13 @@ def test_preserve_surrounding_spaces():
     doc.ents = [ent(doc, 2, 3, "BSN")]
     anonymizer = Anonymizer(nlp)
     anonymizer.add_redactors({"BSN": "X" * 9})
-    
+
     doc = anonymizer(doc)
     out: str = doc._.masked
-    
-    assert out == "Start  XXXXXXXXX  End"    
+
+    assert out == "Start  XXXXXXXXX  End"
     original_doc = nlp(txt)
-    spaces = [bool(t.whitespace_) for t in original_doc]    
+    spaces = [bool(t.whitespace_) for t in original_doc]
     assert spaces == [bool(t.whitespace_) for t in doc]
 
 
@@ -165,7 +165,7 @@ def test_clear_redactors():
     anonymizer.add_redactors({"label": "SECRET"})
     d1 = nlp("token")
     d1.ents = [ent(d1, 0, 1, "label")]
-    
+
     d1 = anonymizer(d1)
     assert d1._.masked == "SECRET"
     anonymizer.clear()

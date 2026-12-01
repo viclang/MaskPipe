@@ -125,7 +125,7 @@ class DocBuilder:
 
     def with_entities(self, entities: Any, entity_mapper: BaseEntityMapper | None = None, alignment_mode: str = "strict") -> "DocBuilder":
         """Add custom entities to the doc with specified label and score keys."""
-        
+
         if not entities:
             return self
         mapped_result = entity_mapper.map(entities, self.default_score) if entity_mapper else entities
@@ -141,7 +141,7 @@ class DocBuilder:
         spans = []
         for entity in entities:
             label = self.label_mapping.get(entity["label"], entity["label"])
-            
+
             span = self.doc.char_span(
                 entity["start"],
                 entity["end"],
@@ -162,12 +162,12 @@ class DocBuilder:
                 all_spans = list(self.doc.spans.get(self.spans_key, []))
                 all_spans.extend(spans)
                 self.doc.spans[self.spans_key] = all_spans
-            
+
             if self.annotate_ents:
                 all_ents = list(self.doc.ents)
                 all_ents.extend(spans)
                 self.doc.ents = tuple(all_ents)
-        
+
         return self
 
     def build(self) -> Doc:

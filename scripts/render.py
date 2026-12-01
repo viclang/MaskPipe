@@ -7,6 +7,8 @@ from pathlib import Path
 
 _STDLIB = getattr(sys, "stdlib_module_names", frozenset())
 
+from jinja2 import Environment, FileSystemLoader, StrictUndefined
+
 from codegen import (
     AnalyzeComponent,
     ContextComponent,
@@ -16,7 +18,6 @@ from codegen import (
     ValidatorComponent,
     ValidatorTodoComponent,
 )
-from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 # ---------------------------------------------------------------------------
 # Format filters — registered on the Jinja2 environment

@@ -47,7 +47,7 @@ def partition_entities(
 
 class PipelineBuilder:
     """Minimal API every language builder must honour."""
-    
+
     def __init__(
             self,
             nlp: Language,
@@ -68,7 +68,7 @@ class PipelineBuilder:
         for component in self.components:
             if not nlp.has_pipe(component):
                 nlp.add_pipe(component)
-        
+
     def add_entities(self, entities: list[Entity]):
         """Partition entities and add their patterns, matchers, and redactors to relevant components."""
 
@@ -83,7 +83,7 @@ class PipelineBuilder:
         if "context_enhancer" in self.components:
             context_enhancer = cast(ContextEnhancer, self.nlp.get_pipe("context_enhancer"))
             context_enhancer.add_patterns(batch["context_enhancer"]["patterns"])
-        
+
         if "anonymizer" in self.components:
             anonymizer = cast(Anonymizer, self.nlp.get_pipe("anonymizer"))
             anonymizer.add_redactors(batch["anonymizer"]["redactors"])

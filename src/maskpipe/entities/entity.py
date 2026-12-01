@@ -25,7 +25,7 @@ class ContextPattern(TypedDict):
 @dataclass(frozen=True)
 class Entity:
     """Configuration for a sensitive entity type."""
-    
+
     label: str
     patterns: Sequence[Pattern] | None = None
     custom_matcher: CustomMatcherFunc | None = None

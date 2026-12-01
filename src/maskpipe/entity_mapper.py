@@ -16,8 +16,8 @@ class BaseEntityMapper(ABC):
     end: str = "end"
     label: str = "label"
     label_fallback: str | None = None
-    score: str = "score"    
-    
+    score: str = "score"
+
     def _get_label(self, entity: dict[str, Any]) -> str:
         """Extract label from entity, raising KeyError if not found."""
         label = entity.get(self.label)
@@ -42,13 +42,13 @@ class EntityMapper(BaseEntityMapper):
         default_score: float = 0.5
     ) -> list[EntityResult]:
         """Remap keys for each batch item."""
-        
+
         if isinstance(result, dict) and "entities" in result:
             result: list[dict[str, Any]] = result["entities"]
-        
+
         entities = [
             EntityResult(
-                start=entity[self.start],  
+                start=entity[self.start],
                 end=entity[self.end],
                 label=self._get_label(entity),
                 score=entity.get(self.score, default_score)
@@ -67,10 +67,10 @@ class Gliner2Mapper(BaseEntityMapper):
         default_score: float = 0.5
     ) -> list[EntityResult]:
         """Flatten nested structure per batch item."""
-        
+
         if "entities" in result:
             result: dict[str, dict[str, Any]] = result["entities"]
-            
+
         entities = []
         for label_key, value in result.items():
             items = value if isinstance(value, list) else [value]

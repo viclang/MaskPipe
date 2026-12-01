@@ -21,7 +21,7 @@ DEFAULT_RESOLVER_CONFIG = {
 @Language.factory("conflict_resolver", assigns=["doc.ents"], default_config=DEFAULT_RESOLVER_CONFIG)
 class ConflictResolver(Pipe):
     """Conflict resolver for overlapping spans that can be used standalone or as a pipeline component."""
-    
+
     def __init__(
         self,
         nlp: Language | None = None,
@@ -52,27 +52,27 @@ class ConflictResolver(Pipe):
         self.style = style
         self.spans_filter = spans_filter
         self.threshold = threshold
-    
+
     def __call__(self, doc: Doc) -> Doc:
         """Process document and resolve span conflicts (pipeline method)."""
         spans = list(doc.spans.get(self.spans_key, []))
         if not spans:
             return doc
-        
+
         # Resolve conflicts
         resolved_spans = self.spans_filter(spans) if self.spans_filter is not None else spans
 
         # Apply threshold filtering
         if self.threshold > 0.0:
             resolved_spans = [
-                span for span in resolved_spans 
+                span for span in resolved_spans
                 if getattr(span._, "score", 0.0) >= self.threshold
             ]
-        
+
         # Output to specified target
         if self.style == "ent":
             doc.set_ents(list(resolved_spans))
         else:
             doc.spans[self.spans_key] = list(resolved_spans)
-        
+
         return doc

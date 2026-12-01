@@ -23,10 +23,10 @@ EMAIL = Entity(
     patterns=[{"score": 0.7, "pattern": [{ "TEXT": { "REGEX": EMAIL_REGEX }}]}],
     context_patterns=[
         # ── Strong context (+0.3 → 1.0) ──
-    
+
         # Unambiguous email nouns (pre-entity, within 5 tokens)
         {"score": 0.3, "pattern": [{"LOWER": {"IN": ["mail", "email", "e-mail", "mailadres", "e-mailadres"]}}]},
-        
+
         # Verb + email noun (pre-entity, within 5 tokens)
         # LEMMA catches inflections; explicit email noun prevents bare-verb ambiguity
         {"score": 0.3, "pattern": [

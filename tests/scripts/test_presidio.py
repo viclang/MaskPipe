@@ -5,9 +5,10 @@ the package is not installed.
 """
 from typing import ClassVar
 
-from presidio_converter import PresidioConverter
 from presidio_helpers import _convert_recognizer, skip_no_presidio
 from spacy.lang.en import English
+
+from presidio_converter import PresidioConverter
 
 try:
     from presidio_analyzer import Pattern, PatternRecognizer

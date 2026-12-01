@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).parents[2] / "scripts"))
 
 try:
     from presidio_analyzer import PatternRecognizer
+
     from presidio_converter import PresidioConverter
     HAS_PRESIDIO = True
 except ImportError:

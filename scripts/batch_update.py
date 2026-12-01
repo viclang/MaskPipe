@@ -5,9 +5,10 @@ Change this file when the update strategy or init-refresh logic needs to change.
 import sys
 from pathlib import Path
 
+from presidio_analyzer import EntityRecognizer
+
 from codegen import GENERATED_MARKER, generate
 from paths import derive_output_path, write_entity_file
-from presidio_analyzer import EntityRecognizer
 from presidio_converter import PresidioConverter
 from resolve_recognizer import collect_recognizer_subclasses, resolve_recognizer
 from update_init import refresh_country_init, refresh_root_init, update_gen_blocks

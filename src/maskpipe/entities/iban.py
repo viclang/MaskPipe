@@ -30,7 +30,7 @@ IBAN = Entity(
     }],
     validator=_iban_validator,
     context_patterns=[
-        # --- Dutch: Official single tokens --- 
+        # --- Dutch: Official single tokens ---
         {"pattern": [{"LEMMA": {"IN": [
             "iban", "bankrekeningnummer", "internationaal", "bankrekening"]}}]},
 

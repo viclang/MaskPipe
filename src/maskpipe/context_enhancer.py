@@ -21,7 +21,7 @@ class ContextPattern(TypedDict):
 @Language.factory("context_enhancer")
 class ContextEnhancer(Pipe):
     """spaCy pipeline component that enhances or invalidates entities based on context."""
-    
+
     def __init__(
         self,
         nlp: Language,
@@ -65,7 +65,7 @@ class ContextEnhancer(Pipe):
         spans = self._get_spans(doc)
         if not spans or not self._patterns:
             return doc
-        
+
         extended_text = doc.text
         if doc._.context_words:
             extended_text += " " + " ".join(doc._.context_words)
@@ -81,12 +81,12 @@ class ContextEnhancer(Pipe):
         # Build matcher with all patterns
         matcher = Matcher(self.nlp.vocab)
         pattern_map = {}  # Maps pattern_id to pattern config
-        
-        for idx, pattern_config in enumerate(self._patterns):            
+
+        for idx, pattern_config in enumerate(self._patterns):
             label = pattern_config["label"]
             pattern_list = pattern_config["pattern"]
             context_label = pattern_config.get("context_label", None)
-            
+
             pattern_id = f"{label}_{idx}"
             matcher.add(pattern_id, [pattern_list])
             pattern_map[pattern_id] = {
@@ -94,7 +94,7 @@ class ContextEnhancer(Pipe):
                 "pattern": pattern_list,
                 "context_label": context_label
             }
-        
+
         # Find all matches
         matches = matcher(extended_doc)
 
@@ -105,32 +105,32 @@ class ContextEnhancer(Pipe):
             if hasattr(span._, "context") and span._.context:
                 processed_spans.append(span)
                 continue
-         
+
             context_label = None
             context: AbstractSet[str] = set()
-            
+
             # Check all matches for this span
             for match_id, start, end in matches:
                 match = doc[start:end]
                 if not self._in_context(span, match, len(doc)):
                     continue
-                
+
                 pattern_id = self.nlp.vocab.strings[match_id]
                 pattern_config = pattern_map.get(pattern_id)
-                
+
                 if pattern_config and pattern_config["label"] == span.label_:
                     if pattern_config["context_label"]:
                         context_label = pattern_config["context_label"]
                     context_text = extended_doc[start:end].text
                     context.add(context_text)
-            
+
             # Apply results
             if context:
                 enhanced_span = self._create_enhanced_span(span, context, context_label)
                 processed_spans.append(enhanced_span)
             else:
                 processed_spans.append(span)
-        
+
         # Update spans
         self._set_spans(doc, processed_spans)
         return doc
@@ -142,10 +142,10 @@ class ContextEnhancer(Pipe):
     def _get_spans(self, doc: Doc) -> list[Span]:
         """Get current spans."""
         return (
-            list(doc.ents) if self.style == "ent" 
+            list(doc.ents) if self.style == "ent"
             else list(doc.spans.get(self.spans_key, []))
         )
-    
+
     def _set_spans(self, doc: Doc, spans: list[Span]) -> None:
         """Set spans on document."""
         if self.style == "ent":
@@ -163,21 +163,21 @@ class ContextEnhancer(Pipe):
                 if token.head == match_token or match_token.head == token:
                     return True
         return False
-    
+
     def _in_context(self, span: Span, match: Span, doc_length: int) -> bool:
         """Check if match is in span's context window."""
         # Check if match is one of the added_context_words
 
         if match.start >= doc_length:
             return True
-        
+
         context_window_start = max(0, span.start - self.context_before)
         context_window_end = min(doc_length, span.end + self.context_after)
 
         # Before context - check if match ends in the before-window
         if (context_window_start < match.end <= span.start):
             return True
-        
+
         # After context - check if match starts in the after-window
         if (span.end <= match.start < context_window_end):
             return True
@@ -185,22 +185,22 @@ class ContextEnhancer(Pipe):
         # Outside of window: try dependency-based relation as fallback
         if self.allow_dependency_link:
             return self._has_dependency_link(span, match)
-        
+
         return False
-    
+
     def _create_enhanced_span(self, span: Span, context: AbstractSet[str], context_label: str | None = None) -> Span:
         """Create enhanced version of span."""
         label = context_label if context_label else span.label_
         enhanced = Span(span.doc, span.start, span.end, label=label)
-        
+
         # Calculate new score
         original_score = getattr(span._, "score", 1.0)
         new_score = min(
             max(original_score + self.default_score, self.min_enhanced_score),
             1.0
         )
-        
+
         enhanced._.score = new_score
         enhanced._.context = context
-        
+
         return enhanced

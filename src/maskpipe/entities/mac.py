@@ -17,14 +17,14 @@ def _valid_mac(span: Span) -> bool:
     Rejects broadcast (FF:FF:FF:FF:FF:FF) and all-zeros (00:00:00:00:00:00) addresses.
     """
     mac_text = span.text.strip()
-    
+
     # Remove separators and validate hex characters and length
     cleaned = re.sub(r'[:\-.]', '', mac_text)
-    
+
     # Must be exactly 12 hex characters
     if not re.fullmatch(r"[0-9A-Fa-f]{12}", cleaned):
         return False
-    
+
     # Reject broadcast (FF:FF:FF:FF:FF:FF) and all-zeros (00:00:00:00:00:00)
     return cleaned.upper() not in ('FFFFFFFFFFFF', '000000000000')
 

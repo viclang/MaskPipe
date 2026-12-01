@@ -32,8 +32,8 @@ class HierarchicalMergeFilter:
         for parent, children in self.hierarchy.items():
             label_to_group[parent.lower()] = parent.lower()
             label_to_group.update({child.lower(): parent.lower() for child in children})
-        
-        
+
+
         return self._merge_hierarchical(*spans, label_to_group=label_to_group)
 
     def _merge_hierarchical(

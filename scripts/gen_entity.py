@@ -22,6 +22,7 @@ from update_init import refresh_country_init, refresh_root_init
 
 try:
     import presidio_analyzer.predefined_recognizers  # noqa: F401 — registers all subclasses
+
     from batch_update import update_all
     from presidio_converter import PresidioConverter
     from resolve_recognizer import resolve_recognizer

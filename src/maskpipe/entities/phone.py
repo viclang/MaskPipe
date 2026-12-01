@@ -9,7 +9,7 @@ from .entity import Entity
 
 class PhoneNumberMatcher:
     """Custom matcher for phone numbers using the phonenumbers library."""
-    
+
     def __init__(self,
         regions: Sequence[str] = ("NL", "BE", "DE", "FR", "IT", "ES", "US", "UK"),
         leniency: int = 1,
@@ -18,7 +18,7 @@ class PhoneNumberMatcher:
         self.regions = regions
         self.leniency = leniency
         self.score = score
-    
+
     def __call__(self, doc: Doc) -> list[tuple[int, int, float]]:
         matches = []
         for region in self.regions:
@@ -26,10 +26,10 @@ class PhoneNumberMatcher:
                 try:
                     span = doc.char_span(match.start, match.end)
                     if span:
-                        matches.append((span.start, span.end, self.score))                            
+                        matches.append((span.start, span.end, self.score))
                 except Exception:  # noqa: BLE001, S112 - skip matches spaCy can't map to tokens
                     continue
-        return matches 
+        return matches
 
 PHONE_NUMBER = Entity(
     label="PHONE_NUMBER",

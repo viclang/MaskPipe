@@ -43,7 +43,7 @@ DATE = Entity(
 
         # DD MM YYYY
         {"score": 0.65, "pattern": [{"TEXT": {"REGEX": rf"\b{DD}\b"}}, {"TEXT": {"REGEX": rf"\b{MM}\b"}}, {"TEXT": {"REGEX": rf"\b{YYYY}\b"}}]},
-        
+
         # DD MM YY
         {"score": 0.5, "pattern": [{"TEXT": {"REGEX": rf"\b{DD}\b"}}, {"TEXT": {"REGEX": rf"\b{MM}\b"}}, {"TEXT": {"REGEX": rf"\b{YY}\b"}}]},
 
@@ -68,7 +68,7 @@ DATE = Entity(
             {"LOWER": {"IN": MMMM_OR_MMM}},
             {"TEXT": {"REGEX": rf"\b{YYYY}\b"}}
         ]},
-        
+
         # MMMM DD, YYYY or MMM DD, YYYY
         {"score": 0.75, "pattern": [
             {"LOWER": {"IN": MMMM_OR_MMM}},
@@ -84,17 +84,17 @@ DATE = Entity(
             {"ORTH": ",", "OP": "?"},
             {"TEXT": {"REGEX": rf"\b{YYYY}\b"}}
         ]},
-        
+
         # YYYY-MM-DD HH:MM:SS
         {"score": 0.85, "pattern": [
             {"SHAPE": "dddd-dd-dd"},
             {"SHAPE": "dd:dd:dd"}
         ]},
-        
+
         # HH:MM:SS or HH:MM
         {"score": 0.6, "pattern": [{"SHAPE": "dd:dd:dd"}]},
         {"score": 0.5, "pattern": [{"SHAPE": "dd:dd"}]},
-        
+
         # DD_ORDINAL (of/van) MMMM YYYY or DD_ORDINAL (of/van) MMM YYYY
         {"score": 0.75, "pattern": [
             {"TEXT": {"REGEX": rf"\b{DD_ORDINAL}\b"}},
@@ -155,7 +155,7 @@ DATE = Entity(
         {"pattern": [{"LEMMA": {"IN": ["datum", "date", "op", "on"]}}]},
         {"pattern": [{"LEMMA": {"IN": ["tijd", "tijdstip", "time", "timestamp"]}}]},
         {"pattern": [{"LEMMA": {"IN": ["wanneer", "when"]}}]},
-        
+
         # DATE_OF_BIRTH context patterns
         {"context_label": "DATE_OF_BIRTH", "pattern": [{"LEMMA": {"IN": ["geboortedatum", "geboorte"]}}]},
         {"context_label": "DATE_OF_BIRTH", "pattern": [{"LOWER": {"FUZZY": "geboortedatum"}}]},
