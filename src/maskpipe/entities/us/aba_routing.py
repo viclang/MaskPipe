@@ -12,21 +12,34 @@ from maskpipe.entities.util import sanitize_value
 _PATTERNS: list[Pattern] = [
     {"score": 0.05, "pattern": [{"TEXT": {"REGEX": r"\b[0123678]\d{8}\b"}}]},
     {"score": 0.3, "pattern": [{"TEXT": {"REGEX": r"\b[0123678]\d{3}-\d{4}-\d\b"}}]},
-    {"score": 0.3, "pattern": [
-        {"TEXT": {"REGEX": r"\b[0123678]\d{3}\b"}},
-        {"TEXT": "-"},
-        {"TEXT": {"REGEX": r"\b\d{4}\b"}},
-        {"TEXT": "-"},
-        {"TEXT": {"REGEX": r"\b\d\b"}},
-    ]},
+    {
+        "score": 0.3,
+        "pattern": [
+            {"TEXT": {"REGEX": r"\b[0123678]\d{3}\b"}},
+            {"TEXT": "-"},
+            {"TEXT": {"REGEX": r"\b\d{4}\b"}},
+            {"TEXT": "-"},
+            {"TEXT": {"REGEX": r"\b\d\b"}},
+        ],
+    },
 ]
 # END GENERATED: patterns
 
 # BEGIN GENERATED: context_patterns
 _CONTEXT_PATTERNS: list[ContextPattern] = [
-    {"pattern": [{"LEMMA": {"IN": ["aba", "routing", "abarouting", "association", "bankrouting"]}}], "score": 0.35},
+    {
+        "pattern": [
+            {
+                "LEMMA": {
+                    "IN": ["aba", "routing", "abarouting", "association", "bankrouting"]
+                }
+            }
+        ],
+        "score": 0.35,
+    },
 ]
 # END GENERATED: context_patterns
+
 
 # BEGIN GENERATED: validator
 def _checksum(sanitized_value: str) -> bool:
@@ -35,10 +48,13 @@ def _checksum(sanitized_value: str) -> bool:
         s += int(sanitized_value[idx]) * m
     return s % 10 == 0
 
+
 def _validator(span: Span) -> bool:
     pattern_text = span.text
-    sanitized_value = sanitize_value(pattern_text, [('-', '')])
+    sanitized_value = sanitize_value(pattern_text, [("-", "")])
     return bool(_checksum(sanitized_value))
+
+
 # END GENERATED: validator
 
 ABA_ROUTING_NUMBER = Entity(

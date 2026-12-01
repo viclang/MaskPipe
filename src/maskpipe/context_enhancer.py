@@ -18,9 +18,10 @@ class ContextPattern(TypedDict):
     score: NotRequired[float]
     context_label: NotRequired[str]
 
+
 @Language.factory("context_enhancer")
 class ContextEnhancer(Pipe):
-    """spaCy pipeline component that enhances or invalidates entities based on context."""
+    """spaCy pipeline component that enhances or invalidates entities by context."""
 
     def __init__(
         self,
@@ -34,7 +35,7 @@ class ContextEnhancer(Pipe):
         allow_dependency_link: bool = True,
     ):
         """Initialize ContextEnhancer.
-        
+
         Args:
             nlp: The spaCy Language object
             name: Name of the component
@@ -70,7 +71,14 @@ class ContextEnhancer(Pipe):
         if doc._.context_words:
             extended_text += " " + " ".join(doc._.context_words)
 
-        with self.nlp.select_pipes(disable=["recognizer", "context_enhancer", "conflict_resolver", "anonymizer"]):
+        with self.nlp.select_pipes(
+            disable=[
+                "recognizer",
+                "context_enhancer",
+                "conflict_resolver",
+                "anonymizer",
+            ]
+        ):
             extended_doc = self.nlp(extended_text)
 
         # Normalize lemmas to lowercase so LEMMA patterns match case-insensitively.
@@ -92,7 +100,7 @@ class ContextEnhancer(Pipe):
             pattern_map[pattern_id] = {
                 "label": label,
                 "pattern": pattern_list,
-                "context_label": context_label
+                "context_label": context_label,
             }
 
         # Find all matches
@@ -142,7 +150,8 @@ class ContextEnhancer(Pipe):
     def _get_spans(self, doc: Doc) -> list[Span]:
         """Get current spans."""
         return (
-            list(doc.ents) if self.style == "ent"
+            list(doc.ents)
+            if self.style == "ent"
             else list(doc.spans.get(self.spans_key, []))
         )
 
@@ -154,7 +163,8 @@ class ContextEnhancer(Pipe):
             doc.spans[self.spans_key] = spans
 
     def _has_dependency_link(self, span: Span, match_tokens: Span) -> bool:
-        """Check if span and match_tokens are directly related via dependency (head or child)."""
+        """Check if span and match_tokens are directly related via dependency (head or
+        child)."""
         if not span.doc.has_annotation("DEP"):
             return False
 
@@ -175,11 +185,11 @@ class ContextEnhancer(Pipe):
         context_window_end = min(doc_length, span.end + self.context_after)
 
         # Before context - check if match ends in the before-window
-        if (context_window_start < match.end <= span.start):
+        if context_window_start < match.end <= span.start:
             return True
 
         # After context - check if match starts in the after-window
-        if (span.end <= match.start < context_window_end):
+        if span.end <= match.start < context_window_end:
             return True
 
         # Outside of window: try dependency-based relation as fallback
@@ -188,7 +198,12 @@ class ContextEnhancer(Pipe):
 
         return False
 
-    def _create_enhanced_span(self, span: Span, context: AbstractSet[str], context_label: str | None = None) -> Span:
+    def _create_enhanced_span(
+        self,
+        span: Span,
+        context: AbstractSet[str],
+        context_label: str | None = None,
+    ) -> Span:
         """Create enhanced version of span."""
         label = context_label if context_label else span.label_
         enhanced = Span(span.doc, span.start, span.end, label=label)
@@ -196,8 +211,7 @@ class ContextEnhancer(Pipe):
         # Calculate new score
         original_score = getattr(span._, "score", 1.0)
         new_score = min(
-            max(original_score + self.default_score, self.min_enhanced_score),
-            1.0
+            max(original_score + self.default_score, self.min_enhanced_score), 1.0
         )
 
         enhanced._.score = new_score

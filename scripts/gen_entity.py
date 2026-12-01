@@ -2,14 +2,16 @@
 
 Usage:
     python scripts/gen_entity.py <dotted.path.to.RecognizerClass>
-    python scripts/gen_entity.py <dotted.path.to.RecognizerClass> --out src/maskpipe/entities/us/ssn.py
+    python scripts/gen_entity.py <dotted.path.to.RecognizerClass> \
+        --out src/maskpipe/entities/us/ssn.py
     python scripts/gen_entity.py <dotted.path.to.RecognizerClass> --context-boost 0.4
-    python scripts/gen_entity.py --update-all   # re-generate all previously generated entities
+    python scripts/gen_entity.py --update-all   # re-generate all generated entities
 
 Example:
     python scripts/gen_entity.py \\
         presidio_analyzer.predefined_recognizers.country_specific.us.us_ssn_recognizer.UsSsnRecognizer
 """
+
 import argparse
 import sys
 from pathlib import Path
@@ -27,7 +29,10 @@ try:
     from presidio_converter import PresidioConverter
     from resolve_recognizer import resolve_recognizer
 except ImportError:
-    print("error: presidio-analyzer is required. Install with: uv sync --group codegen", file=sys.stderr)
+    print(
+        "error: presidio-analyzer is required. Install with: uv sync --group codegen",
+        file=sys.stderr,
+    )
     sys.exit(1)
 
 _REPO_ROOT = Path(__file__).parent.parent
@@ -35,39 +40,56 @@ _REPO_ROOT = Path(__file__).parent.parent
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Generate a native maskpipe Entity from a Presidio PatternRecognizer or EntityRecognizer.",
+        description=(
+            "Generate a native maskpipe Entity from a Presidio PatternRecognizer "
+            "or EntityRecognizer."
+        ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=__doc__,
     )
-    parser.add_argument("recognizer", nargs="?", help="Dotted path to the recognizer class")
     parser.add_argument(
-        "--out", metavar="FILE",
+        "recognizer", nargs="?", help="Dotted path to the recognizer class"
+    )
+    parser.add_argument(
+        "--out",
+        metavar="FILE",
         help="Output path (default: src/maskpipe/entities/<country>/<name>.py)",
     )
     parser.add_argument(
-        "--stdout", action="store_true",
+        "--stdout",
+        action="store_true",
         help="Print to stdout instead of writing a file",
     )
     parser.add_argument(
-        "--force", action="store_true",
+        "--force",
+        action="store_true",
         help="Overwrite the output file if it already exists",
     )
     parser.add_argument(
-        "--context-boost", type=float, default=0.35, metavar="SCORE",
+        "--context-boost",
+        type=float,
+        default=0.35,
+        metavar="SCORE",
         help="Score added to context patterns (default: 0.35)",
     )
     parser.add_argument(
-        "--entities-root", metavar="DIR",
+        "--entities-root",
+        metavar="DIR",
         default=str(_REPO_ROOT / "src" / "maskpipe" / "entities"),
         help="Root directory for entity files (default: src/maskpipe/entities)",
     )
     parser.add_argument(
-        "--update-all", action="store_true",
+        "--update-all",
+        action="store_true",
         help="Re-generate all entity files originally produced by this script.",
     )
     parser.add_argument(
-        "--add-new", action="store_true",
-        help="Used with --update-all: also generate files for Presidio recognizers not yet present.",
+        "--add-new",
+        action="store_true",
+        help=(
+            "Used with --update-all: also generate files for Presidio recognizers "
+            "not yet present."
+        ),
     )
     args = parser.parse_args()
     entities_root = Path(args.entities_root)
@@ -94,7 +116,8 @@ def main() -> None:
         return
 
     out = (
-        Path(args.out) if args.out
+        Path(args.out)
+        if args.out
         else derive_output_path(
             type(recognizer).__module__,
             entities_root,
@@ -104,7 +127,9 @@ def main() -> None:
     try:
         write_entity_file(source, out, force=args.force)
     except FileExistsError:
-        print(f"error: {out} already exists. Use --force to overwrite.", file=sys.stderr)
+        print(
+            f"error: {out} already exists. Use --force to overwrite.", file=sys.stderr
+        )
         sys.exit(1)
 
     print(f"written to {out}", file=sys.stderr)

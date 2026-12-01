@@ -14,6 +14,7 @@ def ent(doc: Doc, start: int, end: int, label: str, score: float = 0.9) -> Span:
     span._.score = score
     return span
 
+
 def test_no_redactors_registered():
     nlp = Dutch()
     doc = nlp("Mijn naam is Anna de Vries")
@@ -26,6 +27,7 @@ def test_no_redactors_registered():
     assert out == "Mijn naam is [PERSOON]"
     assert doc.ents[0].label_ == "persoon"
     assert doc.ents[0]._.replacement == "[PERSOON]"
+
 
 def test_fixed_string_redactor():
     nlp = Dutch()
@@ -54,12 +56,15 @@ def test_zero_arg_callable():
     assert replacement != fake_bsn
     assert len(replacement) == 8
 
+
 def test_one_arg_callable():
     nlp = Dutch()
     doc = nlp("Naam Clara")
     doc.ents = [ent(doc, 1, 2, "persoon")]
+
     def reverse(txt):
         return txt[::-1]
+
     anonymizer = Anonymizer(nlp)
     anonymizer.add_redactors({"persoon": reverse})
 
@@ -81,6 +86,7 @@ def test_operator_exception_bubbles():
     anonymizer.add_redactors({"fail": _boom})
     with pytest.raises(RuntimeError, match="operator error"):
         anonymizer(doc)
+
 
 def test_empty_redactor():
     nlp = Dutch()

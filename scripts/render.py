@@ -1,11 +1,10 @@
 """Jinja2-based rendering: RecognizerEntity → Python source file."""
+
 from __future__ import annotations
 
 import re
 import sys
 from pathlib import Path
-
-_STDLIB = getattr(sys, "stdlib_module_names", frozenset())
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
@@ -19,12 +18,16 @@ from codegen import (
     ValidatorTodoComponent,
 )
 
+_STDLIB = getattr(sys, "stdlib_module_names", frozenset())
+
 # ---------------------------------------------------------------------------
 # Format filters — registered on the Jinja2 environment
 # ---------------------------------------------------------------------------
 
+
 def _str_literal(s: str) -> str:
-    """Format a string as a Python literal, using raw strings when backslashes are present."""
+    """Format a string as a Python literal, using raw strings when backslashes are
+    present."""
     if "\\" in s:
         if '"' not in s:
             return f'r"{s}"'
@@ -62,7 +65,7 @@ def _format_context_pattern(cp: dict) -> str:
     parts = [f'"pattern": {_literal(cp["pattern"])}']
     if "score" in cp:
         parts.append(f'"score": {cp["score"]}')
-    return f'{indent}{{{", ".join(parts)}}}'
+    return f"{indent}{{{', '.join(parts)}}}"
 
 
 # ---------------------------------------------------------------------------
@@ -94,10 +97,29 @@ _LINE_LENGTH = 88
 
 # Deprecated typing aliases that live in collections.abc (UP035).
 _ABC_NAMES = {
-    "AsyncGenerator", "AsyncIterable", "AsyncIterator", "Awaitable", "Callable",
-    "Collection", "Container", "Coroutine", "Generator", "Hashable", "ItemsView",
-    "Iterable", "Iterator", "KeysView", "Mapping", "MappingView", "MutableMapping",
-    "MutableSequence", "MutableSet", "Reversible", "Sequence", "Sized", "ValuesView",
+    "AsyncGenerator",
+    "AsyncIterable",
+    "AsyncIterator",
+    "Awaitable",
+    "Callable",
+    "Collection",
+    "Container",
+    "Coroutine",
+    "Generator",
+    "Hashable",
+    "ItemsView",
+    "Iterable",
+    "Iterator",
+    "KeysView",
+    "Mapping",
+    "MappingView",
+    "MutableMapping",
+    "MutableSequence",
+    "MutableSet",
+    "Reversible",
+    "Sequence",
+    "Sized",
+    "ValuesView",
 }
 
 
@@ -166,9 +188,13 @@ def build_imports_block(raw: list[str]) -> str:
             names = {n.strip() for n in names_str.strip("()").split(",") if n.strip()}
             if module == "typing" and (abc := names & _ABC_NAMES):
                 names -= abc
-                from_imports.setdefault(_section("collections.abc"), {}).setdefault("collections.abc", set()).update(abc)
+                from_imports.setdefault(_section("collections.abc"), {}).setdefault(
+                    "collections.abc", set()
+                ).update(abc)
             if names:
-                from_imports.setdefault(_section(module), {}).setdefault(module, set()).update(names)
+                from_imports.setdefault(_section(module), {}).setdefault(
+                    module, set()
+                ).update(names)
         else:
             stmt = imp.removeprefix("import ").strip()
             plain.setdefault(_section(stmt), set()).add(stmt)
@@ -186,7 +212,11 @@ def build_imports_block(raw: list[str]) -> str:
     return block
 
 
-def _collect_imports(entity_import_names: list[str], validator: ValidatorComponent | None, analyze: AnalyzeComponent | None) -> list[str]:
+def _collect_imports(
+    entity_import_names: list[str],
+    validator: ValidatorComponent | None,
+    analyze: AnalyzeComponent | None,
+) -> list[str]:
     raw = [f"from maskpipe.entities.entity import {', '.join(entity_import_names)}"]
     if analyze:
         raw.append("from spacy.tokens import Doc")
@@ -200,6 +230,7 @@ def _collect_imports(entity_import_names: list[str], validator: ValidatorCompone
 # Render
 # ---------------------------------------------------------------------------
 
+
 def render(entity: RecognizerEntity) -> str:
     validator = entity.get(ValidatorComponent)
     analyze = entity.get(AnalyzeComponent)
@@ -210,7 +241,9 @@ def render(entity: RecognizerEntity) -> str:
         entity_import_names.append("Pattern")
     if context:
         entity_import_names.append("ContextPattern")
-    imports_block = build_imports_block(_collect_imports(entity_import_names, validator, analyze))
+    imports_block = build_imports_block(
+        _collect_imports(entity_import_names, validator, analyze)
+    )
     src = _env.get_template("entity.j2").render(
         identity=entity.get(IdentityComponent),
         patterns=patterns,

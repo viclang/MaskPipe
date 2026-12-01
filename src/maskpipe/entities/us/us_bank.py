@@ -13,7 +13,24 @@ _PATTERNS: list[Pattern] = [
 
 # BEGIN GENERATED: context_patterns
 _CONTEXT_PATTERNS: list[ContextPattern] = [
-    {"pattern": [{"LEMMA": {"IN": ["check", "account", "account#", "acct", "bank", "save", "debit"]}}], "score": 0.35},
+    {
+        "pattern": [
+            {
+                "LEMMA": {
+                    "IN": [
+                        "check",
+                        "account",
+                        "account#",
+                        "acct",
+                        "bank",
+                        "save",
+                        "debit",
+                    ]
+                }
+            }
+        ],
+        "score": 0.35,
+    },
 ]
 # END GENERATED: context_patterns
 

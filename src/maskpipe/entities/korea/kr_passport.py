@@ -7,8 +7,20 @@ from maskpipe.entities.entity import ContextPattern, Entity, Pattern
 
 # BEGIN GENERATED: patterns
 _PATTERNS: list[Pattern] = [
-    {"score": 0.1, "pattern": [{"TEXT": {"REGEX": r"(?<![A-Z0-9a-z])[MmSsRrOoDd]\d{3}[A-Za-z]\d{4}(?![0-9])"}}]},
-    {"score": 0.05, "pattern": [{"TEXT": {"REGEX": r"(?<![A-Z0-9a-z])[MmSsRrOoDd]\d{8}(?![0-9])"}}]},
+    {
+        "score": 0.1,
+        "pattern": [
+            {
+                "TEXT": {
+                    "REGEX": r"(?<![A-Z0-9a-z])[MmSsRrOoDd]\d{3}[A-Za-z]\d{4}(?![0-9])"
+                }
+            }
+        ],
+    },
+    {
+        "score": 0.05,
+        "pattern": [{"TEXT": {"REGEX": r"(?<![A-Z0-9a-z])[MmSsRrOoDd]\d{8}(?![0-9])"}}],
+    },
 ]
 # END GENERATED: patterns
 
@@ -16,7 +28,10 @@ _PATTERNS: list[Pattern] = [
 _CONTEXT_PATTERNS: list[ContextPattern] = [
     {"pattern": [{"LEMMA": {"IN": ["여권", "passport"]}}], "score": 0.35},
     {"pattern": [{"LEMMA": "korean"}, {"LEMMA": "passport"}], "score": 0.35},
-    {"pattern": [{"LEMMA": "korean"}, {"LEMMA": "passport"}, {"LEMMA": "number"}], "score": 0.35},
+    {
+        "pattern": [{"LEMMA": "korean"}, {"LEMMA": "passport"}, {"LEMMA": "number"}],
+        "score": 0.35,
+    },
     {"pattern": [{"LEMMA": "대한민국"}, {"LEMMA": "여권"}], "score": 0.35},
     {"pattern": [{"LEMMA": "passport"}, {"LEMMA": "number"}], "score": 0.35},
 ]

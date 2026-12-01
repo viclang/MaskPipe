@@ -13,14 +13,18 @@ DEFAULT_RESOLVER_CONFIG = {
     "style": "ent",
     "spans_filter": {
         "@misc": "maskpipe.hierarchical_merge_filter.v1",
-        "hierarchy": DEFAULT_HIERARCHY
+        "hierarchy": DEFAULT_HIERARCHY,
     },
-    "threshold": 0.5
+    "threshold": 0.5,
 }
 
-@Language.factory("conflict_resolver", assigns=["doc.ents"], default_config=DEFAULT_RESOLVER_CONFIG)
+
+@Language.factory(
+    "conflict_resolver", assigns=["doc.ents"], default_config=DEFAULT_RESOLVER_CONFIG
+)
 class ConflictResolver(Pipe):
-    """Conflict resolver for overlapping spans that can be used standalone or as a pipeline component."""
+    """Conflict resolver for overlapping spans that can be used standalone or as a
+    pipeline component."""
 
     def __init__(
         self,
@@ -29,17 +33,18 @@ class ConflictResolver(Pipe):
         spans_key: str = "sc",
         style: str = "ent",
         spans_filter: SpansFilterFunc = hierarchical_merge_filter,
-        threshold: float = 0.5
+        threshold: float = 0.5,
     ):
         """Initialize the ConflictResolver.
-        
+
         Args:
             nlp: The spaCy Language object (optional for standalone use)
             name: Name of the pipeline component
             strategy: Conflict resolution strategy. Options:
                 - "keep_first": Keep first/existing spans
-                - "keep_last": Keep last/newest spans  
-                - "highest_confidence": Keep span with highest score. If equal, keep longest.
+                - "keep_last": Keep last/newest spans
+                - "highest_confidence": Keep span with highest score. If equal,
+                  keep longest.
             spans_key: Key to read spans from doc.spans
             style: Where to write results. Options:
                 - "span": Write to doc.spans[spans_key]
@@ -60,12 +65,15 @@ class ConflictResolver(Pipe):
             return doc
 
         # Resolve conflicts
-        resolved_spans = self.spans_filter(spans) if self.spans_filter is not None else spans
+        resolved_spans = (
+            self.spans_filter(spans) if self.spans_filter is not None else spans
+        )
 
         # Apply threshold filtering
         if self.threshold > 0.0:
             resolved_spans = [
-                span for span in resolved_spans
+                span
+                for span in resolved_spans
                 if getattr(span._, "score", 0.0) >= self.threshold
             ]
 

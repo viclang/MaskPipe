@@ -1,4 +1,3 @@
-
 from collections.abc import Sequence
 
 from phonenumbers import PhoneNumberMatcher as Matcher
@@ -10,10 +9,11 @@ from .entity import Entity
 class PhoneNumberMatcher:
     """Custom matcher for phone numbers using the phonenumbers library."""
 
-    def __init__(self,
+    def __init__(
+        self,
         regions: Sequence[str] = ("NL", "BE", "DE", "FR", "IT", "ES", "US", "UK"),
         leniency: int = 1,
-        score: float = 0.4
+        score: float = 0.4,
     ):
         self.regions = regions
         self.leniency = leniency
@@ -31,22 +31,63 @@ class PhoneNumberMatcher:
                     continue
         return matches
 
+
 PHONE_NUMBER = Entity(
     label="PHONE_NUMBER",
     custom_matcher=PhoneNumberMatcher(),
     context_patterns=[
-        {"pattern": [{"LEMMA": {"IN": [
-            "telefoon", "telefoonnummer", "mobiel", "mobieltje", "gsm",
-            "nummer", "bellen", "app", "appen", "contact",
-            "phone", "phonenumber", "mobile", "number",
-            "call", "whatsapp", "signal", "telegram"
-        ]}}]},
+        {
+            "pattern": [
+                {
+                    "LEMMA": {
+                        "IN": [
+                            "telefoon",
+                            "telefoonnummer",
+                            "mobiel",
+                            "mobieltje",
+                            "gsm",
+                            "nummer",
+                            "bellen",
+                            "app",
+                            "appen",
+                            "contact",
+                            "phone",
+                            "phonenumber",
+                            "mobile",
+                            "number",
+                            "call",
+                            "whatsapp",
+                            "signal",
+                            "telegram",
+                        ]
+                    }
+                }
+            ]
+        },
         {"pattern": [{"LOWER": {"FUZZY": "telefoonnummer"}}]},
         {"pattern": [{"LOWER": {"FUZZY": "phonenumber"}}]},
         {"pattern": [{"LOWER": {"FUZZY1": "whatsapp"}}]},
-        {"pattern": [{"LEMMA": "telefoon"}, {"TEXT": "-", "OP": "?"}, {"LEMMA": "nummer"}]},
-        {"pattern": [{"LEMMA": "mobiel"}, {"TEXT": "-", "OP": "?"}, {"LEMMA": "nummer"}]},
-        {"pattern": [{"LEMMA": "phone"}, {"TEXT": "-", "OP": "?"}, {"LEMMA": "number"}]},
+        {
+            "pattern": [
+                {"LEMMA": "telefoon"},
+                {"TEXT": "-", "OP": "?"},
+                {"LEMMA": "nummer"},
+            ]
+        },
+        {
+            "pattern": [
+                {"LEMMA": "mobiel"},
+                {"TEXT": "-", "OP": "?"},
+                {"LEMMA": "nummer"},
+            ]
+        },
+        {
+            "pattern": [
+                {"LEMMA": "phone"},
+                {"TEXT": "-", "OP": "?"},
+                {"LEMMA": "number"},
+            ]
+        },
         {"pattern": [{"LEMMA": "cell"}, {"TEXT": "-", "OP": "?"}, {"LEMMA": "phone"}]},
     ],
 )

@@ -10,17 +10,38 @@ from maskpipe.entities.util import sanitize_value
 
 # BEGIN GENERATED: patterns
 _PATTERNS: list[Pattern] = [
-    {"score": 0.5, "pattern": [{"TEXT": {"REGEX": r"\b[1-9](?:[134][0-9]|2[0-7]|5[0-8]|[67][01234567]|[89][0123456])\d{10}\b"}}]},
+    {
+        "score": 0.5,
+        "pattern": [
+            {
+                "TEXT": {
+                    "REGEX": r"\b[1-9](?:[134][0-9]|2[0-7]|5[0-8]|[67][01234567]|[89][0123456])\d{10}\b"
+                }
+            }
+        ],
+    },
 ]
 # END GENERATED: patterns
 
 # BEGIN GENERATED: context_patterns
 _CONTEXT_PATTERNS: list[ContextPattern] = [
-    {"pattern": [{"LEMMA": {"IN": ["tnin", "เลขประจำตัวประชาชน", "เลขบัตรประชาชน", "รหัสปชช"]}}], "score": 0.35},
-    {"pattern": [{"LEMMA": "thai"}, {"LEMMA": "national"}, {"LEMMA": "id"}], "score": 0.35},
-    {"pattern": [{"LEMMA": "thai"}, {"LEMMA": "id"}, {"LEMMA": "number"}], "score": 0.35},
+    {
+        "pattern": [
+            {"LEMMA": {"IN": ["tnin", "เลขประจำตัวประชาชน", "เลขบัตรประชาชน", "รหัสปชช"]}}
+        ],
+        "score": 0.35,
+    },
+    {
+        "pattern": [{"LEMMA": "thai"}, {"LEMMA": "national"}, {"LEMMA": "id"}],
+        "score": 0.35,
+    },
+    {
+        "pattern": [{"LEMMA": "thai"}, {"LEMMA": "id"}, {"LEMMA": "number"}],
+        "score": 0.35,
+    },
 ]
 # END GENERATED: context_patterns
+
 
 # BEGIN GENERATED: validator
 def _validate_checksum(tnin: str) -> bool:
@@ -36,6 +57,7 @@ def _validate_checksum(tnin: str) -> bool:
     actual_check_digit = int(tnin[12])
     return expected_check_digit == actual_check_digit
 
+
 def _validator(span: Span) -> bool:
     pattern_text = span.text
     sanitized_value = sanitize_value(pattern_text, [])
@@ -44,6 +66,8 @@ def _validator(span: Span) -> bool:
     if not sanitized_value.isdigit():
         return False
     return _validate_checksum(sanitized_value)
+
+
 # END GENERATED: validator
 
 TH_TNIN = Entity(

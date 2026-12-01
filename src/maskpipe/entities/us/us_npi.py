@@ -11,12 +11,18 @@ from maskpipe.entities.util import sanitize_value
 # BEGIN GENERATED: patterns
 _PATTERNS: list[Pattern] = [
     {"score": 0.1, "pattern": [{"TEXT": {"REGEX": r"\b[12]\d{9}\b"}}]},
-    {"score": 0.4, "pattern": [{"TEXT": {"REGEX": r"\b[12]\d{3}[ -]\d{3}[ -]\d{3}\b"}}]},
-    {"score": 0.4, "pattern": [
-        {"TEXT": {"REGEX": r"\b[12]\d{3}\b"}},
-        {"TEXT": {"REGEX": r"\b\d{3}\b"}},
-        {"TEXT": {"REGEX": r"\b\d{3}\b"}},
-    ]},
+    {
+        "score": 0.4,
+        "pattern": [{"TEXT": {"REGEX": r"\b[12]\d{3}[ -]\d{3}[ -]\d{3}\b"}}],
+    },
+    {
+        "score": 0.4,
+        "pattern": [
+            {"TEXT": {"REGEX": r"\b[12]\d{3}\b"}},
+            {"TEXT": {"REGEX": r"\b\d{3}\b"}},
+            {"TEXT": {"REGEX": r"\b\d{3}\b"}},
+        ],
+    },
 ]
 # END GENERATED: patterns
 
@@ -30,17 +36,19 @@ _CONTEXT_PATTERNS: list[ContextPattern] = [
 ]
 # END GENERATED: context_patterns
 
+
 # BEGIN GENERATED: validator
 def _invalidate(pattern_text: str) -> bool:
-    sanitized_value = sanitize_value(pattern_text, [('-', ''), (' ', '')])
+    sanitized_value = sanitize_value(pattern_text, [("-", ""), (" ", "")])
     if sanitized_value:
         body = sanitized_value[:-1] if len(sanitized_value) > 1 else sanitized_value
         if body and len(set(body)) == 1:
             return True
     return False
 
+
 def _npi_luhn_checksum(sanitized_value: str) -> bool:
-    prefixed = '80840' + sanitized_value
+    prefixed = "80840" + sanitized_value
     digits = [int(d) for d in prefixed]
     checksum = 0
     for i, digit in enumerate(reversed(digits)):
@@ -51,12 +59,15 @@ def _npi_luhn_checksum(sanitized_value: str) -> bool:
             checksum += digit
     return checksum % 10 == 0
 
+
 def _validator(span: Span) -> bool:
     pattern_text = span.text
     if _invalidate(pattern_text):
         return False
-    sanitized_value = sanitize_value(pattern_text, [('-', ''), (' ', '')])
+    sanitized_value = sanitize_value(pattern_text, [("-", ""), (" ", "")])
     return bool(_npi_luhn_checksum(sanitized_value))
+
+
 # END GENERATED: validator
 
 US_NPI = Entity(

@@ -3,6 +3,7 @@
 Each component is a pure-data dataclass. Each system attaches one component.
 render.py consumes the entity; this file knows nothing about formatting.
 """
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -20,6 +21,7 @@ T = TypeVar("T")
 # ---------------------------------------------------------------------------
 # Components — one dataclass per concern, pure data
 # ---------------------------------------------------------------------------
+
 
 @dataclass
 class IdentityComponent:
@@ -48,6 +50,7 @@ class ValidatorComponent:
 @dataclass
 class ValidatorTodoComponent:
     """Attached when validator logic exists in Presidio but could not be extracted."""
+
     methods: list[str]
 
 
@@ -61,6 +64,7 @@ class AnalyzeComponent:
 # ---------------------------------------------------------------------------
 # Entity — typed component container
 # ---------------------------------------------------------------------------
+
 
 class RecognizerEntity:
     def __init__(self) -> None:
@@ -78,23 +82,34 @@ class RecognizerEntity:
 # Systems — each attaches one component
 # ---------------------------------------------------------------------------
 
+
 def _attach_identity(recognizer: EntityRecognizer, entity: RecognizerEntity) -> None:
     label = recognizer.supported_entities[0]
-    entity.attach(IdentityComponent(
-        label=label,
-        var_name=label.replace("-", "_"),
-        module=type(recognizer).__module__,
-        class_name=type(recognizer).__name__,
-    ))
+    entity.attach(
+        IdentityComponent(
+            label=label,
+            var_name=label.replace("-", "_"),
+            module=type(recognizer).__module__,
+            class_name=type(recognizer).__name__,
+        )
+    )
 
 
-def _attach_context(recognizer: EntityRecognizer, converter: PresidioConverter, entity: RecognizerEntity) -> None:
+def _attach_context(
+    recognizer: EntityRecognizer,
+    converter: PresidioConverter,
+    entity: RecognizerEntity,
+) -> None:
     cp = converter.translate_context(getattr(recognizer, "context", None))
     if cp:
         entity.attach(ContextComponent(context_patterns=cp))
 
 
-def _attach_patterns(recognizer: PatternRecognizer, converter: PresidioConverter, entity: RecognizerEntity) -> None:
+def _attach_patterns(
+    recognizer: PatternRecognizer,
+    converter: PresidioConverter,
+    entity: RecognizerEntity,
+) -> None:
     patterns = []
     for p in recognizer.patterns:
         patterns.extend(converter.translate_pattern(p.regex, p.score))
@@ -116,9 +131,17 @@ def _attach_validator(recognizer: PatternRecognizer, entity: RecognizerEntity) -
         entity.attach(ValidatorTodoComponent(methods=methods))
 
 
-def _attach_analyze(recognizer: EntityRecognizer, converter: PresidioConverter, entity: RecognizerEntity) -> None:
+def _attach_analyze(
+    recognizer: EntityRecognizer,
+    converter: PresidioConverter,
+    entity: RecognizerEntity,
+) -> None:
     src, imports = extract_custom_matcher(recognizer)
-    entity.attach(AnalyzeComponent(src=src, imports=imports, alignment_mode=converter.alignment_mode))
+    entity.attach(
+        AnalyzeComponent(
+            src=src, imports=imports, alignment_mode=converter.alignment_mode
+        )
+    )
 
 
 GENERATED_MARKER = '"""Entity generated from presidio_analyzer.'
@@ -128,7 +151,11 @@ GENERATED_MARKER = '"""Entity generated from presidio_analyzer.'
 # Build — run applicable systems over a recognizer
 # ---------------------------------------------------------------------------
 
-def _build(recognizer: EntityRecognizer, converter: PresidioConverter) -> RecognizerEntity:
+
+def _build(
+    recognizer: EntityRecognizer,
+    converter: PresidioConverter,
+) -> RecognizerEntity:
     entity = RecognizerEntity()
     _attach_identity(recognizer, entity)
     _attach_context(recognizer, converter, entity)
@@ -144,6 +171,8 @@ def _build(recognizer: EntityRecognizer, converter: PresidioConverter) -> Recogn
 # Public API
 # ---------------------------------------------------------------------------
 
+
 def generate(recognizer: EntityRecognizer, converter: PresidioConverter) -> str:
     from render import render
+
     return render(_build(recognizer, converter))

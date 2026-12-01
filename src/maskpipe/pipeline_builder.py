@@ -49,13 +49,18 @@ class PipelineBuilder:
     """Minimal API every language builder must honour."""
 
     def __init__(
-            self,
-            nlp: Language,
-            *,
-            label_mapping: dict[str, str] | None = None,
-            disable: list[str] | None = None
-        ):
-        self.components = ["recognizer", "context_enhancer", "conflict_resolver", "anonymizer"]
+        self,
+        nlp: Language,
+        *,
+        label_mapping: dict[str, str] | None = None,
+        disable: list[str] | None = None,
+    ):
+        self.components = [
+            "recognizer",
+            "context_enhancer",
+            "conflict_resolver",
+            "anonymizer",
+        ]
         self.nlp = nlp
         self.label_mapping = label_mapping if label_mapping else {}
         disabled = set(disable) if disable else set()
@@ -70,7 +75,8 @@ class PipelineBuilder:
                 nlp.add_pipe(component)
 
     def add_entities(self, entities: list[Entity]):
-        """Partition entities and add their patterns, matchers, and redactors to relevant components."""
+        """Partition entities and add their patterns, matchers, and redactors to
+        relevant components."""
 
         batch = partition_entities(entities, self.components, self.label_mapping)
 
@@ -81,7 +87,9 @@ class PipelineBuilder:
             recognizer.add_validators(batch["recognizer"]["validators"])
 
         if "context_enhancer" in self.components:
-            context_enhancer = cast(ContextEnhancer, self.nlp.get_pipe("context_enhancer"))
+            context_enhancer = cast(
+                ContextEnhancer, self.nlp.get_pipe("context_enhancer")
+            )
             context_enhancer.add_patterns(batch["context_enhancer"]["patterns"])
 
         if "anonymizer" in self.components:
@@ -90,10 +98,10 @@ class PipelineBuilder:
 
     def build(self) -> Language:
         """Return the configured Language object.
-        
+
         Use the returned nlp object with process_with_entities() or pipe_with_entities()
         from anonymacy.processing for entity processing.
-        
+
         Returns:
             The configured Language object.
         """

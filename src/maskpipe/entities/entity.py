@@ -12,15 +12,18 @@ from spacy.tokens import Doc, Span
 RedactorFunc = str | Callable[[], str] | Callable[[str], str]
 CustomMatcherFunc = Callable[[Doc], list[tuple[int, int, float]]]
 
+
 class Pattern(TypedDict):
     pattern: Required[str | list[dict[str, Any]]]
     score: NotRequired[float]
     id: NotRequired[str]
 
+
 class ContextPattern(TypedDict):
     pattern: Required[str | list[dict[str, Any]]]
     score: NotRequired[float]
     context_label: NotRequired[str]
+
 
 @dataclass(frozen=True)
 class Entity:
@@ -36,9 +39,9 @@ class Entity:
     def __post_init__(self):
         """Convert sequences to tuples for immutability."""
         if self.patterns and not isinstance(self.patterns, tuple):
-            object.__setattr__(self, 'patterns', tuple(self.patterns))
+            object.__setattr__(self, "patterns", tuple(self.patterns))
         if self.context_patterns and not isinstance(self.context_patterns, tuple):
-            object.__setattr__(self, 'context_patterns', tuple(self.context_patterns))
+            object.__setattr__(self, "context_patterns", tuple(self.context_patterns))
 
     def replace(self, **changes: Any) -> "Entity":
         """Create a copy with modified attributes."""

@@ -9,9 +9,11 @@ class EntityResult(TypedDict):
     label: Required[str]
     score: Required[float]
 
+
 @dataclass(frozen=True)
 class BaseEntityMapper(ABC):
     """Base class for mapping external model results to canonical entity format."""
+
     start: str = "start"
     end: str = "end"
     label: str = "label"
@@ -32,6 +34,7 @@ class BaseEntityMapper(ABC):
         """Map external format to canonical EntityResult list."""
         raise NotImplementedError
 
+
 @dataclass(frozen=True)
 class EntityMapper(BaseEntityMapper):
     """Maps external keys to canonical format {start, end, label, score}."""
@@ -39,7 +42,7 @@ class EntityMapper(BaseEntityMapper):
     def map(
         self,
         result: list[dict[str, Any]] | dict[str, list[dict[str, Any]]],
-        default_score: float = 0.5
+        default_score: float = 0.5,
     ) -> list[EntityResult]:
         """Remap keys for each batch item."""
 
@@ -51,11 +54,13 @@ class EntityMapper(BaseEntityMapper):
                 start=entity[self.start],
                 end=entity[self.end],
                 label=self._get_label(entity),
-                score=entity.get(self.score, default_score)
+                score=entity.get(self.score, default_score),
             )
-            for entity in result if isinstance(entity, dict)
+            for entity in result
+            if isinstance(entity, dict)
         ]
         return entities
+
 
 @dataclass(frozen=True)
 class Gliner2Mapper(BaseEntityMapper):
@@ -64,7 +69,7 @@ class Gliner2Mapper(BaseEntityMapper):
     def map(
         self,
         result: dict[str, dict[str, Any]] | dict[str, dict[str, dict[str, Any]]],
-        default_score: float = 0.5
+        default_score: float = 0.5,
     ) -> list[EntityResult]:
         """Flatten nested structure per batch item."""
 
@@ -77,16 +82,21 @@ class Gliner2Mapper(BaseEntityMapper):
             for entity in items:
                 if not isinstance(entity, dict):
                     continue
-                entities.append(EntityResult(
-                    start=cast(int, entity[self.start]),
-                    end=cast(int, entity[self.end]),
-                    label=label_key,
-                    score=cast(float, entity.get(self.score, default_score))
-                ))
+                entities.append(
+                    EntityResult(
+                        start=cast(int, entity[self.start]),
+                        end=cast(int, entity[self.end]),
+                        label=label_key,
+                        score=cast(float, entity.get(self.score, default_score)),
+                    )
+                )
         return entities
+
 
 # Pre-configured constants
 GLINER_MAPPER = EntityMapper(label="label", score="score")
-HF_NER_MAPPER = EntityMapper(label="entity_group", label_fallback="entity", score="score")
+HF_NER_MAPPER = EntityMapper(
+    label="entity_group", label_fallback="entity", score="score"
+)
 GLINER2_MAPPER = Gliner2Mapper(score="confidence")
 OPENMED_MAPPER = EntityMapper(label="label", score="confidence")

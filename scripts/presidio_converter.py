@@ -6,11 +6,11 @@ from maskpipe.entities.entity import ContextPattern, Pattern
 
 try:
     from presidio_analyzer import PatternRecognizer  # noqa: F401 - availability check
-except ImportError:
+except ImportError as err:
     raise ImportError(
         "presidio-analyzer is required to use presidio_converter. "
         "Install with: uv sync --group codegen"
-    )
+    ) from err
 
 
 class PresidioConverter:
@@ -42,8 +42,9 @@ class PresidioConverter:
     # The trailing \?? in each alternative consumes an optional ? quantifier
     # (e.g. [- ]? or \s?) so it doesn't end up dangling in the regex parts.
     _SEP_CLASS = re.compile(
-        r"(\[(?:-[^\]]*|[^\]]* [^\]]*|[^\]]*/[^\]]*)\])\??"  # char class with -, space, or /
-        r"|(\\s)\??"                                            # \s whitespace escape
+        # char class with -, space, or /
+        r"(\[(?:-[^\]]*|[^\]]* [^\]]*|[^\]]*/[^\]]*)\])\??"
+        r"|(\\s)\??"  # \s whitespace escape
     )
     # Used to mask char classes when scanning for bare literal separators.
     _CC_MASK = re.compile(r"\[[^\]]*\]")
@@ -67,7 +68,9 @@ class PresidioConverter:
         sep_matches = list(self._SEP_CLASS.finditer(regex))
 
         if sep_matches:
-            parts, has_hyphen, has_space, has_dot, has_slash = self._split_at_matches(regex, sep_matches)
+            parts, has_hyphen, has_space, has_dot, has_slash = self._split_at_matches(
+                regex, sep_matches
+            )
         else:
             # Fallback: scan for literal - or / outside character classes.
             # Masking replaces [...] with \x00 of the same length so positions
@@ -78,7 +81,12 @@ class PresidioConverter:
                 return [single]
             positions = [pos for pos, _ in lit]
             first_sep = lit[0][1]
-            has_hyphen, has_space, has_dot, has_slash = first_sep == "-", False, False, first_sep == "/"
+            has_hyphen, has_space, has_dot, has_slash = (
+                first_sep == "-",
+                False,
+                False,
+                first_sep == "/",
+            )
             parts = self._split_at_positions(regex, positions)
 
         bounded = [self._word_bounded(p) for p in parts]
@@ -88,7 +96,11 @@ class PresidioConverter:
         # Build the optional separator token.
         # Space is implicit (no token between adjacent space-separated words),
         # so only -, . and / need an explicit separator token.
-        sep_chars = [c for c, flag in [("-", has_hyphen), (".", has_dot), ("/", has_slash)] if flag]
+        sep_chars = [
+            c
+            for c, flag in [("-", has_hyphen), (".", has_dot), ("/", has_slash)]
+            if flag
+        ]
         opt = {"OP": "?"} if has_space else {}
         if len(sep_chars) == 1:
             sep_token: dict = {"TEXT": sep_chars[0], **opt}
@@ -108,12 +120,13 @@ class PresidioConverter:
 
     @staticmethod
     def _split_at_matches(regex: str, matches: list) -> tuple:
-        """Split regex at separator match positions; return (parts, has_hyphen, has_space, has_dot, has_slash)."""
+        """Split regex at separator match positions; return (parts, has_hyphen,
+        has_space, has_dot, has_slash)."""
         has_hyphen = has_space = has_dot = has_slash = False
         parts: list[str] = []
         prev = 0
         for m in matches:
-            parts.append(regex[prev:m.start()])
+            parts.append(regex[prev : m.start()])
             prev = m.end()
             cc = m.group(1)  # char class e.g. "[- ./]", or None for \s
             if cc:
@@ -156,7 +169,8 @@ class PresidioConverter:
         return True
 
     def translate_context(
-        self, context: list[str] | None
+        self,
+        context: list[str] | None,
     ) -> list[ContextPattern] | None:
         if not context:
             return None
@@ -167,10 +181,25 @@ class PresidioConverter:
             if len(tokens) == 1:
                 single_words.append(tokens[0])
             else:
-                # Multi-word phrase: one token dict per word so spaCy matches across tokens
-                patterns.append({"pattern": [{"LEMMA": t} for t in tokens], "score": self.context_boost})
+                # Multi-word phrase: one token dict per word so spaCy matches across
+                # tokens
+                patterns.append(
+                    {
+                        "pattern": [{"LEMMA": t} for t in tokens],
+                        "score": self.context_boost,
+                    }
+                )
         if len(single_words) == 1:
-            patterns.insert(0, {"pattern": [{"LEMMA": single_words[0]}], "score": self.context_boost})
+            patterns.insert(
+                0,
+                {"pattern": [{"LEMMA": single_words[0]}], "score": self.context_boost},
+            )
         elif single_words:
-            patterns.insert(0, {"pattern": [{"LEMMA": {"IN": single_words}}], "score": self.context_boost})
+            patterns.insert(
+                0,
+                {
+                    "pattern": [{"LEMMA": {"IN": single_words}}],
+                    "score": self.context_boost,
+                },
+            )
         return patterns or None

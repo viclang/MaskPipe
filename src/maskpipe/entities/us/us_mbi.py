@@ -7,21 +7,71 @@ from maskpipe.entities.entity import ContextPattern, Entity, Pattern
 
 # BEGIN GENERATED: patterns
 _PATTERNS: list[Pattern] = [
-    {"score": 0.3, "pattern": [{"TEXT": {"REGEX": r"\b[0-9][ACDEFGHJKMNPQRTUVWXY][0-9ACDEFGHJKMNPQRTUVWXY][0-9][ACDEFGHJKMNPQRTUVWXY][0-9ACDEFGHJKMNPQRTUVWXY][0-9][ACDEFGHJKMNPQRTUVWXY][ACDEFGHJKMNPQRTUVWXY][0-9][0-9]\b"}}]},
-    {"score": 0.5, "pattern": [{"TEXT": {"REGEX": r"\b[0-9][ACDEFGHJKMNPQRTUVWXY][0-9ACDEFGHJKMNPQRTUVWXY][0-9]-[ACDEFGHJKMNPQRTUVWXY][0-9ACDEFGHJKMNPQRTUVWXY][0-9]-[ACDEFGHJKMNPQRTUVWXY][ACDEFGHJKMNPQRTUVWXY][0-9][0-9]\b"}}]},
-    {"score": 0.5, "pattern": [
-        {"TEXT": {"REGEX": r"\b[0-9][ACDEFGHJKMNPQRTUVWXY][0-9ACDEFGHJKMNPQRTUVWXY][0-9]\b"}},
-        {"TEXT": "-"},
-        {"TEXT": {"REGEX": r"\b[ACDEFGHJKMNPQRTUVWXY][0-9ACDEFGHJKMNPQRTUVWXY][0-9]\b"}},
-        {"TEXT": "-"},
-        {"TEXT": {"REGEX": r"\b[ACDEFGHJKMNPQRTUVWXY][ACDEFGHJKMNPQRTUVWXY][0-9][0-9]\b"}},
-    ]},
+    {
+        "score": 0.3,
+        "pattern": [
+            {
+                "TEXT": {
+                    "REGEX": r"\b[0-9][ACDEFGHJKMNPQRTUVWXY][0-9ACDEFGHJKMNPQRTUVWXY][0-9][ACDEFGHJKMNPQRTUVWXY][0-9ACDEFGHJKMNPQRTUVWXY][0-9][ACDEFGHJKMNPQRTUVWXY][ACDEFGHJKMNPQRTUVWXY][0-9][0-9]\b"
+                }
+            }
+        ],
+    },
+    {
+        "score": 0.5,
+        "pattern": [
+            {
+                "TEXT": {
+                    "REGEX": r"\b[0-9][ACDEFGHJKMNPQRTUVWXY][0-9ACDEFGHJKMNPQRTUVWXY][0-9]-[ACDEFGHJKMNPQRTUVWXY][0-9ACDEFGHJKMNPQRTUVWXY][0-9]-[ACDEFGHJKMNPQRTUVWXY][ACDEFGHJKMNPQRTUVWXY][0-9][0-9]\b"
+                }
+            }
+        ],
+    },
+    {
+        "score": 0.5,
+        "pattern": [
+            {
+                "TEXT": {
+                    "REGEX": r"\b[0-9][ACDEFGHJKMNPQRTUVWXY][0-9ACDEFGHJKMNPQRTUVWXY][0-9]\b"
+                }
+            },
+            {"TEXT": "-"},
+            {
+                "TEXT": {
+                    "REGEX": r"\b[ACDEFGHJKMNPQRTUVWXY][0-9ACDEFGHJKMNPQRTUVWXY][0-9]\b"
+                }
+            },
+            {"TEXT": "-"},
+            {
+                "TEXT": {
+                    "REGEX": r"\b[ACDEFGHJKMNPQRTUVWXY][ACDEFGHJKMNPQRTUVWXY][0-9][0-9]\b"
+                }
+            },
+        ],
+    },
 ]
 # END GENERATED: patterns
 
 # BEGIN GENERATED: context_patterns
 _CONTEXT_PATTERNS: list[ContextPattern] = [
-    {"pattern": [{"LEMMA": {"IN": ["medicare", "mbi", "beneficiary", "cms", "medicaid", "hic", "hicn"]}}], "score": 0.35},
+    {
+        "pattern": [
+            {
+                "LEMMA": {
+                    "IN": [
+                        "medicare",
+                        "mbi",
+                        "beneficiary",
+                        "cms",
+                        "medicaid",
+                        "hic",
+                        "hicn",
+                    ]
+                }
+            }
+        ],
+        "score": 0.35,
+    },
 ]
 # END GENERATED: context_patterns
 

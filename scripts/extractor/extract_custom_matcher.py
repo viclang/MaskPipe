@@ -3,6 +3,7 @@
 Change this file when presidio changes the analyze method signature (e.g. new params,
 renamed NlpArtifacts, changed entities param behaviour).
 """
+
 import ast
 import inspect
 import textwrap
@@ -36,11 +37,15 @@ def _parse_analyze_method(recognizer) -> tuple[ast.Module, ast.FunctionDef, dict
     tree = ast.parse(source)
     func_def = next((n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)), None)
     if func_def is None:
-        raise ValueError(f"No FunctionDef found in source of {type(recognizer).__name__}.analyze")
+        raise ValueError(
+            f"No FunctionDef found in source of {type(recognizer).__name__}.analyze"
+        )
     return tree, func_def, method.__globals__
 
+
 def _prepare_func_def(func_def: ast.FunctionDef, recognizer, globals_: dict) -> dict:
-    """Strip non-text params, rename to _analyze, drop docstring and presidio return type. Returns params_to_inline."""
+    """Strip non-text params, rename to _analyze, drop docstring and presidio return
+    type. Returns params_to_inline."""
     params_to_inline = {
         arg.arg: (recognizer.supported_entities if arg.arg == "entities" else None)
         for arg in func_def.args.args
@@ -55,13 +60,16 @@ def _prepare_func_def(func_def: ast.FunctionDef, recognizer, globals_: dict) -> 
     drop_presidio_return_type(func_def, globals_)
     return params_to_inline
 
+
 def _apply_self_transforms(
     tree: ast.Module,
     recognizer,
     params_to_inline: dict,
     extracted_names: set[str],
 ) -> tuple[ast.Module, list[str], list[str]]:
-    """Apply SelfAttrInliner, LiteralParamInliner, SelfMethodInliner. Returns (tree, helper_srcs, imports)."""
+    """Apply SelfAttrInliner, LiteralParamInliner, SelfMethodInliner.
+
+    Returns (tree, helper_srcs, imports)."""
     tree = SelfAttrInliner(recognizer).visit(tree)
     ast.fix_missing_locations(tree)
     if params_to_inline:
@@ -72,19 +80,23 @@ def _apply_self_transforms(
     ast.fix_missing_locations(tree)
     return tree, list(self_inliner.helper_srcs.values()), self_inliner.imports
 
+
 def _apply_presidio_transforms(
     tree: ast.Module,
     func_def: ast.FunctionDef,
     globals_: dict,
     extracted_names: set[str],
 ) -> tuple[ast.Module, list[str], list[str]]:
-    """Apply PresidioReferenceInliner and GlobalConstantInliner. Returns (tree, helper_srcs, imports)."""
+    """Apply PresidioReferenceInliner and GlobalConstantInliner.
+
+    Returns (tree, helper_srcs, imports)."""
     presidio_inliner = PresidioReferenceInliner(globals_, extracted_names)
     tree = presidio_inliner.visit(tree)
     ast.fix_missing_locations(tree)
     tree = GlobalConstantInliner(globals_, local_names(func_def)).visit(tree)
     ast.fix_missing_locations(tree)
     return tree, list(presidio_inliner.helper_srcs.values()), presidio_inliner.imports
+
 
 def _assemble_source(
     tree: ast.Module,
@@ -106,16 +118,23 @@ def _assemble_source(
     all_imports = remove_unused_imports(src, all_imports)
     return src, all_imports
 
+
 def extract_custom_matcher(recognizer) -> tuple[str, list[str]]:
     tree, func_def, globals_ = _parse_analyze_method(recognizer)
     params_to_inline = _prepare_func_def(func_def, recognizer, globals_)
     extracted_names: set[str] = {"_analyze"}
 
-    tree, self_helpers, self_imports = _apply_self_transforms(tree, recognizer, params_to_inline, extracted_names)
-    tree, presidio_helpers, presidio_imports = _apply_presidio_transforms(tree, func_def, globals_, extracted_names)
+    tree, self_helpers, self_imports = _apply_self_transforms(
+        tree, recognizer, params_to_inline, extracted_names
+    )
+    tree, presidio_helpers, presidio_imports = _apply_presidio_transforms(
+        tree, func_def, globals_, extracted_names
+    )
 
     return _assemble_source(
-        tree, func_def, globals_,
+        tree,
+        func_def,
+        globals_,
         helper_srcs=self_helpers + presidio_helpers,
         raw_imports=self_imports + presidio_imports,
     )

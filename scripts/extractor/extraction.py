@@ -1,16 +1,15 @@
-"""Core extraction machinery: turn Presidio recognizer methods into standalone functions.
+"""Core extraction machinery: turn Presidio recognizer methods into functions.
 
 SelfMethodInliner and PresidioReferenceInliner live here together because they are
 mutually recursive — each calls the extraction functions defined below them.
 """
+
 import ast
 import inspect
 import logging
 import textwrap
 
 from presidio_analyzer import RecognizerResult as _RC
-
-logger = logging.getLogger(__name__)
 
 from .ast_utils import (
     GlobalConstantInliner,
@@ -24,6 +23,8 @@ from .ast_utils import (
     resolve_imports,
 )
 from .presidio_fixes import remove_unused_imports, wrap_bool_returns
+
+logger = logging.getLogger(__name__)
 
 
 class SelfMethodInliner(ast.NodeTransformer):
@@ -58,7 +59,9 @@ class SelfMethodInliner(ast.NodeTransformer):
             if not callable(value):
                 return node
             if helper_name not in self._extracted_names:
-                src, imports = extract_instance_method(self._recognizer, real_attr, helper_name, self._extracted_names)
+                src, imports = extract_instance_method(
+                    self._recognizer, real_attr, helper_name, self._extracted_names
+                )
                 self.helper_srcs[helper_name] = src
                 self.imports.extend(imports)
             return ast.copy_location(
@@ -70,14 +73,19 @@ class SelfMethodInliner(ast.NodeTransformer):
                 node,
             )
         except Exception:
-            logger.exception("SelfMethodInliner: failed to extract %s.%s", type(self._recognizer).__name__, attr_name)
+            logger.exception(
+                "SelfMethodInliner: failed to extract %s.%s",
+                type(self._recognizer).__name__,
+                attr_name,
+            )
             return node
+
 
 class PresidioReferenceInliner(ast.NodeTransformer):
     """Remove all presidio dependencies from extracted code:
     - PresidioClass.method(args)                → extracted helper _method(args)
     - PresidioClass.CONSTANT                    → inlined literal value
-    - RecognizerResult(start=X, end=Y, score=Z) → _RecognizerResult(start=X, end=Y, score=Z)
+    - RecognizerResult(start=X, ...)            → _RecognizerResult(start=X, ...)
     - OtherPresidioClass(args)                  → SimpleNamespace(args)
     - EntityRecognizer.remove_duplicates(x)     → x
     """
@@ -92,7 +100,11 @@ class PresidioReferenceInliner(ast.NodeTransformer):
         self.generic_visit(node)
         if isinstance(node.value, ast.Name):
             cls_obj = self._globals.get(node.value.id)
-            if cls_obj is not None and is_presidio(cls_obj) and isinstance(cls_obj, type):
+            if (
+                cls_obj is not None
+                and is_presidio(cls_obj)
+                and isinstance(cls_obj, type)
+            ):
                 try:
                     value = getattr(cls_obj, node.attr)
                     if not callable(value):
@@ -104,7 +116,9 @@ class PresidioReferenceInliner(ast.NodeTransformer):
     def visit_Call(self, node):
         self.generic_visit(node)
 
-        if isinstance(node.func, ast.Attribute) and isinstance(node.func.value, ast.Name):
+        if isinstance(node.func, ast.Attribute) and isinstance(
+            node.func.value, ast.Name
+        ):
             cls_obj = self._globals.get(node.func.value.id)
             if cls_obj is not None and is_presidio(cls_obj):
                 method_name = node.func.attr
@@ -120,11 +134,17 @@ class PresidioReferenceInliner(ast.NodeTransformer):
                     self._extracted_names.add(helper_name)
                     try:
                         func = getattr(cls_obj, real_method)
-                        src, imports = extract_static_method(func, helper_name, self._extracted_names)
+                        src, imports = extract_static_method(
+                            func, helper_name, self._extracted_names
+                        )
                         self.helper_srcs[helper_name] = src
                         self.imports.extend(imports)
                     except Exception:
-                        logger.exception("PresidioReferenceInliner: failed to extract %s.%s", cls_obj.__name__, real_method)
+                        logger.exception(
+                            "PresidioReferenceInliner: failed to extract %s.%s",
+                            cls_obj.__name__,
+                            real_method,
+                        )
                         return node
                 return ast.copy_location(
                     ast.Call(
@@ -137,7 +157,11 @@ class PresidioReferenceInliner(ast.NodeTransformer):
 
         if isinstance(node.func, ast.Name):
             cls_obj = self._globals.get(node.func.id)
-            if cls_obj is not None and is_presidio(cls_obj) and isinstance(cls_obj, type):
+            if (
+                cls_obj is not None
+                and is_presidio(cls_obj)
+                and isinstance(cls_obj, type)
+            ):
                 if cls_obj is _RC:
                     replacement_name = "_RecognizerResult"
                 else:
@@ -154,6 +178,7 @@ class PresidioReferenceInliner(ast.NodeTransformer):
 
         return node
 
+
 def _finalize_extracted_function(
     tree: ast.Module,
     func_def: ast.FunctionDef,
@@ -162,7 +187,7 @@ def _finalize_extracted_function(
     prior_helper_srcs: list[str],
     prior_imports: list[str],
 ) -> tuple[str, list[str]]:
-    """Apply Presidio + GlobalConstant inlining, resolve imports, and assemble source."""
+    """Apply Presidio + GlobalConstant inlining, resolve imports, assemble source."""
     presidio_inliner = PresidioReferenceInliner(globals_, extracted_names)
     tree = presidio_inliner.visit(tree)
     ast.fix_missing_locations(tree)
@@ -171,10 +196,17 @@ def _finalize_extracted_function(
     imports = resolve_imports(free_names(func_def), globals_)
     helper_srcs = prior_helper_srcs + list(presidio_inliner.helper_srcs.values())
     src = wrap_bool_returns("\n\n".join(helper_srcs + [ast.unparse(tree)]))
-    all_imports = remove_unused_imports(src, deduplicate(prior_imports + presidio_inliner.imports + imports))
+    all_imports = remove_unused_imports(
+        src, deduplicate(prior_imports + presidio_inliner.imports + imports)
+    )
     return src, all_imports
 
-def extract_static_method(func, func_name: str, extracted_names: set[str]) -> tuple[str, list[str]]:
+
+def extract_static_method(
+    func,
+    func_name: str,
+    extracted_names: set[str],
+) -> tuple[str, list[str]]:
     """Extract a plain function or staticmethod as a self-contained helper."""
     source = textwrap.dedent(inspect.getsource(func))
     tree = ast.parse(source)
@@ -185,7 +217,10 @@ def extract_static_method(func, func_name: str, extracted_names: set[str]) -> tu
     remove_docstring(func_def)
     func_def.name = func_name
     drop_presidio_return_type(func_def, func.__globals__)
-    return _finalize_extracted_function(tree, func_def, func.__globals__, extracted_names, [], [])
+    return _finalize_extracted_function(
+        tree, func_def, func.__globals__, extracted_names, [], []
+    )
+
 
 def extract_instance_method(
     recognizer,
@@ -203,7 +238,10 @@ def extract_instance_method(
     tree = ast.parse(source)
     func_def = next((n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)), None)
     if func_def is None:
-        raise ValueError(f"No FunctionDef found in source of {type(recognizer).__name__}.{method_name}")
+        raise ValueError(
+            f"No FunctionDef found in source of "
+            f"{type(recognizer).__name__}.{method_name}"
+        )
     func_def.args.args = [a for a in func_def.args.args if a.arg != "self"]
     func_def.decorator_list = []
     remove_docstring(func_def)
@@ -217,7 +255,10 @@ def extract_instance_method(
     ast.fix_missing_locations(tree)
 
     return _finalize_extracted_function(
-        tree, func_def, method.__globals__, extracted_names,
+        tree,
+        func_def,
+        method.__globals__,
+        extracted_names,
         prior_helper_srcs=list(self_inliner.helper_srcs.values()),
         prior_imports=self_inliner.imports,
     )

@@ -1,4 +1,5 @@
 """Tests for DocBuilder model-specific adapter methods."""
+
 from spacy.lang.en import English
 
 from maskpipe.doc_builder import DocBuilder
@@ -33,7 +34,11 @@ def test_with_gliner2_uses_confidence_as_score():
 def test_with_openmed_calls_to_dict_and_maps_confidence():
     class FakePredictionResult:
         def to_dict(self):
-            return {"entities": [{"start": 0, "end": 4, "label": "PERSON", "confidence": 0.75}]}
+            return {
+                "entities": [
+                    {"start": 0, "end": 4, "label": "PERSON", "confidence": 0.75}
+                ]
+            }
 
     doc = DocBuilder(_nlp(), TEXT).with_openmed(FakePredictionResult()).build()
     assert len(doc.spans["sc"]) == 1

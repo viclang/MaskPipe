@@ -3,6 +3,7 @@
 Each test is skipped when the required package is not installed.
 Install all with: uv sync --group dev
 """
+
 import pytest
 from spacy.lang.en import English
 
@@ -19,6 +20,7 @@ def _nlp():
 
 try:
     from gliner import GLiNER
+
     HAS_GLINER = True
 except ImportError:
     HAS_GLINER = False
@@ -41,16 +43,21 @@ def test_with_gliner_integration():
 
 try:
     from transformers import pipeline as hf_pipeline
+
     HAS_TRANSFORMERS = True
 except ImportError:
     HAS_TRANSFORMERS = False
 
-skip_no_transformers = pytest.mark.skipif(not HAS_TRANSFORMERS, reason="transformers not installed")
+skip_no_transformers = pytest.mark.skipif(
+    not HAS_TRANSFORMERS, reason="transformers not installed"
+)
 
 
 @skip_no_transformers
 def test_with_transformers_integration():
-    ner = hf_pipeline("ner", model="dslim/distilbert-NER", aggregation_strategy="simple")
+    ner = hf_pipeline(
+        "ner", model="dslim/distilbert-NER", aggregation_strategy="simple"
+    )
     entities = ner(TEXT)
     doc = DocBuilder(_nlp(), TEXT).with_transformers(entities).build()
     spans = doc.spans["sc"]
@@ -63,6 +70,7 @@ def test_with_transformers_integration():
 
 try:
     from gliner2 import GLiNER2
+
     HAS_GLINER2 = True
 except ImportError:
     HAS_GLINER2 = False
@@ -90,6 +98,7 @@ def test_with_gliner2_integration():
 
 try:
     from openmed import extract_pii
+
     HAS_OPENMED = True
 except ImportError:
     HAS_OPENMED = False

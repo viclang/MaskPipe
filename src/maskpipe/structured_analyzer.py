@@ -37,11 +37,11 @@ class ColumnAnalysis(TypedDict):
     entity_distribution: dict[str, LabelStats]
     entities: NotRequired[list[EntityResult]]
 
+
 SpansFilterFunc = Callable[[Iterable[Span]], Iterable[Span]]
 
 
 class StructuredAnalyzer:
-
     def __init__(
         self,
         nlp: Language,
@@ -85,9 +85,7 @@ class StructuredAnalyzer:
             sample_size = min(n, len(non_null_values))
             sampled_values = [str(v) for v in rng.sample(non_null_values, sample_size)]
 
-            extracted = (
-                batch_extractor(sampled_values) if batch_extractor else None
-            )
+            extracted = batch_extractor(sampled_values) if batch_extractor else None
             docs = DocBuilder.build_batch(
                 nlp=self.nlp,
                 texts=sampled_values,
@@ -108,7 +106,9 @@ class StructuredAnalyzer:
                 cell_label_sets.append(cell_label_set)
                 all_entities.extend(doc_entities)
 
-            results[column] = self._classify_column(cell_label_sets, all_entities, include_entities)
+            results[column] = self._classify_column(
+                cell_label_sets, all_entities, include_entities
+            )
 
         return results
 
@@ -122,7 +122,9 @@ class StructuredAnalyzer:
         random_state: int | None = DEFAULT_RANDOM_STATE,
         include_entities: bool = False,
     ) -> dict[str, ColumnAnalysis]:
-        """Analyze with GLiNER. ``batch_extractor`` should return raw ``predict_entities()`` output."""
+        """Analyze with GLiNER.
+
+        ``batch_extractor`` should return raw ``predict_entities()`` output."""
         return self.analyze(
             data,
             batch_extractor=batch_extractor,
@@ -164,9 +166,13 @@ class StructuredAnalyzer:
         random_state: int | None = DEFAULT_RANDOM_STATE,
         include_entities: bool = False,
     ) -> dict[str, ColumnAnalysis]:
-        """Analyze with GLiNER2. Unwraps the outer list from each result before mapping."""
+        """Analyze with GLiNER2.
+
+        Unwraps the outer list from each result before mapping."""
+
         def _extract(texts: list[str]) -> list[Any]:
             return [r[0] if r else {} for r in batch_extractor(texts)]
+
         return self.analyze(
             data,
             batch_extractor=_extract,
@@ -187,9 +193,13 @@ class StructuredAnalyzer:
         random_state: int | None = DEFAULT_RANDOM_STATE,
         include_entities: bool = False,
     ) -> dict[str, ColumnAnalysis]:
-        """Analyze with OpenMed. Calls ``.to_dict()`` on each PredictionResult before mapping."""
+        """Analyze with OpenMed.
+
+        Calls ``.to_dict()`` on each PredictionResult before mapping."""
+
         def _extract(texts: list[str]) -> list[Any]:
             return [r.to_dict() if r else {} for r in batch_extractor(texts)]
+
         return self.analyze(
             data,
             batch_extractor=_extract,
@@ -256,7 +266,7 @@ class StructuredAnalyzer:
 
         label_score_lists: dict[str, list[float]] = defaultdict(list)
         for e in all_entities:
-            label_score_lists[e['label']].append(e['score'])
+            label_score_lists[e["label"]].append(e["score"])
 
         def avg_label_score(label: str) -> float:
             scores = label_score_lists.get(label, [])
@@ -272,9 +282,13 @@ class StructuredAnalyzer:
 
         column_label = max(
             label_cell_counts,
-            key=lambda l: (label_cell_counts[l] / total_cells) * avg_label_score(l),
+            key=lambda lbl: (
+                (label_cell_counts[lbl] / total_cells) * avg_label_score(lbl)
+            ),
         )
-        score = (label_cell_counts[column_label] / total_cells) * avg_label_score(column_label)
+        score = (label_cell_counts[column_label] / total_cells) * avg_label_score(
+            column_label
+        )
 
         result = ColumnAnalysis(
             label=column_label,
@@ -283,6 +297,6 @@ class StructuredAnalyzer:
         )
 
         if include_entities:
-            result['entities'] = all_entities
+            result["entities"] = all_entities
 
         return result

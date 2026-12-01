@@ -3,6 +3,7 @@
 Integration tests that require presidio-analyzer are skipped when
 the package is not installed.
 """
+
 from typing import ClassVar
 
 from presidio_helpers import _convert_recognizer, skip_no_presidio
@@ -12,12 +13,14 @@ from presidio_converter import PresidioConverter
 
 try:
     from presidio_analyzer import Pattern, PatternRecognizer
+
     HAS_PRESIDIO = True
 except ImportError:
     HAS_PRESIDIO = False
 
 
 # --- Unit tests (no presidio required) ---
+
 
 def test_translate_pattern_wraps_regex():
     converter = PresidioConverter()
@@ -48,6 +51,7 @@ def test_translate_context_uses_context_boost():
 
 # --- Integration tests (require presidio-analyzer) ---
 
+
 @skip_no_presidio
 def test_convert_pattern_recognizer_produces_entity():
     class SimpleRecognizer(PatternRecognizer):
@@ -55,7 +59,11 @@ def test_convert_pattern_recognizer_produces_entity():
         CONTEXT: ClassVar = ["test", "number"]
 
         def __init__(self):
-            super().__init__(supported_entity="TEST_NUM", patterns=self.PATTERNS, context=self.CONTEXT)
+            super().__init__(
+                supported_entity="TEST_NUM",
+                patterns=self.PATTERNS,
+                context=self.CONTEXT,
+            )
 
     entity = _convert_recognizer(PresidioConverter(), SimpleRecognizer())
 
@@ -74,7 +82,11 @@ def test_convert_pattern_recognizer_with_validator():
         CONTEXT: ClassVar = []
 
         def __init__(self):
-            super().__init__(supported_entity="VALIDATED", patterns=self.PATTERNS, context=self.CONTEXT)
+            super().__init__(
+                supported_entity="VALIDATED",
+                patterns=self.PATTERNS,
+                context=self.CONTEXT,
+            )
 
         def validate_result(self, pattern_text: str):
             return pattern_text.isdigit()
@@ -92,11 +104,15 @@ def test_convert_pattern_recognizer_with_validator():
 def test_convert_all_returns_list():
     class R1(PatternRecognizer):
         def __init__(self):
-            super().__init__(supported_entity="E1", patterns=[Pattern("p", r"\d+", 0.5)])
+            super().__init__(
+                supported_entity="E1", patterns=[Pattern("p", r"\d+", 0.5)]
+            )
 
     class R2(PatternRecognizer):
         def __init__(self):
-            super().__init__(supported_entity="E2", patterns=[Pattern("p", r"[A-Z]+", 0.3)])
+            super().__init__(
+                supported_entity="E2", patterns=[Pattern("p", r"[A-Z]+", 0.3)]
+            )
 
     entities = [_convert_recognizer(PresidioConverter(), r) for r in [R1(), R2()]]
     assert len(entities) == 2
@@ -106,7 +122,7 @@ def test_convert_all_returns_list():
 
 @skip_no_presidio
 def test_convert_au_abn_recognizer():
-    from presidio_analyzer.predefined_recognizers.country_specific.australia.au_abn_recognizer import (
+    from presidio_analyzer.predefined_recognizers.country_specific.australia.au_abn_recognizer import (  # noqa: E501
         AuAbnRecognizer,
     )
 
@@ -120,7 +136,7 @@ def test_convert_au_abn_recognizer():
 
 @skip_no_presidio
 def test_au_abn_validator_rejects_invalid():
-    from presidio_analyzer.predefined_recognizers.country_specific.australia.au_abn_recognizer import (
+    from presidio_analyzer.predefined_recognizers.country_specific.australia.au_abn_recognizer import (  # noqa: E501
         AuAbnRecognizer,
     )
 
@@ -134,7 +150,7 @@ def test_au_abn_validator_rejects_invalid():
 
 @skip_no_presidio
 def test_convert_uk_nhs_recognizer():
-    from presidio_analyzer.predefined_recognizers.country_specific.uk.uk_nhs_recognizer import (
+    from presidio_analyzer.predefined_recognizers.country_specific.uk.uk_nhs_recognizer import (  # noqa: E501
         NhsRecognizer,
     )
 
@@ -154,5 +170,7 @@ def test_custom_context_boost():
                 context=["custom", "id"],
             )
 
-    entity = _convert_recognizer(PresidioConverter(context_boost=0.5), SimpleRecognizer())
+    entity = _convert_recognizer(
+        PresidioConverter(context_boost=0.5), SimpleRecognizer()
+    )
     assert entity.context_patterns[0]["score"] == 0.5

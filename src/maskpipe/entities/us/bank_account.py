@@ -4,6 +4,7 @@ Recognizes US bank account numbers (8-17 digits).
 Note: Bank account numbers are inherently weak matches as they
 overlap with other numeric patterns. Context patterns are essential.
 """
+
 from spacy.tokens import Span
 
 from ..entity import Entity
@@ -15,6 +16,7 @@ def _valid_bank_account(span: Span) -> bool:
     only_digits = "".join(c for c in text if c.isdigit())
     # Must be 8-17 digits
     return 8 <= len(only_digits) <= 17
+
 
 US_BANK_ACCOUNT = Entity(
     label="US_BANK_ACCOUNT",

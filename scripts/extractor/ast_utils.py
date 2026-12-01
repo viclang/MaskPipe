@@ -1,4 +1,5 @@
 """Generic AST transformers and import resolution. No presidio dependencies."""
+
 import ast
 import builtins
 import copy
@@ -9,9 +10,11 @@ import sys
 _BUILTINS = frozenset(dir(builtins))
 logger = logging.getLogger(__name__)
 
+
 def is_presidio(obj) -> bool:
     mod = inspect.getmodule(obj)
     return mod is not None and mod.__name__.startswith("presidio_analyzer")
+
 
 class SelfAttrInliner(ast.NodeTransformer):
     """Replace self.attr (non-callable) with its live value from the recognizer."""
@@ -30,6 +33,7 @@ class SelfAttrInliner(ast.NodeTransformer):
                 pass
         return node
 
+
 class LiteralParamInliner(ast.NodeTransformer):
     """Replace named parameters with their inlined literal values."""
 
@@ -44,8 +48,10 @@ class LiteralParamInliner(ast.NodeTransformer):
                 pass
         return node
 
+
 class GlobalConstantInliner(ast.NodeTransformer):
-    """Inline module-level constants (plain values with no importable origin) as literals."""
+    """Inline module-level constants (plain values with no importable origin) as
+    literals."""
 
     def __init__(self, globals_: dict, local_names: set[str]):
         self._globals = globals_
@@ -55,7 +61,13 @@ class GlobalConstantInliner(ast.NodeTransformer):
         if not isinstance(node.ctx, ast.Load) or node.id in self._local:
             return node
         obj = self._globals.get(node.id)
-        if obj is None or is_presidio(obj) or callable(obj) or inspect.ismodule(obj) or isinstance(obj, type):
+        if (
+            obj is None
+            or is_presidio(obj)
+            or callable(obj)
+            or inspect.ismodule(obj)
+            or isinstance(obj, type)
+        ):
             return node
         if inspect.getmodule(obj) is not None:
             return node
@@ -63,6 +75,7 @@ class GlobalConstantInliner(ast.NodeTransformer):
             return ast.copy_location(ast.parse(repr(obj), mode="eval").body, node)
         except (SyntaxError, ValueError):
             return node
+
 
 class ArgumentSubstitutor(ast.NodeTransformer):
     """Substitute named parameters with given argument AST nodes."""
@@ -75,12 +88,14 @@ class ArgumentSubstitutor(ast.NodeTransformer):
             return ast.copy_location(copy.deepcopy(self._substitutions[node.id]), node)
         return node
 
+
 def local_names(func_def: ast.FunctionDef) -> set[str]:
     names = {a.arg for a in func_def.args.args}
     for node in ast.walk(func_def):
         if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store):
             names.add(node.id)
     return names
+
 
 def free_names(func_def: ast.FunctionDef) -> set[str]:
     local = local_names(func_def)
@@ -90,6 +105,7 @@ def free_names(func_def: ast.FunctionDef) -> set[str]:
         if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)
     }
     return used - local - _BUILTINS
+
 
 def resolve_imports(names: set[str], globals_: dict) -> list[str]:
     imports = []
@@ -121,6 +137,7 @@ def resolve_imports(names: set[str], globals_: dict) -> list[str]:
         imports.append(f"from {own_mod} import {name}")
     return imports
 
+
 def drop_presidio_return_type(func_def: ast.FunctionDef, globals_: dict) -> None:
     if func_def.returns is None:
         return
@@ -128,6 +145,7 @@ def drop_presidio_return_type(func_def: ast.FunctionDef, globals_: dict) -> None
         if isinstance(node, ast.Name) and is_presidio(globals_.get(node.id)):
             func_def.returns = None
             return
+
 
 def remove_docstring(func_def: ast.FunctionDef) -> None:
     if (
@@ -138,6 +156,7 @@ def remove_docstring(func_def: ast.FunctionDef) -> None:
     ):
         func_def.body = func_def.body[1:]
 
+
 def deduplicate(items: list[str]) -> list[str]:
     seen: set[str] = set()
-    return [i for i in items if not (i in seen or seen.add(i))]  # type: ignore[func-returns-value]
+    return [i for i in items if i not in seen]

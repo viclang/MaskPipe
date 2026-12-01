@@ -10,7 +10,16 @@ from maskpipe.entities.util import sanitize_value
 
 # BEGIN GENERATED: patterns
 _PATTERNS: list[Pattern] = [
-    {"score": 0.4, "pattern": [{"TEXT": {"REGEX": r"[abcdefghjklmprstuxABCDEFGHJKLMPRSTUX]{1}[a-zA-Z]{1}\d{7}|[abcdefghjklmprstuxABCDEFGHJKLMPRSTUX]{1}9\d{7}"}}]},
+    {
+        "score": 0.4,
+        "pattern": [
+            {
+                "TEXT": {
+                    "REGEX": r"[abcdefghjklmprstuxABCDEFGHJKLMPRSTUX]{1}[a-zA-Z]{1}\d{7}|[abcdefghjklmprstuxABCDEFGHJKLMPRSTUX]{1}9\d{7}"
+                }
+            }
+        ],
+    },
 ]
 # END GENERATED: patterns
 
@@ -20,11 +29,13 @@ _CONTEXT_PATTERNS: list[ContextPattern] = [
 ]
 # END GENERATED: context_patterns
 
+
 # BEGIN GENERATED: validator
 def _luhn_checksum(sanitized_value: str) -> bool:
 
     def digits_of(n: str) -> list[int]:
         return [int(dig) for dig in str(n)]
+
     digits = digits_of(sanitized_value[2:])
     checksum = digits.pop()
     even_digits = digits[-1::-2]
@@ -33,11 +44,14 @@ def _luhn_checksum(sanitized_value: str) -> bool:
     checksum += 2 * sum(even_digits) + sum(odd_digits)
     return checksum % 10 == 0
 
+
 def _validator(span: Span) -> bool:
     pattern_text = span.text
-    sanitized_value = sanitize_value(pattern_text, [('-', ''), (' ', '')])
+    sanitized_value = sanitize_value(pattern_text, [("-", ""), (" ", "")])
     checksum = _luhn_checksum(sanitized_value)
     return checksum
+
+
 # END GENERATED: validator
 
 MEDICAL_LICENSE = Entity(

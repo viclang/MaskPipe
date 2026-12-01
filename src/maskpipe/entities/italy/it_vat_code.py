@@ -21,11 +21,12 @@ _CONTEXT_PATTERNS: list[ContextPattern] = [
 ]
 # END GENERATED: context_patterns
 
+
 # BEGIN GENERATED: validator
 def _validator(span: Span) -> bool:
     pattern_text = span.text
-    text = sanitize_value(pattern_text, [('-', ''), (' ', ''), ('_', '')])
-    if text == '00000000000':
+    text = sanitize_value(pattern_text, [("-", ""), (" ", ""), ("_", "")])
+    if text == "00000000000":
         return False
     x = 0
     y = 0
@@ -42,6 +43,8 @@ def _validator(span: Span) -> bool:
     else:
         result = False
     return result
+
+
 # END GENERATED: validator
 
 IT_VAT_CODE = Entity(

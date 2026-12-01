@@ -3,23 +3,30 @@
 Change this file when the __init__.py structure, block-marker format, or country-list
 naming convention changes.
 """
+
 import re
 import sys
 from pathlib import Path
 
-_ENTITY_VAR_RE = re.compile(r'^([A-Z][A-Z0-9_]*)\s*=\s*Entity\(', re.MULTILINE)
-_GEN_BLOCK_RE = re.compile(r'([ \t]*)# BEGIN GENERATED: (\w+)\n(.*?)\n\1# END GENERATED: \2', re.DOTALL)
+from paths import format_source
+
+_ENTITY_VAR_RE = re.compile(r"^([A-Z][A-Z0-9_]*)\s*=\s*Entity\(", re.MULTILINE)
+_GEN_BLOCK_RE = re.compile(
+    r"([ \t]*)# BEGIN GENERATED: (\w+)\n(.*?)\n\1# END GENERATED: \2", re.DOTALL
+)
 
 
 def update_gen_blocks(old_source: str, new_source: str) -> str:
-    """Splice GEN blocks from new_source into old_source, leaving everything else untouched.
+    """Splice GEN blocks from new_source into old_source, leaving the rest untouched.
 
     Falls back to full replacement when no old block names match the new source
     (e.g. after a block rename), so migration is automatic.
     """
     new_blocks = {m.group(2): m.group(0) for m in _GEN_BLOCK_RE.finditer(new_source)}
     old_names = {m.group(2) for m in _GEN_BLOCK_RE.finditer(old_source)}
-    if old_names - new_blocks.keys():  # stale block names → migrate via full replacement
+    if (
+        old_names - new_blocks.keys()
+    ):  # stale block names → migrate via full replacement
         return new_source
     return _GEN_BLOCK_RE.sub(
         lambda m: new_blocks.get(m.group(2), m.group(0)),
@@ -28,7 +35,8 @@ def update_gen_blocks(old_source: str, new_source: str) -> str:
 
 
 def _dunder_all_key(name: str) -> tuple:
-    """Ruff's RUF022 order: SCREAMING_CASE, then CamelCase, then the rest; natural order within."""
+    """Ruff's RUF022 order: SCREAMING_CASE, then CamelCase, then the rest; natural order
+    within."""
     if name.isupper() and len(name) > 1:
         kind = 0
     elif name[:1].isupper():
@@ -47,7 +55,8 @@ def refresh_country_init(directory: Path) -> bool:
 
     Scans all .py files in the directory, collects Entity variable names, and
     writes a clean __init__.py with imports, a country list, and __all__.
-    Returns True when the file is newly created (so the caller can register the new subpackage).
+    Returns True when the file is newly created (so the caller can register the new
+    subpackage).
     """
     exports: list[tuple[str, str]] = []
     for py_file in sorted(directory.glob("*.py")):
@@ -83,7 +92,8 @@ def refresh_country_init(directory: Path) -> bool:
         lines.append(f'    "{var}",')
     lines.append("]")
 
-    init_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    source = format_source("\n".join(lines) + "\n", init_path)
+    init_path.write_text(source, encoding="utf-8")
     return was_new
 
 
@@ -95,7 +105,7 @@ def refresh_root_init(entities_root: Path, new_packages: set[str]) -> None:
     if not init_path.exists():
         return
     content = init_path.read_text(encoding="utf-8")
-    already = set(re.findall(r'from \. import (\w+)', content))
+    already = set(re.findall(r"from \. import (\w+)", content))
     missing = sorted(new_packages - already)
     if not missing:
         return
@@ -105,12 +115,17 @@ def refresh_root_init(entities_root: Path, new_packages: set[str]) -> None:
         (i for i, ln in enumerate(lines) if ln.startswith("from . import ")),
         default=-1,
     )
-    lines[last_import_idx + 1:last_import_idx + 1] = [f"from . import {pkg}" for pkg in missing]
+    lines[last_import_idx + 1 : last_import_idx + 1] = [
+        f"from . import {pkg}" for pkg in missing
+    ]
 
-    all_start = next((i for i, ln in enumerate(lines) if ln.strip() == "__all__ = ["), None)
+    all_start = next(
+        (i for i, ln in enumerate(lines) if ln.strip() == "__all__ = ["), None
+    )
     if all_start is not None:
         close = next(i for i in range(all_start, len(lines)) if lines[i].strip() == "]")
         lines[close:close] = [f'    "{pkg}",' for pkg in missing]
 
-    init_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    source = format_source("\n".join(lines) + "\n", init_path)
+    init_path.write_text(source, encoding="utf-8")
     print(f"updated entities/__init__.py with: {', '.join(missing)}", file=sys.stderr)

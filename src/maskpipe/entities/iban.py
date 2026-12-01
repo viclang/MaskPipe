@@ -4,16 +4,19 @@ from .entity import Entity
 
 
 def _iban_validator(iban) -> bool:
-    iban =schwiftyIBAN(iban, allow_invalid=True)
+    iban = schwiftyIBAN(iban, allow_invalid=True)
     return iban.is_valid
+
 
 IBAN = Entity(
     label="IBAN",
-    patterns=[{
-        "score": 0.5,
-        "pattern": [
-            {
-                "LOWER": { "REGEX": r"""                              # https://github.com/microsoft/presidio/blob/main/presidio-analyzer/presidio_analyzer/predefined_recognizers/generic/iban_recognizer.py
+    patterns=[
+        {
+            "score": 0.5,
+            "pattern": [
+                {
+                    "LOWER": {
+                        "REGEX": r"""                              # https://github.com/microsoft/presidio/blob/main/presidio-analyzer/presidio_analyzer/predefined_recognizers/generic/iban_recognizer.py
                         \b([a-z]{2}[ \-]?[0-9]{2})               # country + check digits
                         (?=(?:[ \-]?[a-z0-9]){9,30})           # look-ahead: ≥9 alphanumerics ahead
                         ((?:[ \-]?[a-z0-9]{3,5}){2})           # 2 mandatory blocks of 3-5 chars
@@ -24,29 +27,46 @@ IBAN = Entity(
                         ([ \-]?[a-z0-9]{3,5})?
                         ([ \-]?[a-z0-9]{1,3})?\b                   # final 1-3 chars tail
                     """
+                    }
                 }
-            }
-        ],
-    }],
+            ],
+        }
+    ],
     validator=_iban_validator,
     context_patterns=[
         # --- Dutch: Official single tokens ---
-        {"pattern": [{"LEMMA": {"IN": [
-            "iban", "bankrekeningnummer", "internationaal", "bankrekening"]}}]},
-
+        {
+            "pattern": [
+                {
+                    "LEMMA": {
+                        "IN": [
+                            "iban",
+                            "bankrekeningnummer",
+                            "internationaal",
+                            "bankrekening",
+                        ]
+                    }
+                }
+            ]
+        },
         # --- Dutch: Fuzzy single tokens ---
         {"pattern": [{"LOWER": {"FUZZY": "bankrekeningnummer"}}]},
         {"pattern": [{"LOWER": {"FUZZY1": "iban"}}]},
         {"pattern": [{"LOWER": {"FUZZY1": "bankrekening"}}]},
-
         # --- Dutch: Multi-token phrases ---
         {"pattern": [{"LEMMA": "internationaal"}, {"LEMMA": "bankrekeningnummer"}]},
         {"pattern": [{"LEMMA": "iban"}, {"LEMMA": "nummer"}]},
         {"pattern": [{"LEMMA": "bank"}, {"LEMMA": "rekeningnummer"}]},
-
         # --- English: Direct translations ---
-        {"pattern": [{"LEMMA": "international"}, {"LEMMA": "bank"}, {"LEMMA": "account"}, {"LEMMA": "number"}]},
+        {
+            "pattern": [
+                {"LEMMA": "international"},
+                {"LEMMA": "bank"},
+                {"LEMMA": "account"},
+                {"LEMMA": "number"},
+            ]
+        },
         {"pattern": [{"LEMMA": "iban"}, {"LEMMA": "number"}]},
         {"pattern": [{"LEMMA": "bank"}, {"LEMMA": "account"}, {"LEMMA": "number"}]},
-    ]
+    ],
 )

@@ -2,6 +2,7 @@
 
 Change this file when the update strategy or init-refresh logic needs to change.
 """
+
 import sys
 from pathlib import Path
 
@@ -14,8 +15,14 @@ from resolve_recognizer import collect_recognizer_subclasses, resolve_recognizer
 from update_init import refresh_country_init, refresh_root_init, update_gen_blocks
 
 
-def update_all(entities_root: Path, context_boost: float, *, add_new: bool = False) -> None:
-    """Re-generate existing generated entity files, optionally adding new ones from presidio_analyzer."""
+def update_all(
+    entities_root: Path,
+    context_boost: float,
+    *,
+    add_new: bool = False,
+) -> None:
+    """Re-generate existing generated entity files, optionally adding new ones from
+    presidio_analyzer."""
     converter = PresidioConverter(context_boost=context_boost)
     errors: list[str] = []
 
@@ -25,7 +32,7 @@ def update_all(entities_root: Path, context_boost: float, *, add_new: bool = Fal
         first_line = path.read_text(encoding="utf-8").split("\n", 1)[0]
         if not first_line.startswith(GENERATED_MARKER):
             continue
-        dotted_path = first_line[len('"""Entity generated from '):].rstrip('."')
+        dotted_path = first_line[len('"""Entity generated from ') :].rstrip('."')
         covered.add(dotted_path)
         try:
             recognizer = resolve_recognizer(dotted_path)
@@ -41,8 +48,13 @@ def update_all(entities_root: Path, context_boost: float, *, add_new: bool = Fal
 
     # Phase 2 (opt-in): generate files for Presidio recognizers not yet present
     if add_new:
-        for cls in sorted(collect_recognizer_subclasses(EntityRecognizer), key=lambda c: c.__name__):
-            if "generic" not in cls.__module__ and "country_specific" not in cls.__module__:
+        for cls in sorted(
+            collect_recognizer_subclasses(EntityRecognizer), key=lambda c: c.__name__
+        ):
+            if (
+                "generic" not in cls.__module__
+                and "country_specific" not in cls.__module__
+            ):
                 continue
             dotted_path = f"{cls.__module__}.{cls.__name__}"
             if dotted_path in covered:
@@ -72,7 +84,9 @@ def update_all(entities_root: Path, context_boost: float, *, add_new: bool = Fal
     # Refresh __init__.py for every country subdirectory that has entity files.
     new_packages: set[str] = set()
     for subdir in sorted(entities_root.iterdir()):
-        if subdir.is_dir() and any(p for p in subdir.glob("*.py") if p.name != "__init__.py"):
+        if subdir.is_dir() and any(
+            p for p in subdir.glob("*.py") if p.name != "__init__.py"
+        ):
             was_new = refresh_country_init(subdir)
             if was_new:
                 new_packages.add(subdir.name)

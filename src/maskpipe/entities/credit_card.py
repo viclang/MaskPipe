@@ -5,19 +5,46 @@ from .util import luhn_checksum
 
 
 def _validator(span: Span) -> bool:
-    return luhn_checksum(''.join(filter(str.isdigit, span.text)))
+    return luhn_checksum("".join(filter(str.isdigit, span.text)))
+
 
 CREDIT_CARD = Entity(
     label="CREDIT_CARD",
-    patterns=[{
-        "score": 0.6,
-        "pattern": [{"TEXT": {"REGEX": r"\b3[47]\d{2}[- ]?\d{6}[- ]?\d{5}\b|\b(?:4\d{3}|5[1-5]\d{2}|6(?:011|22[1-9]\d|2[3-9]\d{2}|[4-9]\d{2}|5\d{2}))[- ]?\d{4}[- ]?\d{4}[- ]?(?:\d{4})?\b"}}],
-    }],
+    patterns=[
+        {
+            "score": 0.6,
+            "pattern": [
+                {
+                    "TEXT": {
+                        "REGEX": r"\b3[47]\d{2}[- ]?\d{6}[- ]?\d{5}\b|\b(?:4\d{3}|5[1-5]\d{2}|6(?:011|22[1-9]\d|2[3-9]\d{2}|[4-9]\d{2}|5\d{2}))[- ]?\d{4}[- ]?\d{4}[- ]?(?:\d{4})?\b"
+                    }
+                }
+            ],
+        }
+    ],
     validator=_validator,
     context_patterns=[
-        {"pattern": [{"LEMMA": {"IN": ["creditcard", "bankpas", "debetkaart", "betaalpas"]}}]},
-        {"pattern": [{"LOWER": {"IN": ["creditcard", "bankpas", "debetkaart", "betaalpas"]}}]},
-        {"pattern": [{"LEMMA": "kaart"}, {"LEMMA": {"IN": ["credit", "debet", "bank"]}}]},
-        {"pattern": [{"LOWER": "kaart"}, {"LOWER": {"IN": ["credit", "debet", "bank"]}}]},
-    ]
+        {
+            "pattern": [
+                {"LEMMA": {"IN": ["creditcard", "bankpas", "debetkaart", "betaalpas"]}}
+            ]
+        },
+        {
+            "pattern": [
+                {"LOWER": {"IN": ["creditcard", "bankpas", "debetkaart", "betaalpas"]}}
+            ]
+        },
+        {
+            "pattern": [
+                {"LEMMA": "kaart"},
+                {"LEMMA": {"IN": ["credit", "debet", "bank"]}},
+            ]
+        },
+        {
+            "pattern": [
+                {"LOWER": "kaart"},
+                {"LOWER": {"IN": ["credit", "debet", "bank"]}},
+            ]
+        },
+    ],
 )

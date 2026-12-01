@@ -11,26 +11,45 @@ from maskpipe.entities.util import sanitize_value
 # BEGIN GENERATED: patterns
 _PATTERNS: list[Pattern] = [
     {"score": 0.1, "pattern": [{"TEXT": {"REGEX": r"(?<!\d)\d{3}-\d{2}-\d{5}(?!\d)"}}]},
-    {"score": 0.1, "pattern": [
-        {"TEXT": {"REGEX": r"\b(?<!\d)\d{3}\b"}},
-        {"TEXT": "-"},
-        {"TEXT": {"REGEX": r"\b\d{2}\b"}},
-        {"TEXT": "-"},
-        {"TEXT": {"REGEX": r"\b\d{5}(?!\d)\b"}},
-    ]},
+    {
+        "score": 0.1,
+        "pattern": [
+            {"TEXT": {"REGEX": r"\b(?<!\d)\d{3}\b"}},
+            {"TEXT": "-"},
+            {"TEXT": {"REGEX": r"\b\d{2}\b"}},
+            {"TEXT": "-"},
+            {"TEXT": {"REGEX": r"\b\d{5}(?!\d)\b"}},
+        ],
+    },
     {"score": 0.05, "pattern": [{"TEXT": {"REGEX": r"(?<!\d)\d{10}(?!\d)"}}]},
 ]
 # END GENERATED: patterns
 
 # BEGIN GENERATED: context_patterns
 _CONTEXT_PATTERNS: list[ContextPattern] = [
-    {"pattern": [{"LEMMA": {"IN": ["사업자등록번호", "사업자번호", "사업자", "brn"]}}], "score": 0.35},
-    {"pattern": [{"LEMMA": "business"}, {"LEMMA": "registration"}, {"LEMMA": "number"}], "score": 0.35},
+    {
+        "pattern": [
+            {"LEMMA": {"IN": ["사업자등록번호", "사업자번호", "사업자", "brn"]}}
+        ],
+        "score": 0.35,
+    },
+    {
+        "pattern": [
+            {"LEMMA": "business"},
+            {"LEMMA": "registration"},
+            {"LEMMA": "number"},
+        ],
+        "score": 0.35,
+    },
     {"pattern": [{"LEMMA": "korean"}, {"LEMMA": "brn"}], "score": 0.35},
     {"pattern": [{"LEMMA": "business"}, {"LEMMA": "number"}], "score": 0.35},
-    {"pattern": [{"LEMMA": "tax"}, {"LEMMA": "registration"}, {"LEMMA": "number"}], "score": 0.35},
+    {
+        "pattern": [{"LEMMA": "tax"}, {"LEMMA": "registration"}, {"LEMMA": "number"}],
+        "score": 0.35,
+    },
 ]
 # END GENERATED: context_patterns
+
 
 # BEGIN GENERATED: validator
 def _validate_checksum(brn: str) -> bool:
@@ -45,14 +64,17 @@ def _validate_checksum(brn: str) -> bool:
     check_digit = (10 - remainder) % 10
     return check_digit == digits[9]
 
+
 def _validator(span: Span) -> bool:
     pattern_text = span.text
-    sanitized_value = sanitize_value(pattern_text, [('-', '')])
+    sanitized_value = sanitize_value(pattern_text, [("-", "")])
     if len(sanitized_value) != 10:
         return False
     if not sanitized_value.isdigit():
         return False
     return _validate_checksum(sanitized_value)
+
+
 # END GENERATED: validator
 
 KR_BRN = Entity(

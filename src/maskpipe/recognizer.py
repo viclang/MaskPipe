@@ -24,11 +24,13 @@ from .util import read_pickle, write_pickle
 
 logger = logging.getLogger("maskpipe.recognizer")
 
+
 class Pattern(TypedDict):
     label: Required[str]
     pattern: Required[str | list[dict[str, Any]]]
     score: NotRequired[float]
     id: NotRequired[str]
+
 
 CustomMatcherFunc = Callable[[Doc], list[Span]]
 
@@ -36,13 +38,16 @@ SpansFilterFunc = Callable[[Iterable[Span], Iterable[Span]], Iterable[Span]]
 
 RECOGNIZER_DEFAULT_SPANS_KEY = "sc"
 
+
 # Compatibility function for registry
 def anonymacy_levenshtein_compare(s1: str, s2: str, max_dist: int) -> bool:
-    return  levenshtein_compare(s1, s2, max_dist)
+    return levenshtein_compare(s1, s2, max_dist)
+
 
 @registry.misc("spacy.levenshtein_compare.v1")
 def make_levenshtein_compare():
     return anonymacy_levenshtein_compare
+
 
 DEFAULT_RECOGNIZER_CONFIG = {
     "spans_key": RECOGNIZER_DEFAULT_SPANS_KEY,
@@ -50,18 +55,22 @@ DEFAULT_RECOGNIZER_CONFIG = {
     "annotate_ents": False,
     "ents_filter": {
         "@misc": "maskpipe.hierarchical_merge_filter.v1",
-        "hierarchy": DEFAULT_HIERARCHY
+        "hierarchy": DEFAULT_HIERARCHY,
     },
     "phrase_matcher_attr": None,
     "matcher_fuzzy_compare": {"@misc": "spacy.levenshtein_compare.v1"},
     "default_score": 0.6,
     "validate_patterns": False,
-    "overwrite": False
+    "overwrite": False,
 }
 
-@Language.factory("recognizer", assigns=["doc.spans"], default_config=DEFAULT_RECOGNIZER_CONFIG,)
-class Recognizer(Pipe):
 
+@Language.factory(
+    "recognizer",
+    assigns=["doc.spans"],
+    default_config=DEFAULT_RECOGNIZER_CONFIG,
+)
+class Recognizer(Pipe):
     def __init__(
         self,
         nlp: Language,
@@ -91,11 +100,12 @@ class Recognizer(Pipe):
         self.clear()
 
     def clear(self) -> None:
-        """Reset all patterns.
-        """
+        """Reset all patterns."""
         self._patterns: list[Pattern] = []
         self._validators: dict[str, Callable[[Span], bool]] = {}
-        self._custom_matchers: dict[str, Callable[[Doc], list[tuple[int, int, float]]]] = {}
+        self._custom_matchers: dict[
+            str, Callable[[Doc], list[tuple[int, int, float]]]
+        ] = {}
         self.matcher: Matcher = Matcher(
             self.nlp.vocab,
             validate=self.validate_patterns,
@@ -188,7 +198,11 @@ class Recognizer(Pipe):
                     span._.score = score
 
                     if self._validators and not self._is_valid(span):
-                        logger.debug("dropped span %r label=%s validator=False", span.text, span.label_)
+                        logger.debug(
+                            "dropped span %r label=%s validator=False",
+                            span.text,
+                            span.label_,
+                        )
                         continue
 
                     spans[key] = span
@@ -232,7 +246,7 @@ class Recognizer(Pipe):
             self._match_label_id_map[self.nlp.vocab.strings.as_int(label)] = {
                 "label": p_label,
                 "id": p_id,
-                "score": p_score
+                "score": p_score,
             }
 
             if isinstance(entry["pattern"], str):
@@ -243,15 +257,19 @@ class Recognizer(Pipe):
                 # Token pattern - add directly
                 self.matcher.add(label, [entry["pattern"]])
             else:
-                raise TypeError(f"Pattern must be string or list of dicts, got {type(entry['pattern'])}")
+                raise TypeError(
+                    f"Pattern must be string or list of dicts, "
+                    f"got {type(entry['pattern'])}"
+                )
 
             self._patterns.append(entry)
 
-        # Temporarily disable the nlp components after this one in case they haven't been
+        # Temporarily disable the nlp components after this one in case they haven't
+        # been
         # initialized / deserialized yet
         try:
             current_index = -1
-            for i, (name, pipe) in enumerate(self.nlp.pipeline):
+            for i, (_name, pipe) in enumerate(self.nlp.pipeline):
                 if self == pipe:
                     current_index = i
                     break
@@ -262,15 +280,20 @@ class Recognizer(Pipe):
         with self.nlp.select_pipes(disable=subsequent_pipes):
             for label, pattern in zip(
                 phrase_pattern_labels,
-                self.nlp.pipe(phrase_pattern_texts)
+                self.nlp.pipe(phrase_pattern_texts),
+                strict=True,
             ):
                 self.phrase_matcher.add(label, [pattern])
 
-    def add_custom_matchers(self, matchers: dict[str, Callable[[Doc], list[tuple[int, int, float]]]]) -> None:
+    def add_custom_matchers(
+        self,
+        matchers: dict[str, Callable[[Doc], list[tuple[int, int, float]]]],
+    ) -> None:
         """Add custom matchers to the recognizer.
 
         Args:
-            matchers (Dict[str, Callable[[Doc], List[Tuple[int, int, float]]]]): A dictionary of custom matchers.
+            matchers (Dict[str, Callable[[Doc], List[Tuple[int, int, float]]]]):
+                A dictionary of custom matchers.
         """
         self._custom_matchers.update(matchers)
 
@@ -312,7 +335,9 @@ class Recognizer(Pipe):
         # Check if any pattern has the given ID
         if not any(p.get("id") == pattern_id for p in self._patterns):
             raise ValueError(
-                Errors.E1024.format(attr_type="ID", label=pattern_id, component=self.name)
+                Errors.E1024.format(
+                    attr_type="ID", label=pattern_id, component=self.name
+                )
             )
 
         # Remove patterns from internal list
@@ -327,7 +352,12 @@ class Recognizer(Pipe):
                     self.matcher.remove(m_label_str)
                 del self._match_label_id_map[m_label]
 
-    def from_bytes(self, bytes_data: bytes, *, exclude: Iterable[str] = SimpleFrozenList()) -> "Recognizer":
+    def from_bytes(
+        self,
+        bytes_data: bytes,
+        *,
+        exclude: Iterable[str] = SimpleFrozenList(),
+    ) -> "Recognizer":
         """Load the span ruler from a bytestring.
 
         bytes_data (bytes): The bytestring to load.
@@ -335,11 +365,20 @@ class Recognizer(Pipe):
         """
         self.clear()
         deserializers = {
-            "patterns": lambda b: self.add_patterns(cast(list[Pattern], srsly.json_loads(b))),
-            "custom_matchers": lambda b: self.add_custom_matchers(cast(dict[str, Callable[[Doc], list[tuple[int, int, float]]]], srsly.pickle_loads(b))),
-            "validators": lambda b: self.add_validators(cast(dict[str, Callable[[Span], bool]], srsly.pickle_loads(b))),
+            "patterns": lambda b: self.add_patterns(
+                cast(list[Pattern], srsly.json_loads(b))
+            ),
+            "custom_matchers": lambda b: self.add_custom_matchers(
+                cast(
+                    dict[str, Callable[[Doc], list[tuple[int, int, float]]]],
+                    srsly.pickle_loads(b),
+                )
+            ),
+            "validators": lambda b: self.add_validators(
+                cast(dict[str, Callable[[Span], bool]], srsly.pickle_loads(b))
+            ),
         }
-        util.from_bytes(bytes_data, deserializers, exclude) # ty:ignore[invalid-argument-type]
+        util.from_bytes(bytes_data, deserializers, exclude)  # ty:ignore[invalid-argument-type]
         return self
 
     def to_bytes(self, *, exclude: Iterable[str] = SimpleFrozenList()) -> bytes:
@@ -355,7 +394,10 @@ class Recognizer(Pipe):
         return util.to_bytes(serializers, exclude)  # ty:ignore[invalid-argument-type]
 
     def from_disk(
-        self, path: str | Path, *, exclude: Iterable[str] = SimpleFrozenList()
+        self,
+        path: str | Path,
+        *,
+        exclude: Iterable[str] = SimpleFrozenList(),
     ) -> "Recognizer":
         """Load the span ruler from a directory.
 
@@ -366,14 +408,17 @@ class Recognizer(Pipe):
         path = ensure_path(path)
 
         deserializers = {
-            "patterns": lambda p: self.add_patterns(srsly.read_jsonl(p)), # ty:ignore[invalid-argument-type]
+            "patterns": lambda p: self.add_patterns(srsly.read_jsonl(p)),  # ty:ignore[invalid-argument-type]
             "custom_matchers": lambda p: self.add_custom_matchers(read_pickle(p)),
         }
         util.from_disk(path, deserializers, exclude)  # ty:ignore[invalid-argument-type]
         return self
 
     def to_disk(
-        self, path: str | Path, *, exclude: Iterable[str] = SimpleFrozenList()
+        self,
+        path: str | Path,
+        *,
+        exclude: Iterable[str] = SimpleFrozenList(),
     ) -> None:
         """Save the recognizer patterns to a directory.
 
@@ -382,7 +427,7 @@ class Recognizer(Pipe):
         path = ensure_path(path)
 
         serializers = {
-            "patterns": lambda p: srsly.write_jsonl(p, self.patterns), # ty:ignore[invalid-argument-type]
+            "patterns": lambda p: srsly.write_jsonl(p, self.patterns),  # ty:ignore[invalid-argument-type]
             "custom_matchers": lambda p: write_pickle(p, self._custom_matchers),
             "validators": lambda p: write_pickle(p, self._validators),
         }

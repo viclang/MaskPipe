@@ -6,14 +6,15 @@ from spacy import registry
 from spacy.tokens import Span
 
 DEFAULT_HIERARCHY = {
-    'date': ['date_of_birth', 'date_time'],
-    'name': ['first_name', 'last_name', 'full_name'],
-    'phone': ['phone_number', 'fax_number', 'mobile_number'],
-    'address': ['street_address', 'home_address', 'billing_address'],
-    'ip': ['ipv4', 'ipv6'],
-    'id': ['ssn', 'bsn', 'medical_record_number', 'account_number', 'employee_id'],
-    'national_id': ['nir', 'insee', 'steuer_id', 'steuernummer', 'codice_fiscale'],
+    "date": ["date_of_birth", "date_time"],
+    "name": ["first_name", "last_name", "full_name"],
+    "phone": ["phone_number", "fax_number", "mobile_number"],
+    "address": ["street_address", "home_address", "billing_address"],
+    "ip": ["ipv4", "ipv6"],
+    "id": ["ssn", "bsn", "medical_record_number", "account_number", "employee_id"],
+    "national_id": ["nir", "insee", "steuer_id", "steuernummer", "codice_fiscale"],
 }
+
 
 @dataclass(frozen=True)
 class HierarchicalMergeFilter:
@@ -25,14 +26,11 @@ class HierarchicalMergeFilter:
 
     hierarchy: dict[str, list[str]]
 
-    def __call__(
-        self, *spans: Iterable[Span]
-    ) -> Iterable[Span]:
+    def __call__(self, *spans: Iterable[Span]) -> Iterable[Span]:
         label_to_group: dict[str, str] = {}
         for parent, children in self.hierarchy.items():
             label_to_group[parent.lower()] = parent.lower()
             label_to_group.update({child.lower(): parent.lower() for child in children})
-
 
         return self._merge_hierarchical(*spans, label_to_group=label_to_group)
 
@@ -97,8 +95,14 @@ class HierarchicalMergeFilter:
                 curr_is_more_specific = curr_label != curr_group
                 prev_is_more_specific = prev_label != prev_group
 
-                curr_priority = (curr_is_more_specific, getattr(current._, "score", 0.0))
-                prev_priority = (prev_is_more_specific, getattr(previous._, "score", 0.0))
+                curr_priority = (
+                    curr_is_more_specific,
+                    getattr(current._, "score", 0.0),
+                )
+                prev_priority = (
+                    prev_is_more_specific,
+                    getattr(previous._, "score", 0.0),
+                )
 
                 winner = current if curr_priority > prev_priority else previous
 
@@ -115,10 +119,12 @@ class HierarchicalMergeFilter:
 
         return merged
 
+
 @registry.misc("maskpipe.hierarchical_merge_filter.v1")
 def make_hierarchical_merge_filter(
     hierarchy: dict[str, list[str]] = DEFAULT_HIERARCHY,
 ) -> HierarchicalMergeFilter:
     return HierarchicalMergeFilter(hierarchy=hierarchy)
+
 
 hierarchical_merge_filter = HierarchicalMergeFilter(hierarchy=DEFAULT_HIERARCHY)

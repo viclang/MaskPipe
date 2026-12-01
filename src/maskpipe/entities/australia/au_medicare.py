@@ -11,11 +11,14 @@ from maskpipe.entities.util import sanitize_value
 # BEGIN GENERATED: patterns
 _PATTERNS: list[Pattern] = [
     {"score": 0.1, "pattern": [{"TEXT": {"REGEX": r"\b[2-6]\d{3}\s\d{5}\s\d\b"}}]},
-    {"score": 0.1, "pattern": [
-        {"TEXT": {"REGEX": r"\b[2-6]\d{3}\b"}},
-        {"TEXT": {"REGEX": r"\b\d{5}\b"}},
-        {"TEXT": {"REGEX": r"\b\d\b"}},
-    ]},
+    {
+        "score": 0.1,
+        "pattern": [
+            {"TEXT": {"REGEX": r"\b[2-6]\d{3}\b"}},
+            {"TEXT": {"REGEX": r"\b\d{5}\b"}},
+            {"TEXT": {"REGEX": r"\b\d\b"}},
+        ],
+    },
     {"score": 0.01, "pattern": [{"TEXT": {"REGEX": r"\b[2-6]\d{9}\b"}}]},
 ]
 # END GENERATED: patterns
@@ -26,10 +29,11 @@ _CONTEXT_PATTERNS: list[ContextPattern] = [
 ]
 # END GENERATED: context_patterns
 
+
 # BEGIN GENERATED: validator
 def _validator(span: Span) -> bool:
     pattern_text = span.text
-    text = sanitize_value(pattern_text, [('-', ''), (' ', '')])
+    text = sanitize_value(pattern_text, [("-", ""), (" ", "")])
     medicare_list = [int(digit) for digit in text if not digit.isspace()]
     weight = [1, 3, 7, 9, 1, 3, 7, 9]
     sum_product = 0
@@ -37,6 +41,8 @@ def _validator(span: Span) -> bool:
         sum_product += medicare_list[i] * weight[i]
     remainder = sum_product % 10
     return remainder == medicare_list[8]
+
+
 # END GENERATED: validator
 
 AU_MEDICARE = Entity(

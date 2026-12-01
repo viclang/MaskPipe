@@ -23,12 +23,15 @@ DEFAULT_ANONYMIZER_CONFIG = {
     "spans_key": "sc",
     "spans_filter": {
         "@misc": "maskpipe.hierarchical_merge_filter.v1",
-        "hierarchy": DEFAULT_HIERARCHY
+        "hierarchy": DEFAULT_HIERARCHY,
     },
     "style": "ent",
 }
 
-@Language.factory("anonymizer", assigns=["doc.ents"], default_config=DEFAULT_ANONYMIZER_CONFIG)
+
+@Language.factory(
+    "anonymizer", assigns=["doc.ents"], default_config=DEFAULT_ANONYMIZER_CONFIG
+)
 class Anonymizer(Pipe):
     """
     Replace sensitive entities with user-defined surrogates.
@@ -62,7 +65,8 @@ class Anonymizer(Pipe):
         return doc
 
     def add_redactors(
-        self, redactors: dict[str, str | NoArgReplacement | TextReplacement]
+        self,
+        redactors: dict[str, str | NoArgReplacement | TextReplacement],
     ) -> None:
         """
         Register or update replacement rules for entity types.
@@ -79,7 +83,9 @@ class Anonymizer(Pipe):
             If no replacement is registered for a label, the default replacement
             is ``[LABEL]``.
         """
-        self._redactors.update({k: self._normalize_redactor(v) for k, v in redactors.items()})
+        self._redactors.update(
+            {k: self._normalize_redactor(v) for k, v in redactors.items()}
+        )
 
     def remove(self, label: str) -> None:
         """
@@ -103,7 +109,9 @@ class Anonymizer(Pipe):
         return self.spans_filter(spans)
 
     @staticmethod
-    def _normalize_redactor(redactor: str | NoArgReplacement | TextReplacement) -> TextReplacement:
+    def _normalize_redactor(
+        redactor: str | NoArgReplacement | TextReplacement,
+    ) -> TextReplacement:
         if isinstance(redactor, str):
             fixed = redactor
             return lambda _: fixed
@@ -115,7 +123,8 @@ class Anonymizer(Pipe):
         if len(params) == 1:
             return cast(TextReplacement, redactor)
         raise TypeError(
-            f"Redactor must be a str or a callable taking zero or one positional argument, "
+            f"Redactor must be a str or a callable taking zero or one positional "
+            f"argument, "
             f"got {len(params)} parameters"
         )
 
@@ -126,7 +135,9 @@ class Anonymizer(Pipe):
         return redactor(text)
 
     def _make_masked_doc(self, original_doc: Doc) -> str:
-        sensitive_spans = sorted(self._get_spans(original_doc), key=lambda span: span.start)
+        sensitive_spans = sorted(
+            self._get_spans(original_doc), key=lambda span: span.start
+        )
 
         if not sensitive_spans:
             return original_doc.text
@@ -137,14 +148,19 @@ class Anonymizer(Pipe):
         doc_length: int = len(original_doc)
 
         while token_index < doc_length:
-            if span_index >= len(sensitive_spans) or token_index < sensitive_spans[span_index].start:
+            if (
+                span_index >= len(sensitive_spans)
+                or token_index < sensitive_spans[span_index].start
+            ):
                 token = original_doc[token_index]
                 new_tokens.append(token.text_with_ws)
                 token_index += 1
                 continue
 
             current_span = sensitive_spans[span_index]
-            replacement_tokens = self._apply_redactor(current_span.label_, current_span.text)
+            replacement_tokens = self._apply_redactor(
+                current_span.label_, current_span.text
+            )
             current_span._.replacement = replacement_tokens
 
             replacement_doc = self.nlp.tokenizer(replacement_tokens)
@@ -184,13 +200,13 @@ class Anonymizer(Pipe):
             self, with redactors restored.
         """
         self.clear()
-        deserializers: dict[str, callable] = {"redactors": lambda b: self._redactors.update(srsly.pickle_loads(b))} # ty:ignore[no-matching-overload, invalid-type-form]
+        deserializers: dict[str, callable] = {
+            "redactors": lambda b: self._redactors.update(srsly.pickle_loads(b))
+        }  # ty:ignore[no-matching-overload, invalid-type-form]
         util.from_bytes(bytes_data, deserializers, exclude)
         return self
 
-    def to_bytes(
-        self, *, exclude: Iterable[str] = SimpleFrozenList()
-    ) -> bytes:
+    def to_bytes(self, *, exclude: Iterable[str] = SimpleFrozenList()) -> bytes:
         """
         Serialize redactors to a byte blob.
 
@@ -237,7 +253,10 @@ class Anonymizer(Pipe):
         return self
 
     def to_disk(
-        self, path: str | Path, *, exclude: Iterable[str] = SimpleFrozenList()
+        self,
+        path: str | Path,
+        *,
+        exclude: Iterable[str] = SimpleFrozenList(),
     ) -> None:
         """
         Save redactors to disk.
@@ -250,5 +269,7 @@ class Anonymizer(Pipe):
             Ignored; kept for compatibility with spaCy's serialisation protocol.
         """
         path = ensure_path(path)
-        serializers: dict[str, callable] = {"redactors": lambda p: write_pickle(p, self._redactors)}  # ty: ignore[invalid-type-form]
+        serializers: dict[str, callable] = {
+            "redactors": lambda p: write_pickle(p, self._redactors)
+        }  # ty: ignore[invalid-type-form]
         util.to_disk(path, serializers, exclude)

@@ -1,7 +1,9 @@
 """Locate and instantiate Presidio EntityRecognizer subclasses by name or dotted path.
 
-Change this file when Presidio restructures its module hierarchy or subclass registration.
+Change this file when Presidio restructures its module hierarchy or subclass
+registration.
 """
+
 import importlib
 
 from presidio_analyzer import EntityRecognizer
@@ -28,13 +30,15 @@ def _import_recognizer_class(dotted_path: str) -> type:
         raise ValueError(f"cannot import module '{module_path}': {e}") from e
     try:
         return getattr(module, class_name)
-    except AttributeError:
-        raise ValueError(f"'{class_name}' not found in '{module_path}'")
+    except AttributeError as err:
+        raise ValueError(f"'{class_name}' not found in '{module_path}'") from err
 
 
 def resolve_recognizer(spec: str) -> EntityRecognizer:
     if "." in spec:
         cls = _import_recognizer_class(spec)
     else:
-        cls = _find_recognizer_class(spec, collect_recognizer_subclasses(EntityRecognizer))
+        cls = _find_recognizer_class(
+            spec, collect_recognizer_subclasses(EntityRecognizer)
+        )
     return cls()

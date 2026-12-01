@@ -1,14 +1,16 @@
 """Output normalization passes — exist because we care how generated code looks.
 
-Change this file when adjusting formatting, sorting, or whitespace rules in generated entity files.
+Change this file when adjusting formatting, sorting, or whitespace rules in
+generated entity files.
 """
+
 import ast
 import re
 
 
 def fix_blank_lines(src: str) -> str:
-    src = re.sub(r'\n+(def |class )', r'\n\n\1', src)
-    return src.lstrip('\n')
+    src = re.sub(r"\n+(def |class )", r"\n\n\1", src)
+    return src.lstrip("\n")
 
 
 def _natural_sort_key(node: ast.expr) -> tuple:
@@ -16,7 +18,7 @@ def _natural_sort_key(node: ast.expr) -> tuple:
         if isinstance(node.value, (int, float)):
             return (0, node.value, "")
         if isinstance(node.value, str):
-            parts = re.split(r'(\d+)', node.value)
+            parts = re.split(r"(\d+)", node.value)
             return (1,) + tuple(int(p) if p.isdigit() else p.lower() for p in parts)
     return (2, 0, ast.unparse(node))
 
@@ -32,7 +34,8 @@ class _SetLiteralSorter(ast.NodeTransformer):
 
 
 def sort_set_literals(src: str) -> str:
-    """Sort set literal elements in natural order (numeric chunks sorted as ints) for deterministic output."""
+    """Sort set literal elements in natural order (numeric chunks sorted as ints) for
+    deterministic output."""
     tree = ast.parse(src)
     _SetLiteralSorter().visit(tree)
     ast.fix_missing_locations(tree)
@@ -44,21 +47,32 @@ def sort_set_literals(src: str) -> str:
 # Each transformer mirrors one ruff rule that copied Presidio code tends to trip.
 # ---------------------------------------------------------------------------
 
-# typing aliases replaced by builtins (UP006) — only applied to names imported from typing.
+# typing aliases replaced by builtins (UP006) — only applied to names imported from
+# typing.
 _TYPING_BUILTINS = {
-    "List": "list", "Dict": "dict", "Set": "set", "FrozenSet": "frozenset",
-    "Tuple": "tuple", "Type": "type",
+    "List": "list",
+    "Dict": "dict",
+    "Set": "set",
+    "FrozenSet": "frozenset",
+    "Tuple": "tuple",
+    "Type": "type",
 }
 
 
 class _Unparser(ast._Unparser):  # type: ignore[name-defined]
-    """ast.unparse, minus the redundant parentheses around a sole generator argument (UP034).
+    """ast.unparse, minus the redundant parentheses around a sole generator argument.
+
+    Avoids UP034.
 
     Python <3.13 renders `f(x for x in y)` as `f((x for x in y))`.
     """
 
     def visit_Call(self, node: ast.Call) -> None:
-        if len(node.args) == 1 and not node.keywords and isinstance(node.args[0], ast.GeneratorExp):
+        if (
+            len(node.args) == 1
+            and not node.keywords
+            and isinstance(node.args[0], ast.GeneratorExp)
+        ):
             self.set_precedence(ast._Precedence.ATOM, node.func)  # type: ignore[attr-defined]
             self.traverse(node.func)
             self.traverse(node.args[0])
@@ -86,14 +100,23 @@ def _returns_bool(stmts: list[ast.stmt]) -> bool | None:
 _BOOL_CALLS = {"all", "any", "bool", "callable", "hasattr", "isinstance", "issubclass"}
 
 _INVERSE_CMP: dict[type, type] = {
-    ast.Eq: ast.NotEq, ast.NotEq: ast.Eq, ast.In: ast.NotIn, ast.NotIn: ast.In,
-    ast.Is: ast.IsNot, ast.IsNot: ast.Is, ast.Lt: ast.GtE, ast.GtE: ast.Lt,
-    ast.Gt: ast.LtE, ast.LtE: ast.Gt,
+    ast.Eq: ast.NotEq,
+    ast.NotEq: ast.Eq,
+    ast.In: ast.NotIn,
+    ast.NotIn: ast.In,
+    ast.Is: ast.IsNot,
+    ast.IsNot: ast.Is,
+    ast.Lt: ast.GtE,
+    ast.GtE: ast.Lt,
+    ast.Gt: ast.LtE,
+    ast.LtE: ast.Gt,
 }
 
 
 def _is_boolish(node: ast.expr) -> bool:
-    if isinstance(node, ast.Compare) or (isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.Not)):
+    if isinstance(node, ast.Compare) or (
+        isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.Not)
+    ):
         return True
     if isinstance(node, ast.BoolOp):
         return all(_is_boolish(v) for v in node.values)
@@ -116,14 +139,20 @@ def _negate(node: ast.expr) -> ast.expr:
     if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.Not):
         return _as_bool(node.operand)
     if isinstance(node, ast.Compare) and len(node.ops) == 1:
-        return ast.Compare(left=node.left, ops=[_INVERSE_CMP[type(node.ops[0])]()], comparators=node.comparators)
+        return ast.Compare(
+            left=node.left,
+            ops=[_INVERSE_CMP[type(node.ops[0])]()],
+            comparators=node.comparators,
+        )
     return ast.UnaryOp(op=ast.Not(), operand=node)
 
 
 def _and(a: ast.expr, b: ast.expr) -> ast.BoolOp:
     values: list[ast.expr] = []
     for v in (a, b):
-        values.extend(v.values if isinstance(v, ast.BoolOp) and isinstance(v.op, ast.And) else [v])
+        values.extend(
+            v.values if isinstance(v, ast.BoolOp) and isinstance(v.op, ast.And) else [v]
+        )
     return ast.BoolOp(op=ast.And(), values=values)
 
 
@@ -132,11 +161,16 @@ def _dump_stmts(stmts: list[ast.stmt]) -> list[str]:
 
 
 def _or_values(node: ast.expr) -> list[ast.expr]:
-    return node.values if isinstance(node, ast.BoolOp) and isinstance(node.op, ast.Or) else [node]
+    return (
+        node.values
+        if isinstance(node, ast.BoolOp) and isinstance(node.op, ast.Or)
+        else [node]
+    )
 
 
 def _affix_call_key(node: ast.expr) -> str | None:
-    """Identity of a `<receiver>.startswith(x)` / `.endswith(x)` call, for merging; None otherwise."""
+    """Identity of a `<receiver>.startswith(x)` / `.endswith(x)` call, for merging; None
+    otherwise."""
     if (
         isinstance(node, ast.Call)
         and isinstance(node.func, ast.Attribute)
@@ -163,7 +197,9 @@ class _LintFixer(ast.NodeTransformer):
             and _dump_stmts(node.orelse[0].body) == _dump_stmts(node.body)
         ):
             elif_ = node.orelse[0]
-            node.test = ast.BoolOp(op=ast.Or(), values=[*_or_values(node.test), *_or_values(elif_.test)])
+            node.test = ast.BoolOp(
+                op=ast.Or(), values=[*_or_values(node.test), *_or_values(elif_.test)]
+            )
             node.orelse = elif_.orelse
         while (
             not node.orelse
@@ -190,7 +226,10 @@ class _LintFixer(ast.NodeTransformer):
         i = 0
         while i < len(stmts):
             stmt = stmts[i]
-            if isinstance(stmt, ast.If) and (when_true := _returns_bool(stmt.body)) is not None:
+            if (
+                isinstance(stmt, ast.If)
+                and (when_true := _returns_bool(stmt.body)) is not None
+            ):
                 if stmt.orelse:
                     other, consumed = _returns_bool(stmt.orelse), 1
                 elif i + 1 < len(stmts):
@@ -223,7 +262,11 @@ class _LintFixer(ast.NodeTransformer):
         values: list[ast.expr] = []
         for value in node.values:
             prev = values[-1] if values else None
-            if (key := _affix_call_key(value)) and prev is not None and _affix_call_key(prev) == key:
+            if (
+                (key := _affix_call_key(value))
+                and prev is not None
+                and _affix_call_key(prev) == key
+            ):
                 prev_arg = prev.args[0]  # type: ignore[attr-defined]
                 elts = prev_arg.elts if isinstance(prev_arg, ast.Tuple) else [prev_arg]
                 prev.args = [ast.Tuple(elts=[*elts, value.args[0]], ctx=ast.Load())]  # type: ignore[attr-defined]
@@ -236,17 +279,34 @@ class _LintFixer(ast.NodeTransformer):
         self.generic_visit(node)
         # bool(<already boolean>) → <already boolean>
         if (
-            isinstance(node.func, ast.Name) and node.func.id == "bool"
-            and len(node.args) == 1 and not node.keywords and _is_boolish(node.args[0])
+            isinstance(node.func, ast.Name)
+            and node.func.id == "bool"
+            and len(node.args) == 1
+            and not node.keywords
+            and _is_boolish(node.args[0])
         ):
             return node.args[0]
         if (
-            isinstance(node.func, ast.Name) and node.func.id == "range"
-            and len(node.args) == 2 and not node.keywords
-            and isinstance(node.args[0], ast.Constant) and type(node.args[0].value) is int
+            isinstance(node.func, ast.Name)
+            and node.func.id == "range"
+            and len(node.args) == 2
+            and not node.keywords
+            and isinstance(node.args[0], ast.Constant)
+            and type(node.args[0].value) is int
             and node.args[0].value == 0
         ):
             node.args = node.args[1:]
+        # B905: zip() without an explicit strict= — keep Presidio's truncating behaviour
+        if (
+            isinstance(node.func, ast.Name)
+            and node.func.id == "zip"
+            and len(node.args) >= 2
+            and not any(isinstance(a, ast.Starred) for a in node.args)
+            and not any(kw.arg == "strict" for kw in node.keywords)
+        ):
+            node.keywords.append(
+                ast.keyword(arg="strict", value=ast.Constant(value=False))
+            )
         return node
 
     # PLC0208: iterate over a tuple, not a set literal
@@ -269,7 +329,9 @@ def _typing_imports(imports: list[str]) -> set[str]:
     names: set[str] = set()
     for imp in imports:
         if imp.startswith("from typing import "):
-            names.update(n.strip() for n in imp.removeprefix("from typing import ").split(","))
+            names.update(
+                n.strip() for n in imp.removeprefix("from typing import ").split(",")
+            )
     return names
 
 
