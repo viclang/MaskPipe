@@ -63,11 +63,13 @@ from maskpipe.entities import nl
 nlp = spacy.load("nl_core_news_sm", disable=["ner"])
 
 builder = PipelineBuilder(nlp)
-builder.add_entities([
-    nl.BSN.replace(redactor="[BSN]"),
-    entities.PHONE_NUMBER.replace(redactor="[PHONE_NUMBER]"),
-    entities.EMAIL.replace(redactor="[EMAIL]"),
-])
+builder.add_entities(
+    [
+        nl.BSN.replace(redactor="[BSN]"),
+        entities.PHONE_NUMBER.replace(redactor="[PHONE_NUMBER]"),
+        entities.EMAIL.replace(redactor="[EMAIL]"),
+    ]
+)
 
 nlp = builder.build()
 
@@ -178,7 +180,11 @@ from maskpipe.entities import Entity
 EMPLOYEE_ID = Entity(
     label="EMPLOYEE_ID",
     patterns=[
-        {"pattern": [{"TEXT": {"REGEX": r"EMP-\\d{5}"}}], "score": 0.9, "id": "employee-id"},
+        {
+            "pattern": [{"TEXT": {"REGEX": r"EMP-\\d{5}"}}],
+            "score": 0.9,
+            "id": "employee-id",
+        },
     ],
     context_patterns=[
         {"pattern": [{"LOWER": "employee"}]},
@@ -204,12 +210,16 @@ Supported redactors:
 from maskpipe import DocBuilder
 
 # Create a doc and add entities
-doc = DocBuilder(nlp, text).with_entities(
-    entities=[
-        {"start": 0, "end": 5, "label": "PERSON", "score": 0.95},
-        {"start": 30, "end": 45, "label": "EMAIL", "score": 0.99},
-    ]
-).build()
+doc = (
+    DocBuilder(nlp, text)
+    .with_entities(
+        entities=[
+            {"start": 0, "end": 5, "label": "PERSON", "score": 0.95},
+            {"start": 30, "end": 45, "label": "EMAIL", "score": 0.99},
+        ]
+    )
+    .build()
+)
 
 doc = nlp(doc)
 print(doc._.masked)
@@ -252,7 +262,11 @@ model = GLiNER.from_pretrained("knowledgator/gliner-x-large")
 text = "Patient John Doe, email: john@example.com"
 predictions = model.predict_entities(text, labels=["person", "email"], threshold=0.5)
 
-doc = DocBuilder(nlp, text).with_entities(predictions, entity_mapper=GLINER_MAPPER).build()
+doc = (
+    DocBuilder(nlp, text)
+    .with_entities(predictions, entity_mapper=GLINER_MAPPER)
+    .build()
+)
 doc = nlp(doc)
 print(doc._.masked)
 # [PERSON], email: [EMAIL]
@@ -288,7 +302,7 @@ custom_mapper = EntityMapper(label="type", score="confidence")
 fallback_mapper = EntityMapper(
     label="entity_type",
     label_fallback="category",  # use if entity_type not found
-    score="conf"
+    score="conf",
 )
 ```
 
@@ -297,15 +311,17 @@ fallback_mapper = EntityMapper(
 Use `build_batch()` to process multiple texts at once:
 
 ```python
-docs = list(DocBuilder.build_batch(
-    nlp=nlp,
-    texts=["text1", "text2", "text3"],
-    entities_list=[
-        [{"start": 0, "end": 5, "label": "PERSON", "score": 0.9}],
-        [{"start": 10, "end": 20, "label": "EMAIL", "score": 0.95}],
-        [],  # no entities
-    ],
-))
+docs = list(
+    DocBuilder.build_batch(
+        nlp=nlp,
+        texts=["text1", "text2", "text3"],
+        entities_list=[
+            [{"start": 0, "end": 5, "label": "PERSON", "score": 0.9}],
+            [{"start": 10, "end": 20, "label": "EMAIL", "score": 0.95}],
+            [],  # no entities
+        ],
+    )
+)
 
 for doc in nlp.pipe(docs):
     print(doc._.masked)
@@ -347,12 +363,14 @@ Add context patterns directly to the component:
 
 ```python
 context_enhancer = nlp.get_pipe("context_enhancer")
-context_enhancer.add_patterns([
-    {
-        "label": "EMAIL",
-        "pattern": [{"LOWER": {"IN": ["email", "mail", "e-mail"]}}],
-    }
-])
+context_enhancer.add_patterns(
+    [
+        {
+            "label": "EMAIL",
+            "pattern": [{"LOWER": {"IN": ["email", "mail", "e-mail"]}}],
+        }
+    ]
+)
 ```
 
 Important:
@@ -365,11 +383,13 @@ Important:
 
 ```python
 anonymizer = nlp.get_pipe("anonymizer")
-anonymizer.add_redactors({
-    "EMAIL": "[REDACTED]",
-    "ID": lambda: "ID-000001",
-    "PERSON": lambda text: text[0] + "." * (len(text) - 1),
-})
+anonymizer.add_redactors(
+    {
+        "EMAIL": "[REDACTED]",
+        "ID": lambda: "ID-000001",
+        "PERSON": lambda text: text[0] + "." * (len(text) - 1),
+    }
+)
 ```
 
 The anonymizer:
