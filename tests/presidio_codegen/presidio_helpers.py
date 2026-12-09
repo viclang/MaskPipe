@@ -1,4 +1,4 @@
-"""Shared fixtures and helpers for scripts/ tests (require presidio-analyzer)."""
+"""Shared fixtures and helpers for codegen tests (require presidio-analyzer)."""
 
 import sys
 from pathlib import Path
@@ -8,7 +8,7 @@ from spacy.tokens import Span
 
 from maskpipe.entities.entity import Entity
 
-sys.path.insert(0, str(Path(__file__).parents[2] / "scripts"))
+sys.path.insert(0, str(Path(__file__).parents[2] / "tools" / "presidio_codegen"))
 
 try:
     from presidio_analyzer import PatternRecognizer

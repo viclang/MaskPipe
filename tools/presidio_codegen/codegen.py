@@ -12,8 +12,7 @@ from typing import Any, TypeVar
 from presidio_analyzer import EntityRecognizer, PatternRecognizer
 
 from extractor import extract_custom_matcher, extract_validator
-from maskpipe.entities.entity import ContextPattern, Pattern
-from presidio_converter import PresidioConverter
+from presidio_converter import ContextPattern, Pattern, PresidioConverter
 
 T = TypeVar("T")
 

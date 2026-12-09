@@ -1,14 +1,16 @@
 """Generate a native maskpipe Entity from a Presidio PatternRecognizer.
 
 Usage:
-    python scripts/gen_entity.py <dotted.path.to.RecognizerClass>
-    python scripts/gen_entity.py <dotted.path.to.RecognizerClass> \
+    python tools/presidio_codegen/gen_entity.py <dotted.path.to.RecognizerClass>
+    python tools/presidio_codegen/gen_entity.py <dotted.path.to.RecognizerClass> \
         --out src/maskpipe/entities/us/ssn.py
-    python scripts/gen_entity.py <dotted.path.to.RecognizerClass> --context-boost 0.4
-    python scripts/gen_entity.py --update-all   # re-generate all generated entities
+    python tools/presidio_codegen/gen_entity.py <dotted.path.to.RecognizerClass> \
+        --context-boost 0.4
+    # re-generate all generated entities
+    python tools/presidio_codegen/gen_entity.py --update-all
 
 Example:
-    python scripts/gen_entity.py \\
+    python tools/presidio_codegen/gen_entity.py \\
         presidio_analyzer.predefined_recognizers.country_specific.us.us_ssn_recognizer.UsSsnRecognizer
 """
 
@@ -16,7 +18,7 @@ import argparse
 import sys
 from pathlib import Path
 
-# scripts/ is not a package, so add it to sys.path for sibling imports
+# This folder is not a package, so add it to sys.path for sibling imports
 sys.path.insert(0, str(Path(__file__).parent))
 from codegen import generate
 from paths import derive_output_path, write_entity_file
@@ -35,7 +37,7 @@ except ImportError:
     )
     sys.exit(1)
 
-_REPO_ROOT = Path(__file__).parent.parent
+_REPO_ROOT = Path(__file__).parents[2]
 
 
 def main() -> None:

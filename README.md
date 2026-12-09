@@ -442,9 +442,11 @@ To regenerate entity files from Presidio recognizers:
 
 ```bash
 uv sync --group codegen
-python scripts/gen_entity.py --update-all
+python tools/presidio_codegen/gen_entity.py --update-all
 ```
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). Entities generated from Presidio recognizers are
+derived from Presidio's MIT-licensed source; see
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

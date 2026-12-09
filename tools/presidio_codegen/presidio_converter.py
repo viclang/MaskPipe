@@ -1,8 +1,7 @@
 from __future__ import annotations
 
 import re
-
-from maskpipe.entities.entity import ContextPattern, Pattern
+from typing import Any, NotRequired, Required, TypedDict
 
 try:
     from presidio_analyzer import PatternRecognizer  # noqa: F401 - availability check
@@ -11,6 +10,21 @@ except ImportError as err:
         "presidio-analyzer is required to use presidio_converter. "
         "Install with: uv sync --group codegen"
     ) from err
+
+
+# Same shape as maskpipe.entities.entity.Pattern / ContextPattern: spaCy token
+# patterns plus a score. Defined here so the generator never imports maskpipe; that
+# would run maskpipe/entities/__init__.py, which breaks when an entity file is stale.
+class Pattern(TypedDict):
+    pattern: Required[str | list[dict[str, Any]]]
+    score: NotRequired[float]
+    id: NotRequired[str]
+
+
+class ContextPattern(TypedDict):
+    pattern: Required[str | list[dict[str, Any]]]
+    score: NotRequired[float]
+    context_label: NotRequired[str]
 
 
 class PresidioConverter:
