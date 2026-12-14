@@ -11,27 +11,30 @@ from maskpipe.entities.entity import ContextPattern, Entity, Pattern
 
 # BEGIN GENERATED: patterns
 _PATTERNS: list[Pattern] = [
-    {"score": 0.4, "pattern": [{"TEXT": {"REGEX": r"\b(?:19|20)\d{2}/\d{6}/\d{2}\b"}}]},
+    {
+        "score": 0.4,
+        "pattern": [{"TEXT": {"REGEX": r"(?i)\b(?:19|20)\d{2}/\d{6}/\d{2}\b"}}],
+    },
     {
         "score": 0.4,
         "pattern": [
-            {"TEXT": {"REGEX": r"\b(?:19|20)\d{2}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b(?:19|20)\d{2}\b"}},
             {"TEXT": "/"},
-            {"TEXT": {"REGEX": r"\b\d{6}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b\d{6}\b"}},
             {"TEXT": "/"},
-            {"TEXT": {"REGEX": r"\b\d{2}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b\d{2}\b"}},
         ],
     },
     {
         "score": 0.3,
-        "pattern": [{"TEXT": {"REGEX": r"\b(?:CK|K|T|W|B|M|N|NR)\d{4}/\d{6}\b"}}],
+        "pattern": [{"TEXT": {"REGEX": r"(?i)\b(?:CK|K|T|W|B|M|N|NR)\d{4}/\d{6}\b"}}],
     },
     {
         "score": 0.3,
         "pattern": [
-            {"TEXT": {"REGEX": r"\b(?:CK|K|T|W|B|M|N|NR)\d{4}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b(?:CK|K|T|W|B|M|N|NR)\d{4}\b"}},
             {"TEXT": "/"},
-            {"TEXT": {"REGEX": r"\b\d{6}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b\d{6}\b"}},
         ],
     },
 ]

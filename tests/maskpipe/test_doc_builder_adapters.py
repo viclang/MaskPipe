@@ -1,4 +1,5 @@
-"""Tests for DocBuilder model-specific adapter methods."""
+"""Each model's native output becomes scored spans (fake output; real models in
+test_doc_builder_adapters_integration.py)."""
 
 from spacy.lang.en import English
 
@@ -11,7 +12,7 @@ def _nlp():
     return English()
 
 
-def test_with_transformers_creates_span():
+def test_hugging_face_output_becomes_a_scored_span():
     entities = [{"start": 0, "end": 4, "entity_group": "PERSON", "score": 0.85}]
     doc = DocBuilder(_nlp(), TEXT).with_transformers(entities).build()
     assert len(doc.spans["sc"]) == 1
@@ -21,7 +22,7 @@ def test_with_transformers_creates_span():
     assert span._.score == 0.85
 
 
-def test_with_gliner2_uses_confidence_as_score():
+def test_gliner2_confidence_is_used_as_the_score():
     result = {"PERSON": {"start": 0, "end": 4, "text": "John", "confidence": 0.88}}
     doc = DocBuilder(_nlp(), TEXT).with_gliner2(result).build()
     assert len(doc.spans["sc"]) == 1
@@ -31,7 +32,7 @@ def test_with_gliner2_uses_confidence_as_score():
     assert span._.score == 0.88
 
 
-def test_with_openmed_calls_to_dict_and_maps_confidence():
+def test_an_openmed_prediction_result_becomes_a_span_scored_by_its_confidence():
     class FakePredictionResult:
         def to_dict(self):
             return {
@@ -48,7 +49,7 @@ def test_with_openmed_calls_to_dict_and_maps_confidence():
     assert span._.score == 0.75
 
 
-def test_build_batch_transformers_maps_entity_group():
+def test_each_text_in_a_hugging_face_batch_gets_its_own_entities():
     texts = ["John lives here", "Amsterdam is nice"]
     entities_list = [
         [{"start": 0, "end": 4, "entity_group": "PERSON", "score": 0.9}],
@@ -59,7 +60,7 @@ def test_build_batch_transformers_maps_entity_group():
     assert docs[1].spans["sc"][0].label_ == "GPE"
 
 
-def test_build_batch_gliner2_maps_per_item():
+def test_each_text_in_a_gliner2_batch_gets_its_own_entities():
     texts = ["John lives here", "Amsterdam is nice"]
     entities_list = [
         {"PERSON": {"start": 0, "end": 4, "text": "John", "confidence": 0.9}},
@@ -70,7 +71,7 @@ def test_build_batch_gliner2_maps_per_item():
     assert docs[1].spans["sc"][0].label_ == "GPE"
 
 
-def test_with_gliner_creates_span():
+def test_gliner_output_becomes_a_scored_span():
     entities = [{"start": 0, "end": 4, "text": "John", "label": "PERSON", "score": 0.9}]
     doc = DocBuilder(_nlp(), TEXT).with_gliner(entities).build()
     assert len(doc.spans["sc"]) == 1

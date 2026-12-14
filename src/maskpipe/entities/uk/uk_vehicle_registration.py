@@ -15,7 +15,7 @@ _PATTERNS: list[Pattern] = [
         "pattern": [
             {
                 "TEXT": {
-                    "REGEX": r"\b[A-HJ-PR-Y][A-HJ-PR-Y](?:0[1-9]|[1-7][0-9])[- ]?[A-HJ-PR-Z]{3}\b"
+                    "REGEX": r"(?i)\b[A-HJ-PR-Y][A-HJ-PR-Y](?:0[1-9]|[1-7][0-9])[- ]?[A-HJ-PR-Z]{3}\b"
                 }
             }
         ],
@@ -23,9 +23,9 @@ _PATTERNS: list[Pattern] = [
     {
         "score": 0.3,
         "pattern": [
-            {"TEXT": {"REGEX": r"\b[A-HJ-PR-Y][A-HJ-PR-Y](?:0[1-9]|[1-7][0-9])\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b[A-HJ-PR-Y][A-HJ-PR-Y](?:0[1-9]|[1-7][0-9])\b"}},
             {"TEXT": "-", "OP": "?"},
-            {"TEXT": {"REGEX": r"\b[A-HJ-PR-Z]{3}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b[A-HJ-PR-Z]{3}\b"}},
         ],
     },
     {
@@ -33,7 +33,7 @@ _PATTERNS: list[Pattern] = [
         "pattern": [
             {
                 "TEXT": {
-                    "REGEX": r"\b[A-HJ-NPR-TV-Y]\d{1,3}[- ]?[A-HJ-PR-Y][A-HJ-PR-Z]{2}\b"
+                    "REGEX": r"(?i)\b[A-HJ-NPR-TV-Y]\d{1,3}[- ]?[A-HJ-PR-Y][A-HJ-PR-Z]{2}\b"
                 }
             }
         ],
@@ -41,25 +41,29 @@ _PATTERNS: list[Pattern] = [
     {
         "score": 0.2,
         "pattern": [
-            {"TEXT": {"REGEX": r"\b[A-HJ-NPR-TV-Y]\d{1,3}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b[A-HJ-NPR-TV-Y]\d{1,3}\b"}},
             {"TEXT": "-", "OP": "?"},
-            {"TEXT": {"REGEX": r"\b[A-HJ-PR-Y][A-HJ-PR-Z]{2}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b[A-HJ-PR-Y][A-HJ-PR-Z]{2}\b"}},
         ],
     },
     {
         "score": 0.15,
         "pattern": [
-            {"TEXT": {"REGEX": r"\b[A-HJ-PR-Z]{3}[- ]?\d{1,3}[- ]?[A-HJ-NPR-TV-Y]\b"}}
+            {
+                "TEXT": {
+                    "REGEX": r"(?i)\b[A-HJ-PR-Z]{3}[- ]?\d{1,3}[- ]?[A-HJ-NPR-TV-Y]\b"
+                }
+            }
         ],
     },
     {
         "score": 0.15,
         "pattern": [
-            {"TEXT": {"REGEX": r"\b[A-HJ-PR-Z]{3}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b[A-HJ-PR-Z]{3}\b"}},
             {"TEXT": "-", "OP": "?"},
-            {"TEXT": {"REGEX": r"\b\d{1,3}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b\d{1,3}\b"}},
             {"TEXT": "-", "OP": "?"},
-            {"TEXT": {"REGEX": r"\b[A-HJ-NPR-TV-Y]\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b[A-HJ-NPR-TV-Y]\b"}},
         ],
     },
 ]

@@ -11,11 +11,11 @@ from maskpipe.entities.entity import ContextPattern, Entity, Pattern
 
 # BEGIN GENERATED: patterns
 _PATTERNS: list[Pattern] = [
-    {"score": 0.5, "pattern": [{"TEXT": {"REGEX": r"\bDE\d{9}\b"}}]},
+    {"score": 0.5, "pattern": [{"TEXT": {"REGEX": r"(?i)\bDE\d{9}\b"}}]},
     {
         "score": 0.4,
         "pattern": [
-            {"TEXT": {"REGEX": r"\bDE[\s.\-]?\d{3}[\s.\-]?\d{3}[\s.\-]?\d{3}\b"}}
+            {"TEXT": {"REGEX": r"(?i)\bDE[\s.\-]?\d{3}[\s.\-]?\d{3}[\s.\-]?\d{3}\b"}}
         ],
     },
 ]

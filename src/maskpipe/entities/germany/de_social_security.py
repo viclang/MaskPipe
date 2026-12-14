@@ -16,12 +16,12 @@ _PATTERNS: list[Pattern] = [
         "pattern": [
             {
                 "TEXT": {
-                    "REGEX": r"\b\d{2}(0[1-9]|[12]\d|3[01]|5[1-9]|[67]\d|8[01])(0[1-9]|1[0-2])\d{2}[A-Z]\d{2}[0-9]\b"
+                    "REGEX": r"(?i)\b\d{2}(0[1-9]|[12]\d|3[01]|5[1-9]|[67]\d|8[01])(0[1-9]|1[0-2])\d{2}[A-Z]\d{2}[0-9]\b"
                 }
             }
         ],
     },
-    {"score": 0.3, "pattern": [{"TEXT": {"REGEX": r"\b\d{8}[A-Z]\d{3}\b"}}]},
+    {"score": 0.3, "pattern": [{"TEXT": {"REGEX": r"(?i)\b\d{8}[A-Z]\d{3}\b"}}]},
 ]
 # END GENERATED: patterns
 

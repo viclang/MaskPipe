@@ -8,11 +8,11 @@ from maskpipe.entities.entity import ContextPattern, Entity, Pattern
 # BEGIN GENERATED: patterns
 _PATTERNS: list[Pattern] = [
     {
-        "score": 0.35,
+        "score": 0.1,
         "pattern": [
             {
                 "TEXT": {
-                    "REGEX": r"(?<=\b(?:(?:(?:billing|rendering|healthcare)\s+provider|provider\s+organization|provider)\s+(?:tax\s*(?:id|number|identification\s+number)|tin|ein)|billing\s+provider)(?:\s*(?:#|no\.?|number|id)\s*:?\s*|\s*:\s*|\s+))(?:0[1-6]|1[0-6]|2[0-7]|3[0-9]|4[0-8]|5[0-9]|6[0-8]|7[1-7]|8[0-8]|9[0-5]|9[89])-\d{7}\b"
+                    "REGEX": r"(?i)\b(?:0[1-6]|1[0-6]|2[0-7]|3[0-9]|4[0-8]|5[0-9]|6[0-8]|7[1-7]|8[0-8]|9[0-5]|9[89])-\d{7}\b"
                 }
             }
         ],
@@ -22,21 +22,11 @@ _PATTERNS: list[Pattern] = [
         "pattern": [
             {
                 "TEXT": {
-                    "REGEX": r"\b(?:0[1-6]|1[0-6]|2[0-7]|3[0-9]|4[0-8]|5[0-9]|6[0-8]|7[1-7]|8[0-8]|9[0-5]|9[89])-\d{7}\b"
-                }
-            }
-        ],
-    },
-    {
-        "score": 0.1,
-        "pattern": [
-            {
-                "TEXT": {
-                    "REGEX": r"\b(?:0[1-6]|1[0-6]|2[0-7]|3[0-9]|4[0-8]|5[0-9]|6[0-8]|7[1-7]|8[0-8]|9[0-5]|9[89])\b"
+                    "REGEX": r"(?i)\b(?:0[1-6]|1[0-6]|2[0-7]|3[0-9]|4[0-8]|5[0-9]|6[0-8]|7[1-7]|8[0-8]|9[0-5]|9[89])\b"
                 }
             },
             {"TEXT": "-"},
-            {"TEXT": {"REGEX": r"\b\d{7}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b\d{7}\b"}},
         ],
     },
 ]

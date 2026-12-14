@@ -9,22 +9,22 @@ from maskpipe.entities.entity import ContextPattern, Entity, Pattern
 
 # BEGIN GENERATED: patterns
 _PATTERNS: list[Pattern] = [
-    {"score": 0.6, "pattern": [{"TEXT": {"REGEX": r"\b\d{6}[-]?\d{4}\b"}}]},
+    {"score": 0.6, "pattern": [{"TEXT": {"REGEX": r"(?i)\b\d{6}[-]?\d{4}\b"}}]},
     {
         "score": 0.6,
         "pattern": [
-            {"TEXT": {"REGEX": r"\b\d{6}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b\d{6}\b"}},
             {"TEXT": "-"},
-            {"TEXT": {"REGEX": r"\b\d{4}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b\d{4}\b"}},
         ],
     },
-    {"score": 0.2, "pattern": [{"TEXT": {"REGEX": r"\d{6}[-]?\d{4}"}}]},
+    {"score": 0.2, "pattern": [{"TEXT": {"REGEX": r"(?i)\d{6}[-]?\d{4}"}}]},
     {
         "score": 0.2,
         "pattern": [
-            {"TEXT": {"REGEX": r"\b\d{6}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b\d{6}\b"}},
             {"TEXT": "-"},
-            {"TEXT": {"REGEX": r"\b\d{4}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b\d{4}\b"}},
         ],
     },
 ]

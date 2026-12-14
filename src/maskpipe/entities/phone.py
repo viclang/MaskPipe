@@ -47,6 +47,7 @@ PHONE_NUMBER = Entity(
                             "mobieltje",
                             "gsm",
                             "nummer",
+                            "bel",  # the Dutch model leaves "Bel" (imperative) as is
                             "bellen",
                             "app",
                             "appen",

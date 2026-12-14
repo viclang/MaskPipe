@@ -6,7 +6,7 @@ Usage:
         --out src/maskpipe/entities/us/ssn.py
     python tools/presidio_codegen/gen_entity.py <dotted.path.to.RecognizerClass> \
         --context-boost 0.4
-    # re-generate all generated entities
+    # re-generate all generated entities and the Presidio parity samples
     python tools/presidio_codegen/gen_entity.py --update-all
 
 Example:
@@ -28,6 +28,7 @@ try:
     import presidio_analyzer.predefined_recognizers  # noqa: F401 — registers all subclasses
 
     from batch_update import update_all
+    from extract_samples import update_samples
     from presidio_converter import PresidioConverter
     from resolve_recognizer import resolve_recognizer, shares_module
 except ImportError:
@@ -93,11 +94,25 @@ def main() -> None:
             "not yet present."
         ),
     )
+    parser.add_argument(
+        "--presidio-tests",
+        metavar="DIR",
+        help=(
+            "Used with --update-all: read Presidio's test modules for "
+            "tests/presidio_codegen/presidio_samples.json from a local "
+            "presidio-analyzer/tests checkout instead of downloading them"
+        ),
+    )
     args = parser.parse_args()
     entities_root = Path(args.entities_root)
 
     if args.update_all:
         update_all(entities_root, args.context_boost, add_new=args.add_new)
+        # The parity samples follow the pinned Presidio version, like the entities.
+        update_samples(
+            entities_root,
+            Path(args.presidio_tests) if args.presidio_tests else None,
+        )
         return
 
     if not args.recognizer:

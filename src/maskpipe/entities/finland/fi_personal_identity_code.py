@@ -16,7 +16,7 @@ _PATTERNS: list[Pattern] = [
         "pattern": [
             {
                 "TEXT": {
-                    "REGEX": r"\b(\d{6})([-+ABCDEFYXWVU])(\d{3})([0123456789ABCDEFHJKLMNPRSTUVWXY])\b"
+                    "REGEX": r"(?i)\b(\d{6})([-+ABCDEFYXWVU])(\d{3})([0123456789ABCDEFHJKLMNPRSTUVWXY])\b"
                 }
             }
         ],
@@ -26,7 +26,7 @@ _PATTERNS: list[Pattern] = [
         "pattern": [
             {
                 "TEXT": {
-                    "REGEX": r"(\d{6})([-+ABCDEFYXWVU])(\d{3})([0123456789ABCDEFHJKLMNPRSTUVWXY])"
+                    "REGEX": r"(?i)(\d{6})([-+ABCDEFYXWVU])(\d{3})([0123456789ABCDEFHJKLMNPRSTUVWXY])"
                 }
             }
         ],

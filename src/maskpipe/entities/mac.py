@@ -4,6 +4,11 @@ from spacy.tokens import Span
 
 from .entity import Entity
 
+# Hex pairs joined by colons, as one token: "DE", "BB:1C", "a1:b2:cc"
+_HEX_PAIRS = r"[0-9A-Fa-f]{2}(?::[0-9A-Fa-f]{2})*"
+_HEX_PIECE = rf"^{_HEX_PAIRS}$"
+_HEX_PIECE_OR_COLON = rf"^(?::|{_HEX_PAIRS})$"
+
 
 def _valid_mac(span: Span) -> bool:
     """
@@ -41,6 +46,18 @@ MAC_ADDRESS = Entity(
                         "REGEX": r"\b[0-9A-Fa-f]{2}([:-])(?:[0-9A-Fa-f]{2}\1){4}[0-9A-Fa-f]{2}\b"
                     }
                 }
+            ],
+        },
+        # Colon-separated with letter groups, which the tokenizer splits in
+        # irregular pieces ("DE" ":" "AD", or "BB:1C"): a run of hex-and-colon
+        # pieces with no space between them. The validator requires 12 hex digits.
+        {
+            "score": 0.75,
+            "pattern": [
+                {"TEXT": {"REGEX": _HEX_PIECE}, "SPACY": False},
+                {"TEXT": {"REGEX": _HEX_PIECE_OR_COLON}, "SPACY": False, "OP": "*"},
+                {"TEXT": ":", "SPACY": False},
+                {"TEXT": {"REGEX": _HEX_PIECE}},
             ],
         },
         # Cisco format: dot-separated groups of 4 hex digits

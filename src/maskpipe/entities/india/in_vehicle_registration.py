@@ -10,32 +10,49 @@ from maskpipe.entities.util import sanitize_value
 
 # BEGIN GENERATED: patterns
 _PATTERNS: list[Pattern] = [
-    {"score": 0.01, "pattern": [{"TEXT": {"REGEX": r"\b[A-Z]{1}(?!0000)[0-9]{4}\b"}}]},
-    {"score": 0.01, "pattern": [{"TEXT": {"REGEX": r"\b[A-Z]{2}(?!0000)\d{4}\b"}}]},
-    {"score": 0.01, "pattern": [{"TEXT": {"REGEX": r"\b(I)(?!00000)\d{5}\b"}}]},
-    {"score": 0.2, "pattern": [{"TEXT": {"REGEX": r"\b[A-Z]{3}(?!0000)\d{4}\b"}}]},
+    {
+        "score": 0.01,
+        "pattern": [{"TEXT": {"REGEX": r"(?i)\b[A-Z]{1}(?!0000)[0-9]{4}\b"}}],
+    },
+    {"score": 0.01, "pattern": [{"TEXT": {"REGEX": r"(?i)\b[A-Z]{2}(?!0000)\d{4}\b"}}]},
+    {"score": 0.01, "pattern": [{"TEXT": {"REGEX": r"(?i)\b(I)(?!00000)\d{5}\b"}}]},
+    {"score": 0.2, "pattern": [{"TEXT": {"REGEX": r"(?i)\b[A-Z]{3}(?!0000)\d{4}\b"}}]},
     {
         "score": 0.4,
-        "pattern": [{"TEXT": {"REGEX": r"\b\d{1,3}(CD|CC|UN)[1-9]{1}[0-9]{1,3}\b"}}],
-    },
-    {
-        "score": 0.5,
-        "pattern": [{"TEXT": {"REGEX": r"\b[A-Z]{2}\d{1}[A-Z]{1,3}(?!0000)\d{4}\b"}}],
-    },
-    {
-        "score": 0.5,
-        "pattern": [{"TEXT": {"REGEX": r"\b[A-Z]{2}\d{2}[A-Z]{1,2}(?!0000)\d{4}\b"}}],
-    },
-    {
-        "score": 0.85,
         "pattern": [
-            {"TEXT": {"REGEX": r"\b[2-9]{1}[1-9]{1}(BH)(?!0000)\d{4}[A-HJ-NP-Z]{2}\b"}}
+            {"TEXT": {"REGEX": r"(?i)\b\d{1,3}(CD|CC|UN)[1-9]{1}[0-9]{1,3}\b"}}
+        ],
+    },
+    {
+        "score": 0.5,
+        "pattern": [
+            {"TEXT": {"REGEX": r"(?i)\b[A-Z]{2}\d{1}[A-Z]{1,3}(?!0000)\d{4}\b"}}
+        ],
+    },
+    {
+        "score": 0.5,
+        "pattern": [
+            {"TEXT": {"REGEX": r"(?i)\b[A-Z]{2}\d{2}[A-Z]{1,2}(?!0000)\d{4}\b"}}
         ],
     },
     {
         "score": 0.85,
         "pattern": [
-            {"TEXT": {"REGEX": r"\b(?!00)\d{2}(A|B|C|D|E|F|H|K|P|R|X)\d{6}[A-Z]{1}\b"}}
+            {
+                "TEXT": {
+                    "REGEX": r"(?i)\b[2-9]{1}[1-9]{1}(BH)(?!0000)\d{4}[A-HJ-NP-Z]{2}\b"
+                }
+            }
+        ],
+    },
+    {
+        "score": 0.85,
+        "pattern": [
+            {
+                "TEXT": {
+                    "REGEX": r"(?i)\b(?!00)\d{2}(A|B|C|D|E|F|H|K|P|R|X)\d{6}[A-Z]{1}\b"
+                }
+            }
         ],
     },
 ]

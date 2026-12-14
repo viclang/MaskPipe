@@ -10,18 +10,21 @@ from maskpipe.entities.util import sanitize_value
 
 # BEGIN GENERATED: patterns
 _PATTERNS: list[Pattern] = [
-    {"score": 0.1, "pattern": [{"TEXT": {"REGEX": r"(?<!\d)\d{3}-\d{2}-\d{5}(?!\d)"}}]},
+    {
+        "score": 0.1,
+        "pattern": [{"TEXT": {"REGEX": r"(?i)(?<!\d)\d{3}-\d{2}-\d{5}(?!\d)"}}],
+    },
     {
         "score": 0.1,
         "pattern": [
-            {"TEXT": {"REGEX": r"\b(?<!\d)\d{3}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b(?<!\d)\d{3}\b"}},
             {"TEXT": "-"},
-            {"TEXT": {"REGEX": r"\b\d{2}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b\d{2}\b"}},
             {"TEXT": "-"},
-            {"TEXT": {"REGEX": r"\b\d{5}(?!\d)\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b\d{5}(?!\d)\b"}},
         ],
     },
-    {"score": 0.05, "pattern": [{"TEXT": {"REGEX": r"(?<!\d)\d{10}(?!\d)"}}]},
+    {"score": 0.05, "pattern": [{"TEXT": {"REGEX": r"(?i)(?<!\d)\d{10}(?!\d)"}}]},
 ]
 # END GENERATED: patterns
 

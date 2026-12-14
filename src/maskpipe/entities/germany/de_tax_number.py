@@ -7,30 +7,33 @@ from maskpipe.entities.entity import ContextPattern, Entity, Pattern
 
 # BEGIN GENERATED: patterns
 _PATTERNS: list[Pattern] = [
-    {"score": 0.5, "pattern": [{"TEXT": {"REGEX": r"\b(0[1-9]|1[0-6])\d{11}\b"}}]},
-    {"score": 0.4, "pattern": [{"TEXT": {"REGEX": r"(?<!\w)\d{3}/\d{3}/\d{5}(?!\w)"}}]},
+    {"score": 0.5, "pattern": [{"TEXT": {"REGEX": r"(?i)\b(0[1-9]|1[0-6])\d{11}\b"}}]},
+    {
+        "score": 0.4,
+        "pattern": [{"TEXT": {"REGEX": r"(?i)(?<!\w)\d{3}/\d{3}/\d{5}(?!\w)"}}],
+    },
     {
         "score": 0.4,
         "pattern": [
-            {"TEXT": {"REGEX": r"\b(?<!\w)\d{3}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b(?<!\w)\d{3}\b"}},
             {"TEXT": "/"},
-            {"TEXT": {"REGEX": r"\b\d{3}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b\d{3}\b"}},
             {"TEXT": "/"},
-            {"TEXT": {"REGEX": r"\b\d{5}(?!\w)\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b\d{5}(?!\w)\b"}},
         ],
     },
     {
         "score": 0.2,
-        "pattern": [{"TEXT": {"REGEX": r"(?<!\w)\d{2,3}/\d{3,4}/\d{4,5}(?!\w)"}}],
+        "pattern": [{"TEXT": {"REGEX": r"(?i)(?<!\w)\d{2,3}/\d{3,4}/\d{4,5}(?!\w)"}}],
     },
     {
         "score": 0.2,
         "pattern": [
-            {"TEXT": {"REGEX": r"\b(?<!\w)\d{2,3}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b(?<!\w)\d{2,3}\b"}},
             {"TEXT": "/"},
-            {"TEXT": {"REGEX": r"\b\d{3,4}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b\d{3,4}\b"}},
             {"TEXT": "/"},
-            {"TEXT": {"REGEX": r"\b\d{4,5}(?!\w)\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b\d{4,5}(?!\w)\b"}},
         ],
     },
 ]

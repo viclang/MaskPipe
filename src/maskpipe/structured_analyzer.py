@@ -71,18 +71,15 @@ class StructuredAnalyzer:
         if not data:
             return {}
 
-        if n is None:
-            first_values = next(iter(data.values()))
-            if not first_values:
-                return {}
-            n = len(first_values)
-
         rng = random.Random(random_state)
         results: dict[str, ColumnAnalysis] = {}
 
         for column, values in data.items():
             non_null_values = [v for v in values if v is not None and str(v).strip()]
-            sample_size = min(n, len(non_null_values))
+            # n=None analyses every non-null value of each column.
+            sample_size = (
+                len(non_null_values) if n is None else min(n, len(non_null_values))
+            )
             sampled_values = [str(v) for v in rng.sample(non_null_values, sample_size)]
 
             extracted = batch_extractor(sampled_values) if batch_extractor else None
@@ -210,8 +207,18 @@ class StructuredAnalyzer:
             include_entities=include_entities,
         )
 
+    def _pipeline_resolves_ents(self) -> bool:
+        """Whether the pipeline's conflict resolver decides the final doc.ents.
+
+        If so, doc.ents is exactly what the anonymizer masks, and an empty
+        doc.ents means every detection was rejected (e.g. below the threshold).
+        """
+        if not self.nlp.has_pipe("conflict_resolver"):
+            return False
+        return getattr(self.nlp.get_pipe("conflict_resolver"), "style", None) == "ent"
+
     def _process_doc(self, doc) -> tuple[set[str], list[EntityResult]]:
-        if doc.ents:
+        if doc.ents or self._pipeline_resolves_ents():
             ents = doc.ents
         else:
             raw_spans = doc.spans.get(self.spans_key, [])

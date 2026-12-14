@@ -11,9 +11,9 @@ from maskpipe.entities.entity import ContextPattern, Entity, Pattern
 _PATTERNS: list[Pattern] = [
     {
         "score": 0.05,
-        "pattern": [{"TEXT": {"REGEX": r"\b(\d{3}-\d{3}-\d{3}(-\d{3})?)\b"}}],
+        "pattern": [{"TEXT": {"REGEX": r"(?i)\b(\d{3}-\d{3}-\d{3}(-\d{3})?)\b"}}],
     },
-    {"score": 0.01, "pattern": [{"TEXT": {"REGEX": r"\b(\d{9}|\d{12})\b"}}]},
+    {"score": 0.01, "pattern": [{"TEXT": {"REGEX": r"(?i)\b(\d{9}|\d{12})\b"}}]},
 ]
 # END GENERATED: patterns
 
@@ -57,7 +57,7 @@ def _is_valid_tin(pattern_text: str) -> bool:
 
 def _validator(span: Span) -> bool:
     pattern_text = span.text
-    return not _is_valid_tin(pattern_text)
+    return _is_valid_tin(pattern_text)
 
 
 # END GENERATED: validator

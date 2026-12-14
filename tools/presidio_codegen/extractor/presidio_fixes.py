@@ -397,12 +397,20 @@ def has_super_calls(src: str) -> bool:
 
 
 class _ReturnFlipper(ast.NodeTransformer):
+    """Turn invalidate_result's answer (True = invalid) into a validator's
+    (True = valid)."""
+
     def visit_Return(self, node):
-        if isinstance(node.value, ast.Constant):
-            if node.value.value is True:
-                node.value = ast.Constant(value=False)
-            elif node.value.value is False:
-                node.value = ast.Constant(value=True)
+        if node.value is None or (
+            isinstance(node.value, ast.Constant) and node.value.value is None
+        ):
+            node.value = ast.Constant(value=True)  # falsy: not invalidated
+        elif isinstance(node.value, ast.Constant):
+            node.value = ast.Constant(value=not node.value.value)
+        elif isinstance(node.value, ast.UnaryOp) and isinstance(node.value.op, ast.Not):
+            node.value = node.value.operand
+        else:
+            node.value = ast.UnaryOp(op=ast.Not(), operand=node.value)
         return node
 
     def visit_FunctionDef(self, node):

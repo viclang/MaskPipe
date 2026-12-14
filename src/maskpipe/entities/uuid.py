@@ -14,7 +14,7 @@ _PATTERNS: list[Pattern] = [
         "pattern": [
             {
                 "TEXT": {
-                    "REGEX": r"\b[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}\b"
+                    "REGEX": r"(?i)\b[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}\b"
                 }
             }
         ],
@@ -22,15 +22,15 @@ _PATTERNS: list[Pattern] = [
     {
         "score": 0.5,
         "pattern": [
-            {"TEXT": {"REGEX": r"\b[0-9A-Fa-f]{8}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b[0-9A-Fa-f]{8}\b"}},
             {"TEXT": "-"},
-            {"TEXT": {"REGEX": r"\b[0-9A-Fa-f]{4}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b[0-9A-Fa-f]{4}\b"}},
             {"TEXT": "-"},
-            {"TEXT": {"REGEX": r"\b[0-9A-Fa-f]{4}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b[0-9A-Fa-f]{4}\b"}},
             {"TEXT": "-"},
-            {"TEXT": {"REGEX": r"\b[0-9A-Fa-f]{4}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b[0-9A-Fa-f]{4}\b"}},
             {"TEXT": "-"},
-            {"TEXT": {"REGEX": r"\b[0-9A-Fa-f]{12}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b[0-9A-Fa-f]{12}\b"}},
         ],
     },
 ]

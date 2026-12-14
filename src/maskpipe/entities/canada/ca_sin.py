@@ -9,10 +9,10 @@ from maskpipe.entities.entity import ContextPattern, Entity, Pattern
 
 # BEGIN GENERATED: patterns
 _PATTERNS: list[Pattern] = [
-    {"score": 0.05, "pattern": [{"TEXT": {"REGEX": r"\b[1-79]\d{8}\b"}}]},
+    {"score": 0.05, "pattern": [{"TEXT": {"REGEX": r"(?i)\b[1-79]\d{8}\b"}}]},
     {
         "score": 0.5,
-        "pattern": [{"TEXT": {"REGEX": r"\b[1-79]\d{2}([- ])\d{3}\1\d{3}\b"}}],
+        "pattern": [{"TEXT": {"REGEX": r"(?i)\b[1-79]\d{2}([- ])\d{3}\1\d{3}\b"}}],
     },
 ]
 # END GENERATED: patterns
@@ -56,7 +56,7 @@ def _luhn_valid(digits: str) -> bool:
 def _validator(span: Span) -> bool:
     pattern_text = span.text
     only_digits = "".join(c for c in pattern_text if c.isdigit())
-    return not _luhn_valid(only_digits)
+    return _luhn_valid(only_digits)
 
 
 # END GENERATED: validator

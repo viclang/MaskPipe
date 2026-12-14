@@ -1,0 +1,10518 @@
+{
+ "presidio_version": "2.2.366",
+ "entities": {
+  "maskpipe.entities.australia.au_abn:AU_ABN": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.australia.au_abn_recognizer.AuAbnRecognizer",
+   "source": "test_au_abn_recognizer.py",
+   "samples": [
+    {
+     "text": "51 824 753 556",
+     "expected": [
+      [
+       0,
+       14,
+       "51 824 753 556",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "51824753556",
+     "expected": [
+      [
+       0,
+       11,
+       "51824753556",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "52 824 753 556",
+     "expected": []
+    },
+    {
+     "text": "52824753556",
+     "expected": []
+    },
+    {
+     "text": "00000000560",
+     "expected": []
+    },
+    {
+     "text": "5282475355632",
+     "expected": []
+    },
+    {
+     "text": "52824753556AF",
+     "expected": []
+    },
+    {
+     "text": "51 824 753 5564",
+     "expected": []
+    },
+    {
+     "text": "123 456\n789",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.australia.au_acn:AU_ACN": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.australia.au_acn_recognizer.AuAcnRecognizer",
+   "source": "test_au_acn_recognizer.py",
+   "samples": [
+    {
+     "text": "000 000 019",
+     "expected": [
+      [
+       0,
+       11,
+       "000 000 019",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "005 499 981",
+     "expected": [
+      [
+       0,
+       11,
+       "005 499 981",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "006249976",
+     "expected": [
+      [
+       0,
+       9,
+       "006249976",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "000000180",
+     "expected": [
+      [
+       0,
+       9,
+       "000000180",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "824 753 557",
+     "expected": []
+    },
+    {
+     "text": "824753557",
+     "expected": []
+    },
+    {
+     "text": "5282475355632",
+     "expected": []
+    },
+    {
+     "text": "52824753556AF",
+     "expected": []
+    },
+    {
+     "text": "51 824 753 5564",
+     "expected": []
+    },
+    {
+     "text": "123 456\n789",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.australia.au_medicare:AU_MEDICARE": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.australia.au_medicare_recognizer.AuMedicareRecognizer",
+   "source": "test_au_medicare_recognizer.py",
+   "samples": [
+    {
+     "text": "2123 45670 1",
+     "expected": [
+      [
+       0,
+       12,
+       "2123 45670 1",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "2123456701",
+     "expected": [
+      [
+       0,
+       10,
+       "2123456701",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "2123 25870 1",
+     "expected": []
+    },
+    {
+     "text": "2123258701",
+     "expected": []
+    },
+    {
+     "text": "212345670221",
+     "expected": []
+    },
+    {
+     "text": "2123456702AF",
+     "expected": []
+    },
+    {
+     "text": "123 456\n789",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.australia.au_tfn:AU_TFN": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.australia.au_tfn_recognizer.AuTfnRecognizer",
+   "source": "test_au_tfn_recognizer.py",
+   "samples": [
+    {
+     "text": "876 543 210",
+     "expected": [
+      [
+       0,
+       11,
+       "876 543 210",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "876543210",
+     "expected": [
+      [
+       0,
+       9,
+       "876543210",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "824 753 557",
+     "expected": []
+    },
+    {
+     "text": "824753557",
+     "expected": []
+    },
+    {
+     "text": "5282475355632",
+     "expected": []
+    },
+    {
+     "text": "52824753556AF",
+     "expected": []
+    },
+    {
+     "text": "51 824 753 5564",
+     "expected": []
+    },
+    {
+     "text": "123 456\n789",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.canada.ca_postal_code:CA_POSTAL_CODE": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.canada.ca_postal_code_recognizer.CaPostalCodeRecognizer",
+   "source": "test_ca_postal_code_recognizer.py",
+   "samples": [
+    {
+     "text": "K1A 0A1",
+     "expected": [
+      [
+       0,
+       7,
+       "K1A 0A1",
+       0.3
+      ]
+     ]
+    },
+    {
+     "text": "K1A0A1",
+     "expected": [
+      [
+       0,
+       6,
+       "K1A0A1",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "k1a 0a1",
+     "expected": [
+      [
+       0,
+       7,
+       "k1a 0a1",
+       0.3
+      ]
+     ]
+    },
+    {
+     "text": "K1a 0A1",
+     "expected": [
+      [
+       0,
+       7,
+       "K1a 0A1",
+       0.3
+      ]
+     ]
+    },
+    {
+     "text": "K0A 0A1",
+     "expected": [
+      [
+       0,
+       7,
+       "K0A 0A1",
+       0.3
+      ]
+     ]
+    },
+    {
+     "text": "K1A 1W1",
+     "expected": [
+      [
+       0,
+       7,
+       "K1A 1W1",
+       0.3
+      ]
+     ]
+    },
+    {
+     "text": "K1A 1Z1",
+     "expected": [
+      [
+       0,
+       7,
+       "K1A 1Z1",
+       0.3
+      ]
+     ]
+    },
+    {
+     "text": "My postal code is K1A 0A1 thanks",
+     "expected": [
+      [
+       18,
+       25,
+       "K1A 0A1",
+       0.3
+      ]
+     ]
+    },
+    {
+     "text": "From K1A 0A1 to M5V 3A8",
+     "expected": [
+      [
+       5,
+       12,
+       "K1A 0A1",
+       0.3
+      ],
+      [
+       16,
+       23,
+       "M5V 3A8",
+       0.3
+      ]
+     ]
+    },
+    {
+     "text": "D1A 1A1",
+     "expected": []
+    },
+    {
+     "text": "F1A 1A1",
+     "expected": []
+    },
+    {
+     "text": "I1A 1A1",
+     "expected": []
+    },
+    {
+     "text": "O1A 1A1",
+     "expected": []
+    },
+    {
+     "text": "Q1A 1A1",
+     "expected": []
+    },
+    {
+     "text": "U1A 1A1",
+     "expected": []
+    },
+    {
+     "text": "W1A 1A1",
+     "expected": []
+    },
+    {
+     "text": "Z1A 1A1",
+     "expected": []
+    },
+    {
+     "text": "K1D 1A1",
+     "expected": []
+    },
+    {
+     "text": "K1A 1D1",
+     "expected": []
+    },
+    {
+     "text": "1A1 1A1",
+     "expected": []
+    },
+    {
+     "text": "K1A\n0A1",
+     "expected": []
+    },
+    {
+     "text": "XK1A0A1Y",
+     "expected": []
+    },
+    {
+     "text": "",
+     "expected": []
+    },
+    {
+     "text": "K1A  0A1",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.canada.ca_sin:CA_SIN": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.canada.ca_sin_recognizer.CaSinRecognizer",
+   "source": "test_ca_sin_recognizer.py",
+   "samples": [
+    {
+     "text": "130 692 544",
+     "expected": [
+      [
+       0,
+       11,
+       "130 692 544",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "435 418 165",
+     "expected": [
+      [
+       0,
+       11,
+       "435 418 165",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "948 584 792",
+     "expected": [
+      [
+       0,
+       11,
+       "948 584 792",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "347-677-452",
+     "expected": [
+      [
+       0,
+       11,
+       "347-677-452",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "731-530-150",
+     "expected": [
+      [
+       0,
+       11,
+       "731-530-150",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "130692544",
+     "expected": [
+      [
+       0,
+       9,
+       "130692544",
+       0.05
+      ]
+     ]
+    },
+    {
+     "text": "550090112",
+     "expected": [
+      [
+       0,
+       9,
+       "550090112",
+       0.05
+      ]
+     ]
+    },
+    {
+     "text": "my SIN is 130-692-544",
+     "expected": [
+      [
+       10,
+       21,
+       "130-692-544",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "mon NAS: 258 933 688",
+     "expected": [
+      [
+       9,
+       20,
+       "258 933 688",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "130 692 545",
+     "expected": []
+    },
+    {
+     "text": "130692545",
+     "expected": []
+    },
+    {
+     "text": "435-418-166",
+     "expected": []
+    },
+    {
+     "text": "046 454 286",
+     "expected": []
+    },
+    {
+     "text": "812 345 678",
+     "expected": []
+    },
+    {
+     "text": "111 111 111",
+     "expected": []
+    },
+    {
+     "text": "999 999 999",
+     "expected": []
+    },
+    {
+     "text": "046-454 286",
+     "expected": []
+    },
+    {
+     "text": "046 454-286",
+     "expected": []
+    },
+    {
+     "text": "13069254",
+     "expected": []
+    },
+    {
+     "text": "1306925440",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.finland.fi_personal_identity_code:FI_PERSONAL_IDENTITY_CODE": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.finland.fi_personal_identity_code_recognizer.FiPersonalIdentityCodeRecognizer",
+   "source": "test_fi_personal_identity_code_recognizer.py",
+   "samples": [
+    {
+     "text": "010594Y9032",
+     "expected": [
+      [
+       0,
+       11,
+       "010594Y9032",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "My personal identity code is: 010594Y9032. Thank you.",
+     "expected": [
+      [
+       30,
+       41,
+       "010594Y9032",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "010594Y9021",
+     "expected": [
+      [
+       0,
+       11,
+       "010594Y9021",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "020594X903P",
+     "expected": [
+      [
+       0,
+       11,
+       "020594X903P",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "020594X903P is my hetu.",
+     "expected": [
+      [
+       0,
+       11,
+       "020594X903P",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "020594X902N",
+     "expected": [
+      [
+       0,
+       11,
+       "020594X902N",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "Here's my henkilötunnus 020594X902N.",
+     "expected": [
+      [
+       24,
+       35,
+       "020594X902N",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "030594W903B",
+     "expected": [
+      [
+       0,
+       11,
+       "030594W903B",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "My finnish id code is030594W903B.",
+     "expected": [
+      [
+       21,
+       32,
+       "030594W903B",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "030694W9024",
+     "expected": [
+      [
+       0,
+       11,
+       "030694W9024",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "040594V9030",
+     "expected": [
+      [
+       0,
+       11,
+       "040594V9030",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "040594V902Y",
+     "expected": [
+      [
+       0,
+       11,
+       "040594V902Y",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "050594U903M",
+     "expected": [
+      [
+       0,
+       11,
+       "050594U903M",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "050594U902L",
+     "expected": [
+      [
+       0,
+       11,
+       "050594U902L",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "010516B903X",
+     "expected": [
+      [
+       0,
+       11,
+       "010516B903X",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "010516B902W",
+     "expected": [
+      [
+       0,
+       11,
+       "010516B902W",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "020516C903K",
+     "expected": [
+      [
+       0,
+       11,
+       "020516C903K",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "020516C902J",
+     "expected": [
+      [
+       0,
+       11,
+       "020516C902J",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "030516D9037",
+     "expected": [
+      [
+       0,
+       11,
+       "030516D9037",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "030516D9026",
+     "expected": [
+      [
+       0,
+       11,
+       "030516D9026",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "010501E9032",
+     "expected": [
+      [
+       0,
+       11,
+       "010501E9032",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "020502E902X",
+     "expected": [
+      [
+       0,
+       11,
+       "020502E902X",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "020503F9037",
+     "expected": [
+      [
+       0,
+       11,
+       "020503F9037",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "020504A902E",
+     "expected": [
+      [
+       0,
+       11,
+       "020504A902E",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "020504B904H",
+     "expected": [
+      [
+       0,
+       11,
+       "020504B904H",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "131052-308T",
+     "expected": [
+      [
+       0,
+       11,
+       "131052-308T",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "131052-308t",
+     "expected": [
+      [
+       0,
+       11,
+       "131052-308t",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "020504a902e",
+     "expected": [
+      [
+       0,
+       11,
+       "020504a902e",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "111111-111A",
+     "expected": []
+    },
+    {
+     "text": "111111+110G",
+     "expected": []
+    },
+    {
+     "text": "311190-1111",
+     "expected": []
+    },
+    {
+     "text": "310289-211C",
+     "expected": []
+    },
+    {
+     "text": "012245A110G",
+     "expected": []
+    },
+    {
+     "text": "010324A110G",
+     "expected": []
+    },
+    {
+     "text": "131052/308T",
+     "expected": []
+    },
+    {
+     "text": "131052:308T",
+     "expected": []
+    },
+    {
+     "text": "131052.308T",
+     "expected": []
+    },
+    {
+     "text": "290200+311B",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.germany.de_bsnr:DE_BSNR": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.germany.de_bsnr_recognizer.DeBsnrRecognizer",
+   "source": "test_de_bsnr_recognizer.py",
+   "samples": [
+    {
+     "text": "021234568",
+     "expected": [
+      [
+       0,
+       9,
+       "021234568",
+       0.2
+      ]
+     ]
+    },
+    {
+     "text": "521234567",
+     "expected": [
+      [
+       0,
+       9,
+       "521234567",
+       0.2
+      ]
+     ]
+    },
+    {
+     "text": "711234567",
+     "expected": [
+      [
+       0,
+       9,
+       "711234567",
+       0.2
+      ]
+     ]
+    },
+    {
+     "text": "351234567",
+     "expected": [
+      [
+       0,
+       9,
+       "351234567",
+       0.2
+      ]
+     ]
+    },
+    {
+     "text": "Betriebsstättennummer: 021234568",
+     "expected": [
+      [
+       23,
+       32,
+       "021234568",
+       0.2
+      ]
+     ]
+    },
+    {
+     "text": "BSNR 711234567 der Praxis.",
+     "expected": [
+      [
+       5,
+       14,
+       "711234567",
+       0.2
+      ]
+     ]
+    },
+    {
+     "text": "991234567",
+     "expected": [
+      [
+       0,
+       9,
+       "991234567",
+       0.2
+      ]
+     ]
+    },
+    {
+     "text": "051234567",
+     "expected": [
+      [
+       0,
+       9,
+       "051234567",
+       0.2
+      ]
+     ]
+    },
+    {
+     "text": "000000000",
+     "expected": []
+    },
+    {
+     "text": "02123456",
+     "expected": []
+    },
+    {
+     "text": "0212345689",
+     "expected": []
+    },
+    {
+     "text": "02123456A",
+     "expected": []
+    },
+    {
+     "text": "741234567",
+     "expected": [
+      [
+       0,
+       9,
+       "741234567",
+       0.2
+      ]
+     ]
+    }
+   ]
+  },
+  "maskpipe.entities.germany.de_fuehrerschein:DE_FUEHRERSCHEIN": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.germany.de_fuehrerschein_recognizer.DeFuehrerscheinRecognizer",
+   "source": "test_de_fuehrerschein_recognizer.py",
+   "samples": [
+    {
+     "text": "BO12345678A",
+     "expected": [
+      [
+       0,
+       11,
+       "BO12345678A",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "MU12345678B",
+     "expected": [
+      [
+       0,
+       11,
+       "MU12345678B",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "HH98765432C",
+     "expected": [
+      [
+       0,
+       11,
+       "HH98765432C",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "KO12345678X",
+     "expected": [
+      [
+       0,
+       11,
+       "KO12345678X",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "DO98765432Z",
+     "expected": [
+      [
+       0,
+       11,
+       "DO98765432Z",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "GE123456780",
+     "expected": [
+      [
+       0,
+       11,
+       "GE123456780",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "MU123456785",
+     "expected": [
+      [
+       0,
+       11,
+       "MU123456785",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "Führerscheinnummer: BO12345678A",
+     "expected": [
+      [
+       20,
+       31,
+       "BO12345678A",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "Fahrerlaubnis MU12345678B wurde ausgestellt.",
+     "expected": [
+      [
+       14,
+       25,
+       "MU12345678B",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "mu12345678b",
+     "expected": [
+      [
+       0,
+       11,
+       "mu12345678b",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "BO12345678",
+     "expected": []
+    },
+    {
+     "text": "BO12345678AB",
+     "expected": []
+    },
+    {
+     "text": "12345678901",
+     "expected": []
+    },
+    {
+     "text": "B12345678A",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.germany.de_handelsregister:DE_HANDELSREGISTER": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.germany.de_handelsregister_recognizer.DeHandelsregisterRecognizer",
+   "source": "test_de_handelsregister_recognizer.py",
+   "samples": [
+    {
+     "text": "HRB 123456",
+     "expected": [
+      [
+       0,
+       10,
+       "HRB 123456",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "HRB 1",
+     "expected": [
+      [
+       0,
+       5,
+       "HRB 1",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "HRB123456",
+     "expected": [
+      [
+       0,
+       9,
+       "HRB123456",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "HRA 12345",
+     "expected": [
+      [
+       0,
+       9,
+       "HRA 12345",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "HRA12345",
+     "expected": [
+      [
+       0,
+       8,
+       "HRA12345",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "Amtsgericht München HRB 12345.",
+     "expected": [
+      [
+       20,
+       29,
+       "HRB 12345",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "eingetragen im HRA 99999 Köln",
+     "expected": [
+      [
+       15,
+       24,
+       "HRA 99999",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "Handelsregisternummer: HRB 123456",
+     "expected": [
+      [
+       23,
+       33,
+       "HRB 123456",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "HRB 999999",
+     "expected": [
+      [
+       0,
+       10,
+       "HRB 999999",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "HRC 12345",
+     "expected": []
+    },
+    {
+     "text": "HR 12345",
+     "expected": []
+    },
+    {
+     "text": "HRB 1234567",
+     "expected": []
+    },
+    {
+     "text": "hrb 12345",
+     "expected": [
+      [
+       0,
+       9,
+       "hrb 12345",
+       0.5
+      ]
+     ]
+    }
+   ]
+  },
+  "maskpipe.entities.germany.de_health_insurance:DE_HEALTH_INSURANCE": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.germany.de_health_insurance_recognizer.DeHealthInsuranceRecognizer",
+   "source": "test_de_health_insurance_recognizer.py",
+   "samples": [
+    {
+     "text": "A000500015",
+     "expected": [
+      [
+       0,
+       10,
+       "A000500015",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "C000500021",
+     "expected": [
+      [
+       0,
+       10,
+       "C000500021",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "A123456780",
+     "expected": [
+      [
+       0,
+       10,
+       "A123456780",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "M123456785",
+     "expected": [
+      [
+       0,
+       10,
+       "M123456785",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "B123456782",
+     "expected": [
+      [
+       0,
+       10,
+       "B123456782",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "Z000000005",
+     "expected": [
+      [
+       0,
+       10,
+       "Z000000005",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "Z999999997",
+     "expected": [
+      [
+       0,
+       10,
+       "Z999999997",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "Krankenkasse KVNR: A123456780",
+     "expected": [
+      [
+       19,
+       29,
+       "A123456780",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "eGK-Nummer M123456785 bitte angeben.",
+     "expected": [
+      [
+       11,
+       21,
+       "M123456785",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "A123456787",
+     "expected": []
+    },
+    {
+     "text": "M123456789",
+     "expected": []
+    },
+    {
+     "text": "1123456780",
+     "expected": []
+    },
+    {
+     "text": "a123456780",
+     "expected": [
+      [
+       0,
+       10,
+       "a123456780",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "A12345678",
+     "expected": []
+    },
+    {
+     "text": "A1234567890",
+     "expected": []
+    },
+    {
+     "text": "A000500010",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.germany.de_id_card:DE_ID_CARD": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.germany.de_id_card_recognizer.DeIdCardRecognizer",
+   "source": "test_de_id_card_recognizer.py",
+   "samples": [
+    {
+     "text": "L01X00T44",
+     "expected": [
+      [
+       0,
+       9,
+       "L01X00T44",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "C01234565",
+     "expected": [
+      [
+       0,
+       9,
+       "C01234565",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "CZ6311T03",
+     "expected": [
+      [
+       0,
+       9,
+       "CZ6311T03",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "G00000002",
+     "expected": [
+      [
+       0,
+       9,
+       "G00000002",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "Personalausweis: L01X00T44.",
+     "expected": [
+      [
+       17,
+       26,
+       "L01X00T44",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "l01x00t44",
+     "expected": [
+      [
+       0,
+       9,
+       "l01x00t44",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "T22000129",
+     "expected": [
+      [
+       0,
+       9,
+       "T22000129",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "T00000000",
+     "expected": [
+      [
+       0,
+       9,
+       "T00000000",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "T99999999",
+     "expected": [
+      [
+       0,
+       9,
+       "T99999999",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "Ausweis Nr. T22000129 gültig bis 2025.",
+     "expected": [
+      [
+       12,
+       21,
+       "T22000129",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "t22000129",
+     "expected": [
+      [
+       0,
+       9,
+       "t22000129",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "L01X00T47",
+     "expected": []
+    },
+    {
+     "text": "C01234567",
+     "expected": []
+    },
+    {
+     "text": "T2200012",
+     "expected": []
+    },
+    {
+     "text": "T220001290",
+     "expected": []
+    },
+    {
+     "text": "123456789",
+     "expected": []
+    },
+    {
+     "text": "L01X00T4",
+     "expected": []
+    },
+    {
+     "text": "L01X00T440",
+     "expected": []
+    },
+    {
+     "text": "L01X00T4A",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.germany.de_kfz:DE_KFZ": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.germany.de_kfz_recognizer.DeKfzRecognizer",
+   "source": "test_de_kfz_recognizer.py",
+   "samples": [
+    {
+     "text": "B AB 1234",
+     "expected": [
+      [
+       0,
+       9,
+       "B AB 1234",
+       0.3
+      ]
+     ]
+    },
+    {
+     "text": "M XY 999",
+     "expected": [
+      [
+       0,
+       8,
+       "M XY 999",
+       0.3
+      ]
+     ]
+    },
+    {
+     "text": "HH AB 1234",
+     "expected": [
+      [
+       0,
+       10,
+       "HH AB 1234",
+       0.3
+      ]
+     ]
+    },
+    {
+     "text": "KA EF 12H",
+     "expected": [
+      [
+       0,
+       9,
+       "KA EF 12H",
+       0.3
+      ]
+     ]
+    },
+    {
+     "text": "S AB 12E",
+     "expected": [
+      [
+       0,
+       8,
+       "S AB 12E",
+       0.3
+      ]
+     ]
+    },
+    {
+     "text": "MIL E 1234",
+     "expected": [
+      [
+       0,
+       10,
+       "MIL E 1234",
+       0.3
+      ]
+     ]
+    },
+    {
+     "text": "MIL EF 1234E",
+     "expected": [
+      [
+       0,
+       12,
+       "MIL EF 1234E",
+       0.3
+      ]
+     ]
+    },
+    {
+     "text": "B-AB-1234",
+     "expected": [
+      [
+       0,
+       9,
+       "B-AB-1234",
+       0.3
+      ]
+     ]
+    },
+    {
+     "text": "M-XY-999",
+     "expected": [
+      [
+       0,
+       8,
+       "M-XY-999",
+       0.3
+      ]
+     ]
+    },
+    {
+     "text": "HH-AB-1234",
+     "expected": [
+      [
+       0,
+       10,
+       "HH-AB-1234",
+       0.3
+      ]
+     ]
+    },
+    {
+     "text": "Das Fahrzeug mit Kennzeichen B AB 1234 wurde gesehen.",
+     "expected": [
+      [
+       29,
+       38,
+       "B AB 1234",
+       0.3
+      ]
+     ]
+    },
+    {
+     "text": "Kennzeichen: HH-AB-1234.",
+     "expected": [
+      [
+       13,
+       23,
+       "HH-AB-1234",
+       0.3
+      ]
+     ]
+    },
+    {
+     "text": "b ab 1234",
+     "expected": [
+      [
+       0,
+       9,
+       "b ab 1234",
+       0.3
+      ]
+     ]
+    },
+    {
+     "text": "m xy 999",
+     "expected": [
+      [
+       0,
+       8,
+       "m xy 999",
+       0.3
+      ]
+     ]
+    },
+    {
+     "text": "BAB1234",
+     "expected": []
+    },
+    {
+     "text": "B 1234",
+     "expected": []
+    },
+    {
+     "text": "BXYZ AB 1234",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.germany.de_lanr:DE_LANR": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.germany.de_lanr_recognizer.DeLanrRecognizer",
+   "source": "test_de_lanr_recognizer.py",
+   "samples": [
+    {
+     "text": "123456601",
+     "expected": [
+      [
+       0,
+       9,
+       "123456601",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "234567701",
+     "expected": [
+      [
+       0,
+       9,
+       "234567701",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "100000601",
+     "expected": [
+      [
+       0,
+       9,
+       "100000601",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "987654401",
+     "expected": [
+      [
+       0,
+       9,
+       "987654401",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "555555501",
+     "expected": [
+      [
+       0,
+       9,
+       "555555501",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "999999901",
+     "expected": [
+      [
+       0,
+       9,
+       "999999901",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "LANR: 123456601 des behandelnden Arztes.",
+     "expected": [
+      [
+       6,
+       15,
+       "123456601",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "Arztnummer 987654401 auf dem Rezept.",
+     "expected": [
+      [
+       11,
+       20,
+       "987654401",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "123456901",
+     "expected": []
+    },
+    {
+     "text": "234567601",
+     "expected": []
+    },
+    {
+     "text": "100000401",
+     "expected": []
+    },
+    {
+     "text": "12345660",
+     "expected": []
+    },
+    {
+     "text": "1234566010",
+     "expected": []
+    },
+    {
+     "text": "12345660a",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.germany.de_passport:DE_PASSPORT": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.germany.de_passport_recognizer.DePassportRecognizer",
+   "source": "test_de_passport_recognizer.py",
+   "samples": [
+    {
+     "text": "C01234565",
+     "expected": [
+      [
+       0,
+       9,
+       "C01234565",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "F12345671",
+     "expected": [
+      [
+       0,
+       9,
+       "F12345671",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "L01X00T44",
+     "expected": [
+      [
+       0,
+       9,
+       "L01X00T44",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "CZ6311T03",
+     "expected": [
+      [
+       0,
+       9,
+       "CZ6311T03",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "G00000002",
+     "expected": [
+      [
+       0,
+       9,
+       "G00000002",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "C01X00T41",
+     "expected": [
+      [
+       0,
+       9,
+       "C01X00T41",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "Reisepass C01234565 ausgestellt am 01.01.2020.",
+     "expected": [
+      [
+       10,
+       19,
+       "C01234565",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "Pass-Nr.: F12345671",
+     "expected": [
+      [
+       10,
+       19,
+       "F12345671",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "C01234567",
+     "expected": []
+    },
+    {
+     "text": "F12345678",
+     "expected": []
+    },
+    {
+     "text": "L01X00T47",
+     "expected": []
+    },
+    {
+     "text": "c01234565",
+     "expected": [
+      [
+       0,
+       9,
+       "c01234565",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "C0123456",
+     "expected": []
+    },
+    {
+     "text": "C012345678",
+     "expected": []
+    },
+    {
+     "text": "901234567",
+     "expected": []
+    },
+    {
+     "text": "C0123456A",
+     "expected": []
+    },
+    {
+     "text": "A01234567",
+     "expected": []
+    },
+    {
+     "text": "IOQSUBDE1",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.germany.de_plz:DE_PLZ": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.germany.de_plz_recognizer.DePlzRecognizer",
+   "source": "test_de_plz_recognizer.py",
+   "samples": [
+    {
+     "text": "10115",
+     "expected": [
+      [
+       0,
+       5,
+       "10115",
+       0.05
+      ]
+     ]
+    },
+    {
+     "text": "80331",
+     "expected": [
+      [
+       0,
+       5,
+       "80331",
+       0.05
+      ]
+     ]
+    },
+    {
+     "text": "22085",
+     "expected": [
+      [
+       0,
+       5,
+       "22085",
+       0.05
+      ]
+     ]
+    },
+    {
+     "text": "01001",
+     "expected": [
+      [
+       0,
+       5,
+       "01001",
+       0.05
+      ]
+     ]
+    },
+    {
+     "text": "99998",
+     "expected": [
+      [
+       0,
+       5,
+       "99998",
+       0.05
+      ]
+     ]
+    },
+    {
+     "text": "PLZ: 10115",
+     "expected": [
+      [
+       5,
+       10,
+       "10115",
+       0.05
+      ]
+     ]
+    },
+    {
+     "text": "Postleitzahl 80331 München",
+     "expected": [
+      [
+       13,
+       18,
+       "80331",
+       0.05
+      ]
+     ]
+    },
+    {
+     "text": "00000",
+     "expected": []
+    },
+    {
+     "text": "01000",
+     "expected": []
+    },
+    {
+     "text": "99999",
+     "expected": []
+    },
+    {
+     "text": "101150",
+     "expected": []
+    },
+    {
+     "text": "1011",
+     "expected": []
+    },
+    {
+     "text": "PLZ 80331",
+     "expected": [
+      [
+       4,
+       9,
+       "80331",
+       0.05
+      ]
+     ]
+    }
+   ]
+  },
+  "maskpipe.entities.germany.de_social_security:DE_SOCIAL_SECURITY": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.germany.de_social_security_recognizer.DeSocialSecurityRecognizer",
+   "source": "test_de_social_security_recognizer.py",
+   "samples": [
+    {
+     "text": "15070649C103",
+     "expected": [
+      [
+       0,
+       12,
+       "15070649C103",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "65070803A019",
+     "expected": [
+      [
+       0,
+       12,
+       "65070803A019",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "20151090B023",
+     "expected": [
+      [
+       0,
+       12,
+       "20151090B023",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "38551285K051",
+     "expected": [
+      [
+       0,
+       12,
+       "38551285K051",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "RVNR: 15070649C103 laut Sozialversicherungsausweis.",
+     "expected": [
+      [
+       6,
+       18,
+       "15070649C103",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "15070649C100",
+     "expected": []
+    },
+    {
+     "text": "65070803A012",
+     "expected": []
+    },
+    {
+     "text": "15070049C103",
+     "expected": []
+    },
+    {
+     "text": "15071349C103",
+     "expected": []
+    },
+    {
+     "text": "150706491103",
+     "expected": []
+    },
+    {
+     "text": "15070649C10",
+     "expected": []
+    },
+    {
+     "text": "15070649C1030",
+     "expected": []
+    },
+    {
+     "text": "65070803A018",
+     "expected": []
+    },
+    {
+     "text": "15420649C103",
+     "expected": []
+    },
+    {
+     "text": "15850649C103",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.germany.de_tax_id:DE_TAX_ID": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.germany.de_tax_id_recognizer.DeTaxIdRecognizer",
+   "source": "test_de_tax_id_recognizer.py",
+   "samples": [
+    {
+     "text": "12345678903",
+     "expected": [
+      [
+       0,
+       11,
+       "12345678903",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "98765432106",
+     "expected": [
+      [
+       0,
+       11,
+       "98765432106",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "Meine Steuer-ID: 12345678903.",
+     "expected": [
+      [
+       17,
+       28,
+       "12345678903",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "IdNr. 98765432106 liegt vor.",
+     "expected": [
+      [
+       6,
+       17,
+       "98765432106",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "12345678901",
+     "expected": []
+    },
+    {
+     "text": "98765432100",
+     "expected": []
+    },
+    {
+     "text": "02345678901",
+     "expected": []
+    },
+    {
+     "text": "1234567890",
+     "expected": []
+    },
+    {
+     "text": "123456789030",
+     "expected": []
+    },
+    {
+     "text": "11111111111",
+     "expected": []
+    },
+    {
+     "text": "11112345678",
+     "expected": []
+    },
+    {
+     "text": "02345678903",
+     "expected": []
+    },
+    {
+     "text": "abcdefghijk",
+     "expected": []
+    },
+    {
+     "text": "12222234567",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.germany.de_tax_number:DE_TAX_NUMBER": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.germany.de_tax_number_recognizer.DeTaxNumberRecognizer",
+   "source": "test_de_tax_number_recognizer.py",
+   "samples": [
+    {
+     "text": "0281508150123",
+     "expected": [
+      [
+       0,
+       13,
+       "0281508150123",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "0981508150999",
+     "expected": [
+      [
+       0,
+       13,
+       "0981508150999",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "1681508150001",
+     "expected": [
+      [
+       0,
+       13,
+       "1681508150001",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "0181508150000",
+     "expected": [
+      [
+       0,
+       13,
+       "0181508150000",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "1781508150001",
+     "expected": []
+    },
+    {
+     "text": "0081508150001",
+     "expected": []
+    },
+    {
+     "text": "028150815012",
+     "expected": []
+    },
+    {
+     "text": "123/456/78901",
+     "expected": [
+      [
+       0,
+       13,
+       "123/456/78901",
+       0.4
+      ]
+     ]
+    },
+    {
+     "text": "987/654/32100",
+     "expected": [
+      [
+       0,
+       13,
+       "987/654/32100",
+       0.4
+      ]
+     ]
+    },
+    {
+     "text": "12/345/6789",
+     "expected": [
+      [
+       0,
+       11,
+       "12/345/6789",
+       0.2
+      ]
+     ]
+    },
+    {
+     "text": "12/3456/7890",
+     "expected": [
+      [
+       0,
+       12,
+       "12/3456/7890",
+       0.2
+      ]
+     ]
+    },
+    {
+     "text": "123/3456/7890",
+     "expected": [
+      [
+       0,
+       13,
+       "123/3456/7890",
+       0.2
+      ]
+     ]
+    },
+    {
+     "text": "Steuernummer: 0981508150999 wurde vergeben.",
+     "expected": [
+      [
+       14,
+       27,
+       "0981508150999",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "St.-Nr. 123/456/78901 bitte angeben.",
+     "expected": [
+      [
+       8,
+       21,
+       "123/456/78901",
+       0.4
+      ]
+     ]
+    }
+   ]
+  },
+  "maskpipe.entities.germany.de_vat_id:DE_VAT_ID": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.germany.de_vat_id_recognizer.DeVatIdRecognizer",
+   "source": "test_de_vat_id_recognizer.py",
+   "samples": [
+    {
+     "text": "DE136695976",
+     "expected": [
+      [
+       0,
+       11,
+       "DE136695976",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "DE129273398",
+     "expected": [
+      [
+       0,
+       11,
+       "DE129273398",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "DE123456788",
+     "expected": [
+      [
+       0,
+       11,
+       "DE123456788",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "DE111111117",
+     "expected": [
+      [
+       0,
+       11,
+       "DE111111117",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "USt-IdNr.: DE136695976",
+     "expected": [
+      [
+       11,
+       22,
+       "DE136695976",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "Bitte angeben: DE129273398 auf der Rechnung.",
+     "expected": [
+      [
+       15,
+       26,
+       "DE129273398",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "DE123456789",
+     "expected": [
+      [
+       0,
+       11,
+       "DE123456789",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "DE987654321",
+     "expected": [
+      [
+       0,
+       11,
+       "DE987654321",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "DE100000001",
+     "expected": [
+      [
+       0,
+       11,
+       "DE100000001",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "de136695976",
+     "expected": [
+      [
+       0,
+       11,
+       "de136695976",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "AT123456789",
+     "expected": []
+    },
+    {
+     "text": "FR12345678901",
+     "expected": []
+    },
+    {
+     "text": "DE12345678",
+     "expected": []
+    },
+    {
+     "text": "DE1234567890",
+     "expected": []
+    },
+    {
+     "text": "DE 136 695 976",
+     "expected": [
+      [
+       0,
+       14,
+       "DE 136 695 976",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "DE 129 273 398",
+     "expected": [
+      [
+       0,
+       14,
+       "DE 129 273 398",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "DE 136695976",
+     "expected": [
+      [
+       0,
+       12,
+       "DE 136695976",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "DE-136-695-976",
+     "expected": [
+      [
+       0,
+       14,
+       "DE-136-695-976",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "DE.136.695.976",
+     "expected": [
+      [
+       0,
+       14,
+       "DE.136.695.976",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "DE 136-695.976",
+     "expected": [
+      [
+       0,
+       14,
+       "DE 136-695.976",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "de 136 695 976",
+     "expected": [
+      [
+       0,
+       14,
+       "de 136 695 976",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "Rechnung USt-IdNr. DE 136 695 976 von Beispiel GmbH",
+     "expected": [
+      [
+       19,
+       33,
+       "DE 136 695 976",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "de 136-695.976",
+     "expected": [
+      [
+       0,
+       14,
+       "de 136-695.976",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "",
+     "expected": []
+    },
+    {
+     "text": "DEabcdefghi",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.india.in_aadhaar:IN_AADHAAR": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.india.in_aadhaar_recognizer.InAadhaarRecognizer",
+   "source": "test_in_aadhaar_recognizer.py",
+   "samples": [
+    {
+     "text": "123456789012",
+     "expected": []
+    },
+    {
+     "text": "312345678909",
+     "expected": [
+      [
+       0,
+       12,
+       "312345678909",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "399876543211",
+     "expected": [
+      [
+       0,
+       12,
+       "399876543211",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "1234 5678 9012",
+     "expected": []
+    },
+    {
+     "text": "3123 4567 8909",
+     "expected": [
+      [
+       0,
+       14,
+       "3123 4567 8909",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "3998 7654 3211",
+     "expected": [
+      [
+       0,
+       14,
+       "3998 7654 3211",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "1234-5678-9012",
+     "expected": []
+    },
+    {
+     "text": "3123-4567-8909",
+     "expected": [
+      [
+       0,
+       14,
+       "3123-4567-8909",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "3998-7654-3211",
+     "expected": [
+      [
+       0,
+       14,
+       "3998-7654-3211",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "1234:5678:9012",
+     "expected": []
+    },
+    {
+     "text": "3123:4567:8909",
+     "expected": [
+      [
+       0,
+       14,
+       "3123:4567:8909",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "3998:7654:3211",
+     "expected": [
+      [
+       0,
+       14,
+       "3998:7654:3211",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "My Aadhaar number is 400123456787 with a lot of text beyond it",
+     "expected": [
+      [
+       21,
+       33,
+       "400123456787",
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "maskpipe.entities.india.in_gstin:IN_GSTIN": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.india.in_gstin_recognizer.InGstinRecognizer",
+   "source": "test_in_gstin_recognizer.py",
+   "samples": [
+    {
+     "text": "27ABCDE1234F1Z5",
+     "expected": [
+      [
+       0,
+       15,
+       "27ABCDE1234F1Z5",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "07PQRST6789K1Z2",
+     "expected": [
+      [
+       0,
+       15,
+       "07PQRST6789K1Z2",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "01ABCDE1234F1Z5",
+     "expected": [
+      [
+       0,
+       15,
+       "01ABCDE1234F1Z5",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "37ABCDE1234F1Z5",
+     "expected": [
+      [
+       0,
+       15,
+       "37ABCDE1234F1Z5",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "My GSTIN number is 27ABCDE1234F1Z5 for business registration",
+     "expected": [
+      [
+       19,
+       34,
+       "27ABCDE1234F1Z5",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "GST registration: 07PQRST6789K1Z2",
+     "expected": [
+      [
+       18,
+       33,
+       "07PQRST6789K1Z2",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "Tax identification GSTIN: 01ABCDE1234F1Z5",
+     "expected": [
+      [
+       26,
+       41,
+       "01ABCDE1234F1Z5",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "GSTINs: 27ABCDE1234F1Z5 and 07PQRST6789K1Z2",
+     "expected": [
+      [
+       8,
+       23,
+       "27ABCDE1234F1Z5",
+       1.0
+      ],
+      [
+       28,
+       43,
+       "07PQRST6789K1Z2",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "27ABCDE1234F1Z",
+     "expected": []
+    },
+    {
+     "text": "27ABCDE1234F1Z55",
+     "expected": []
+    },
+    {
+     "text": "00ABCDE1234F1Z5",
+     "expected": []
+    },
+    {
+     "text": "38ABCDE1234F1Z5",
+     "expected": []
+    },
+    {
+     "text": "27ABCDE1234F1Y5",
+     "expected": []
+    },
+    {
+     "text": "",
+     "expected": []
+    },
+    {
+     "text": "123456789012345",
+     "expected": []
+    },
+    {
+     "text": "ABCDEFGHIJKLMNO",
+     "expected": []
+    },
+    {
+     "text": "ABCDE1234F",
+     "expected": []
+    },
+    {
+     "text": "PQRST6789K",
+     "expected": []
+    },
+    {
+     "text": "ABCD1234F",
+     "expected": []
+    },
+    {
+     "text": "ABCDE12345F",
+     "expected": []
+    },
+    {
+     "text": "12345ABCDE",
+     "expected": []
+    },
+    {
+     "text": "ABCDE1234",
+     "expected": []
+    },
+    {
+     "text": "27-ABCDE-1234-F1-Z5",
+     "expected": []
+    },
+    {
+     "text": "27 ABCDE 1234 F1 Z5",
+     "expected": []
+    },
+    {
+     "text": "The company GSTIN is 27ABCDE1234F1Z5 for tax purposes",
+     "expected": [
+      [
+       21,
+       36,
+       "27ABCDE1234F1Z5",
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "maskpipe.entities.india.in_pan:IN_PAN": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.india.in_pan_recognizer.InPanRecognizer",
+   "source": "test_in_pan_recognizer.py",
+   "samples": [
+    {
+     "text": "AAASA1111R",
+     "expected": [
+      [
+       0,
+       10,
+       "AAASA1111R",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "ABCPD1234Z",
+     "expected": [
+      [
+       0,
+       10,
+       "ABCPD1234Z",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "ABCND1234Z",
+     "expected": [
+      [
+       0,
+       10,
+       "ABCND1234Z",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "A1111DFSFS",
+     "expected": [
+      [
+       0,
+       10,
+       "A1111DFSFS",
+       0.01
+      ]
+     ]
+    },
+    {
+     "text": "ABCD1234",
+     "expected": []
+    },
+    {
+     "text": "My PAN number is ABBPM4567S with a lot of text beyond it",
+     "expected": [
+      [
+       17,
+       27,
+       "ABBPM4567S",
+       0.5
+      ]
+     ]
+    }
+   ]
+  },
+  "maskpipe.entities.india.in_passport:IN_PASSPORT": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.india.in_passport_recognizer.InPassportRecognizer",
+   "source": "test_in_passport_recognizer.py",
+   "samples": [
+    {
+     "text": "A3456781",
+     "expected": [
+      [
+       0,
+       8,
+       "A3456781",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "B3097651",
+     "expected": [
+      [
+       0,
+       8,
+       "B3097651",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "C3590543",
+     "expected": [
+      [
+       0,
+       8,
+       "C3590543",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "my passport number is T3569075",
+     "expected": [
+      [
+       22,
+       30,
+       "T3569075",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "passport number: J6932157",
+     "expected": [
+      [
+       17,
+       25,
+       "J6932157",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "b0097650",
+     "expected": []
+    },
+    {
+     "text": "my passport number is T356907",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.india.in_vehicle_registration:IN_VEHICLE_REGISTRATION": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.india.in_vehicle_registration_recognizer.InVehicleRegistrationRecognizer",
+   "source": "test_in_vehicle_registration_recognizer.py",
+   "samples": [
+    {
+     "text": "KA53ME3456",
+     "expected": [
+      [
+       0,
+       10,
+       "KA53ME3456",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "KA99ME3456",
+     "expected": [
+      [
+       0,
+       10,
+       "KA99ME3456",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "MN2412",
+     "expected": [
+      [
+       0,
+       6,
+       "MN2412",
+       0.01
+      ]
+     ]
+    },
+    {
+     "text": "MCX1243",
+     "expected": [
+      [
+       0,
+       7,
+       "MCX1243",
+       0.2
+      ]
+     ]
+    },
+    {
+     "text": "I15432",
+     "expected": [
+      [
+       0,
+       6,
+       "I15432",
+       0.01
+      ]
+     ]
+    },
+    {
+     "text": "DL3CJI0001",
+     "expected": [
+      [
+       0,
+       10,
+       "DL3CJI0001",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "DL01CA1234",
+     "expected": [
+      [
+       0,
+       10,
+       "DL01CA1234",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "GJ09AB1234",
+     "expected": [
+      [
+       0,
+       10,
+       "GJ09AB1234",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "ABNE123456",
+     "expected": []
+    },
+    {
+     "text": "My Bike's registration number is OD02BA2341 with a lot of text beyond",
+     "expected": [
+      [
+       33,
+       43,
+       "OD02BA2341",
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "maskpipe.entities.india.in_voter:IN_VOTER": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.india.in_voter_recognizer.InVoterRecognizer",
+   "source": "test_in_voter_recognizer.py",
+   "samples": [
+    {
+     "text": "KSD1287349",
+     "expected": [
+      [
+       0,
+       10,
+       "KSD1287349",
+       0.4
+      ]
+     ]
+    },
+    {
+     "text": "my voter: DBJ2289013",
+     "expected": [
+      [
+       10,
+       20,
+       "DBJ2289013",
+       0.4
+      ]
+     ]
+    },
+    {
+     "text": "uzb2345117",
+     "expected": [
+      [
+       0,
+       10,
+       "uzb2345117",
+       0.3
+      ]
+     ]
+    },
+    {
+     "text": "this MUP5632811",
+     "expected": [
+      [
+       5,
+       15,
+       "MUP5632811",
+       0.3
+      ]
+     ]
+    },
+    {
+     "text": "You can vote with your CPJ4467918 number",
+     "expected": [
+      [
+       23,
+       33,
+       "CPJ4467918",
+       0.4
+      ]
+     ]
+    },
+    {
+     "text": "zxdf8923q1",
+     "expected": []
+    },
+    {
+     "text": "A8923571WZ",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.italy.it_driver_license:IT_DRIVER_LICENSE": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.italy.it_driver_license_recognizer.ItDriverLicenseRecognizer",
+   "source": "test_it_driver_license_recognizer.py",
+   "samples": [
+    {
+     "text": "AA0123456B",
+     "expected": [
+      [
+       0,
+       10,
+       "AA0123456B",
+       0.2
+      ]
+     ]
+    },
+    {
+     "text": "AA0123456B and AA0123456B",
+     "expected": [
+      [
+       0,
+       10,
+       "AA0123456B",
+       0.2
+      ],
+      [
+       15,
+       25,
+       "AA0123456B",
+       0.2
+      ]
+     ]
+    },
+    {
+     "text": "U1H00B000C",
+     "expected": [
+      [
+       0,
+       10,
+       "U1H00B000C",
+       0.2
+      ]
+     ]
+    },
+    {
+     "text": "U1H00A000B",
+     "expected": []
+    },
+    {
+     "text": "990123456B",
+     "expected": []
+    },
+    {
+     "text": "U1K711J11M",
+     "expected": [
+      [
+       0,
+       10,
+       "U1K711J11M",
+       0.2
+      ]
+     ]
+    },
+    {
+     "text": "license U1K711J11M here",
+     "expected": [
+      [
+       8,
+       18,
+       "U1K711J11M",
+       0.2
+      ]
+     ]
+    }
+   ]
+  },
+  "maskpipe.entities.italy.it_fiscal_code:IT_FISCAL_CODE": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.italy.it_fiscal_code_recognizer.ItFiscalCodeRecognizer",
+   "source": "test_it_fiscal_code_recognizer.py",
+   "samples": [
+    {
+     "text": "AAAAAA00B11C333Y",
+     "expected": [
+      [
+       0,
+       16,
+       "AAAAAA00B11C333Y",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "AAAAAA00B11C333N",
+     "expected": [
+      [
+       0,
+       16,
+       "AAAAAA00B11C333N",
+       0.3
+      ]
+     ]
+    },
+    {
+     "text": "AAAAAA - 00B11C333N",
+     "expected": []
+    },
+    {
+     "text": "A55AAA00B11C333N",
+     "expected": []
+    },
+    {
+     "text": "AAAAAA00B11C333Y and AAAAAA00B11C333N",
+     "expected": [
+      [
+       0,
+       16,
+       "AAAAAA00B11C333Y",
+       1.0
+      ],
+      [
+       21,
+       37,
+       "AAAAAA00B11C333N",
+       0.3
+      ]
+     ]
+    }
+   ]
+  },
+  "maskpipe.entities.italy.it_identity_card:IT_IDENTITY_CARD": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.italy.it_identity_card_recognizer.ItIdentityCardRecognizer",
+   "source": "test_it_identity_card_recognizer.py",
+   "samples": [
+    {
+     "text": "AA1234567 aa 1234567",
+     "expected": [
+      [
+       0,
+       9,
+       "AA1234567",
+       0.01
+      ],
+      [
+       10,
+       20,
+       "aa 1234567",
+       0.01
+      ]
+     ]
+    },
+    {
+     "text": "1234567Aa",
+     "expected": [
+      [
+       0,
+       9,
+       "1234567Aa",
+       0.01
+      ]
+     ]
+    },
+    {
+     "text": "AA12345aa",
+     "expected": [
+      [
+       0,
+       9,
+       "AA12345aa",
+       0.01
+      ]
+     ]
+    }
+   ]
+  },
+  "maskpipe.entities.italy.it_passport:IT_PASSPORT": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.italy.it_passport_recognizer.ItPassportRecognizer",
+   "source": "test_it_passport_recognizer.py",
+   "samples": [
+    {
+     "text": "AA1234567",
+     "expected": [
+      [
+       0,
+       9,
+       "AA1234567",
+       0.01
+      ]
+     ]
+    },
+    {
+     "text": "aa7654321",
+     "expected": [
+      [
+       0,
+       9,
+       "aa7654321",
+       0.01
+      ]
+     ]
+    }
+   ]
+  },
+  "maskpipe.entities.italy.it_vat_code:IT_VAT_CODE": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.italy.it_vat_code.ItVatCodeRecognizer",
+   "source": "test_it_vat_code_recognizer.py",
+   "samples": [
+    {
+     "text": "00000000000",
+     "expected": []
+    },
+    {
+     "text": "00000000001",
+     "expected": []
+    },
+    {
+     "text": "01333550323",
+     "expected": [
+      [
+       0,
+       11,
+       "01333550323",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "00000000000 and 01333550323",
+     "expected": [
+      [
+       16,
+       27,
+       "01333550323",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "01333550_323",
+     "expected": [
+      [
+       0,
+       12,
+       "01333550_323",
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "maskpipe.entities.korea.kr_brn:KR_BRN": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.korea.kr_brn_recognizer.KrBrnRecognizer",
+   "source": "test_kr_brn_recognizer.py",
+   "samples": [
+    {
+     "text": "104-86-56659",
+     "expected": [
+      [
+       0,
+       12,
+       "104-86-56659",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "1048656659",
+     "expected": [
+      [
+       0,
+       10,
+       "1048656659",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "104-82-13138",
+     "expected": [
+      [
+       0,
+       12,
+       "104-82-13138",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "My BRN is 1048656659",
+     "expected": [
+      [
+       10,
+       20,
+       "1048656659",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "104-86-56658",
+     "expected": []
+    },
+    {
+     "text": "110-81-4127",
+     "expected": []
+    },
+    {
+     "text": "110-81-412722",
+     "expected": []
+    },
+    {
+     "text": "110-81-4127A",
+     "expected": []
+    },
+    {
+     "text": "123-45-67890",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.korea.kr_driver_license:KR_DRIVER_LICENSE": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.korea.kr_driver_license_recognizer.KrDriverLicenseRecognizer",
+   "source": "test_kr_driver_license_recognizer.py",
+   "samples": [
+    {
+     "text": "11-22-123456-12",
+     "expected": [
+      [
+       0,
+       15,
+       "11-22-123456-12",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "112212345612",
+     "expected": [
+      [
+       0,
+       12,
+       "112212345612",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "My license is 13-22-123456-12",
+     "expected": [
+      [
+       14,
+       29,
+       "13-22-123456-12",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "28 22 123456 12",
+     "expected": [
+      [
+       0,
+       15,
+       "28 22 123456 12",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "99-22-123456-12",
+     "expected": []
+    },
+    {
+     "text": "11-22-12345-12",
+     "expected": []
+    },
+    {
+     "text": "11-22-123456-1",
+     "expected": []
+    },
+    {
+     "text": "11-22-123A56-12",
+     "expected": []
+    },
+    {
+     "text": "111-22-123456-12",
+     "expected": []
+    },
+    {
+     "text": "11-22-123456-123",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.korea.kr_frn:KR_FRN": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.korea.kr_frn_recognizer.KrFrnRecognizer",
+   "source": "test_kr_frn_recognizer.py",
+   "samples": [
+    {
+     "text": "911124-5678901",
+     "expected": [
+      [
+       0,
+       14,
+       "911124-5678901",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "9111245678901",
+     "expected": [
+      [
+       0,
+       13,
+       "9111245678901",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "000505-7637892",
+     "expected": [
+      [
+       0,
+       14,
+       "000505-7637892",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "0005056637892",
+     "expected": [
+      [
+       0,
+       13,
+       "0005056637892",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "His Korean FRN is 911124-5678901",
+     "expected": [
+      [
+       18,
+       32,
+       "911124-5678901",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "911124-5678906",
+     "expected": [
+      [
+       0,
+       14,
+       "911124-5678906",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "9111245678906",
+     "expected": [
+      [
+       0,
+       13,
+       "9111245678906",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "050912-6000012",
+     "expected": [
+      [
+       0,
+       14,
+       "050912-6000012",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "0509126000012",
+     "expected": [
+      [
+       0,
+       13,
+       "0509126000012",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "His FRN is 9111245678906",
+     "expected": [
+      [
+       11,
+       24,
+       "9111245678906",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "001332-1234567",
+     "expected": []
+    },
+    {
+     "text": "0013321234567",
+     "expected": []
+    },
+    {
+     "text": "960121+1021413",
+     "expected": []
+    },
+    {
+     "text": "960111-10214131",
+     "expected": []
+    },
+    {
+     "text": "960303-0021413",
+     "expected": []
+    },
+    {
+     "text": "760413-1212134",
+     "expected": []
+    },
+    {
+     "text": "000402-2214431",
+     "expected": []
+    },
+    {
+     "text": "051102-9234110",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.korea.kr_passport:KR_PASSPORT": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.korea.kr_passport_recognizer.KrPassportRecognizer",
+   "source": "test_kr_passport_recognizer.py",
+   "samples": [
+    {
+     "text": "M123A4567",
+     "expected": [
+      [
+       0,
+       9,
+       "M123A4567",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "m456B7890",
+     "expected": [
+      [
+       0,
+       9,
+       "m456B7890",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "d789C1234",
+     "expected": [
+      [
+       0,
+       9,
+       "d789C1234",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "S012D5678",
+     "expected": [
+      [
+       0,
+       9,
+       "S012D5678",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "M345E9012",
+     "expected": [
+      [
+       0,
+       9,
+       "M345E9012",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "M678f3456",
+     "expected": [
+      [
+       0,
+       9,
+       "M678f3456",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "M901g7890",
+     "expected": [
+      [
+       0,
+       9,
+       "M901g7890",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "My passport number is M123A4567",
+     "expected": [
+      [
+       22,
+       31,
+       "M123A4567",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "Korean passport: M456B7890",
+     "expected": [
+      [
+       17,
+       26,
+       "M456B7890",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "여권번호는 M789C1234입니다",
+     "expected": [
+      [
+       6,
+       15,
+       "M789C1234",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "M12345678",
+     "expected": [
+      [
+       0,
+       9,
+       "M12345678",
+       0.05
+      ]
+     ]
+    },
+    {
+     "text": "m87654321",
+     "expected": [
+      [
+       0,
+       9,
+       "m87654321",
+       0.05
+      ]
+     ]
+    },
+    {
+     "text": "d11223344",
+     "expected": [
+      [
+       0,
+       9,
+       "d11223344",
+       0.05
+      ]
+     ]
+    },
+    {
+     "text": "s99887766",
+     "expected": [
+      [
+       0,
+       9,
+       "s99887766",
+       0.05
+      ]
+     ]
+    },
+    {
+     "text": "My old passport M12345678",
+     "expected": [
+      [
+       16,
+       25,
+       "M12345678",
+       0.05
+      ]
+     ]
+    },
+    {
+     "text": "대한민국 여권 S87654321",
+     "expected": [
+      [
+       8,
+       17,
+       "S87654321",
+       0.05
+      ]
+     ]
+    },
+    {
+     "text": "M123A4567 and M456B7890",
+     "expected": [
+      [
+       0,
+       9,
+       "M123A4567",
+       0.1
+      ],
+      [
+       14,
+       23,
+       "M456B7890",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "A123B4567",
+     "expected": []
+    },
+    {
+     "text": "M12A4567",
+     "expected": []
+    },
+    {
+     "text": "M1234A567",
+     "expected": []
+    },
+    {
+     "text": "M123AB567",
+     "expected": []
+    },
+    {
+     "text": "M123A456",
+     "expected": []
+    },
+    {
+     "text": "M123A45678",
+     "expected": []
+    },
+    {
+     "text": "M1234567",
+     "expected": []
+    },
+    {
+     "text": "M123456789",
+     "expected": []
+    },
+    {
+     "text": "123A4567",
+     "expected": []
+    },
+    {
+     "text": "MM123A4567",
+     "expected": []
+    },
+    {
+     "text": "M123 A4567",
+     "expected": []
+    },
+    {
+     "text": "M123-A4567",
+     "expected": []
+    },
+    {
+     "text": "",
+     "expected": []
+    },
+    {
+     "text": "passport",
+     "expected": []
+    },
+    {
+     "text": "M123a456",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.korea.kr_rrn:KR_RRN": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.korea.kr_rrn_recognizer.KrRrnRecognizer",
+   "source": "test_kr_rrn_recognizer.py",
+   "samples": [
+    {
+     "text": "960121-1234567",
+     "expected": [
+      [
+       0,
+       14,
+       "960121-1234567",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "9601211234567",
+     "expected": [
+      [
+       0,
+       13,
+       "9601211234567",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "000505-3637892",
+     "expected": [
+      [
+       0,
+       14,
+       "000505-3637892",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "0005053637892",
+     "expected": [
+      [
+       0,
+       13,
+       "0005053637892",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "His Korean RRN is 960121-1234567",
+     "expected": [
+      [
+       18,
+       32,
+       "960121-1234567",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "960121-1021413",
+     "expected": [
+      [
+       0,
+       14,
+       "960121-1021413",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "9601211021413",
+     "expected": [
+      [
+       0,
+       13,
+       "9601211021413",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "050912-2000019",
+     "expected": [
+      [
+       0,
+       14,
+       "050912-2000019",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "0509122000019",
+     "expected": [
+      [
+       0,
+       13,
+       "0509122000019",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "His RRN is 9601211021413",
+     "expected": [
+      [
+       11,
+       24,
+       "9601211021413",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "001332-1234567",
+     "expected": []
+    },
+    {
+     "text": "0013321234567",
+     "expected": []
+    },
+    {
+     "text": "960121+1021413",
+     "expected": []
+    },
+    {
+     "text": "960111-10214131",
+     "expected": []
+    },
+    {
+     "text": "960303-0021413",
+     "expected": []
+    },
+    {
+     "text": "760413-5212134",
+     "expected": []
+    },
+    {
+     "text": "000402-6214431",
+     "expected": []
+    },
+    {
+     "text": "051102-9234110",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.nigeria.ng_nin:NG_NIN": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.nigeria.ng_nin_recognizer.NgNinRecognizer",
+   "source": "test_ng_nin_recognizer.py",
+   "samples": [
+    {
+     "text": "12345678901",
+     "expected": []
+    },
+    {
+     "text": "1234567890",
+     "expected": []
+    },
+    {
+     "text": "123456789012",
+     "expected": []
+    },
+    {
+     "text": "1234567890a",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.nigeria.ng_vehicle_registration:NG_VEHICLE_REGISTRATION": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.nigeria.ng_vehicle_registration_recognizer.NgVehicleRegistrationRecognizer",
+   "source": "test_ng_vehicle_registration_recognizer.py",
+   "samples": [
+    {
+     "text": "APP-456CV",
+     "expected": [
+      [
+       0,
+       9,
+       "APP-456CV",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "ABJ-001AA",
+     "expected": [
+      [
+       0,
+       9,
+       "ABJ-001AA",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "KJA-999PZ",
+     "expected": [
+      [
+       0,
+       9,
+       "KJA-999PZ",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "APP 456CV",
+     "expected": [
+      [
+       0,
+       9,
+       "APP 456CV",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "APP456CV",
+     "expected": [
+      [
+       0,
+       8,
+       "APP456CV",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "The plate number is ABJ-123XY for this vehicle",
+     "expected": [
+      [
+       20,
+       29,
+       "ABJ-123XY",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "Plates: APP-456CV and KJA-999PZ",
+     "expected": [
+      [
+       8,
+       17,
+       "APP-456CV",
+       0.5
+      ],
+      [
+       22,
+       31,
+       "KJA-999PZ",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "app-456cv",
+     "expected": [
+      [
+       0,
+       9,
+       "app-456cv",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "AB-1234CD",
+     "expected": []
+    },
+    {
+     "text": "123-456AB",
+     "expected": []
+    },
+    {
+     "text": "AB-12CD",
+     "expected": []
+    },
+    {
+     "text": "ABCD-123EF",
+     "expected": []
+    },
+    {
+     "text": "",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.philippines.ph_passport:PH_PASSPORT": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.philippines.ph_passport_recognizer.PhPassportRecognizer",
+   "source": "test_ph_passport_recognizer.py",
+   "samples": [
+    {
+     "text": "P1234567A",
+     "expected": [
+      [
+       0,
+       9,
+       "P1234567A",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "Z0000000Z",
+     "expected": [
+      [
+       0,
+       9,
+       "Z0000000Z",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "EB1234567",
+     "expected": [
+      [
+       0,
+       9,
+       "EB1234567",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "AA0000000",
+     "expected": [
+      [
+       0,
+       9,
+       "AA0000000",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "p1234567a",
+     "expected": [
+      [
+       0,
+       9,
+       "p1234567a",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "eb1234567",
+     "expected": [
+      [
+       0,
+       9,
+       "eb1234567",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "My Philippine passport number is P1234567A.",
+     "expected": [
+      [
+       33,
+       42,
+       "P1234567A",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "Passport: EB1234567 is valid.",
+     "expected": [
+      [
+       10,
+       19,
+       "EB1234567",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "P1234567A and EB1234567",
+     "expected": [
+      [
+       0,
+       9,
+       "P1234567A",
+       0.1
+      ],
+      [
+       14,
+       23,
+       "EB1234567",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "P123456A",
+     "expected": []
+    },
+    {
+     "text": "P12345678A",
+     "expected": []
+    },
+    {
+     "text": "E1234567",
+     "expected": []
+    },
+    {
+     "text": "EB12345678",
+     "expected": []
+    },
+    {
+     "text": "EB 1234567",
+     "expected": []
+    },
+    {
+     "text": "P1234567 A",
+     "expected": []
+    },
+    {
+     "text": "1234567A",
+     "expected": []
+    },
+    {
+     "text": "",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.philippines.ph_tin:PH_TIN": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.philippines.ph_tin_recognizer.PhTinRecognizer",
+   "source": "test_ph_tin_recognizer.py",
+   "samples": [
+    {
+     "text": "My TIN is 000-123-456-000",
+     "expected": [
+      [
+       10,
+       25,
+       "000-123-456-000",
+       0.05
+      ]
+     ]
+    },
+    {
+     "text": "TIN: 000123456",
+     "expected": [
+      [
+       5,
+       14,
+       "000123456",
+       0.01
+      ]
+     ]
+    },
+    {
+     "text": "BIR TIN: 000123456000",
+     "expected": [
+      [
+       9,
+       21,
+       "000123456000",
+       0.01
+      ]
+     ]
+    },
+    {
+     "text": "Tax ID: 000-123-456-001",
+     "expected": [
+      [
+       8,
+       23,
+       "000-123-456-001",
+       0.05
+      ]
+     ]
+    },
+    {
+     "text": "TIN 000-123-456",
+     "expected": [
+      [
+       4,
+       15,
+       "000-123-456",
+       0.05
+      ]
+     ]
+    },
+    {
+     "text": "Invalid TIN 000-123-457-000",
+     "expected": []
+    },
+    {
+     "text": "Not a TIN 123456789",
+     "expected": []
+    },
+    {
+     "text": "Invalid TIN 600-000-000",
+     "expected": []
+    },
+    {
+     "text": "TIN: 000-123-456-000",
+     "expected": [
+      [
+       5,
+       20,
+       "000-123-456-000",
+       0.05
+      ]
+     ]
+    },
+    {
+     "text": "Please use 000-123-456-000 as your ID",
+     "expected": [
+      [
+       11,
+       26,
+       "000-123-456-000",
+       0.05
+      ]
+     ]
+    }
+   ]
+  },
+  "maskpipe.entities.philippines.ph_umid:PH_UMID": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.philippines.ph_umid_recognizer.PhUmidRecognizer",
+   "source": "test_ph_umid_recognizer.py",
+   "samples": [
+    {
+     "text": "0111-1234567-8",
+     "expected": [
+      [
+       0,
+       14,
+       "0111-1234567-8",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "0000-0000000-0",
+     "expected": [
+      [
+       0,
+       14,
+       "0000-0000000-0",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "001112345678",
+     "expected": [
+      [
+       0,
+       12,
+       "001112345678",
+       0.3
+      ]
+     ]
+    },
+    {
+     "text": "My UMID number is 0111-1234567-8",
+     "expected": [
+      [
+       18,
+       32,
+       "0111-1234567-8",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "UMID: 001112345678",
+     "expected": [
+      [
+       6,
+       18,
+       "001112345678",
+       0.3
+      ]
+     ]
+    },
+    {
+     "text": "CRN: 0111-1234567-8",
+     "expected": [
+      [
+       5,
+       19,
+       "0111-1234567-8",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "philhealth 001112345678",
+     "expected": [
+      [
+       11,
+       23,
+       "001112345678",
+       0.3
+      ]
+     ]
+    },
+    {
+     "text": "gsis 0111-1234567-8",
+     "expected": [
+      [
+       5,
+       19,
+       "0111-1234567-8",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "sss: 0111-1234567-8",
+     "expected": [
+      [
+       5,
+       19,
+       "0111-1234567-8",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "pag-ibig 0111-1234567-8",
+     "expected": [
+      [
+       9,
+       23,
+       "0111-1234567-8",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "umid card 0111-1234567-8",
+     "expected": [
+      [
+       10,
+       24,
+       "0111-1234567-8",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "unified multi-purpose id 0111-1234567-8",
+     "expected": [
+      [
+       25,
+       39,
+       "0111-1234567-8",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "unified multipurpose id 0111-1234567-8",
+     "expected": [
+      [
+       24,
+       38,
+       "0111-1234567-8",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "common reference number 0111-1234567-8",
+     "expected": [
+      [
+       24,
+       38,
+       "0111-1234567-8",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "1234-1234567-8",
+     "expected": [
+      [
+       0,
+       14,
+       "1234-1234567-8",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "9999-9999999-9",
+     "expected": [
+      [
+       0,
+       14,
+       "9999-9999999-9",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "123456789012",
+     "expected": [
+      [
+       0,
+       12,
+       "123456789012",
+       0.3
+      ]
+     ]
+    },
+    {
+     "text": "987654321098",
+     "expected": [
+      [
+       0,
+       12,
+       "987654321098",
+       0.3
+      ]
+     ]
+    },
+    {
+     "text": "12345",
+     "expected": []
+    },
+    {
+     "text": "1234567890123",
+     "expected": []
+    },
+    {
+     "text": "hello world",
+     "expected": []
+    },
+    {
+     "text": "0111-123456-8",
+     "expected": []
+    },
+    {
+     "text": "0111-12345678-8",
+     "expected": []
+    },
+    {
+     "text": "011-1234567-8",
+     "expected": []
+    },
+    {
+     "text": "01111-1234567-8",
+     "expected": []
+    },
+    {
+     "text": "0111-1234567-89",
+     "expected": []
+    },
+    {
+     "text": "0111-1234567-",
+     "expected": []
+    },
+    {
+     "text": "-1234567-8",
+     "expected": []
+    },
+    {
+     "text": "0111 1234567 8",
+     "expected": []
+    },
+    {
+     "text": "0111.1234567.8",
+     "expected": []
+    },
+    {
+     "text": "First: 0111-1234567-8, Second: 001112345678",
+     "expected": [
+      [
+       7,
+       21,
+       "0111-1234567-8",
+       0.5
+      ],
+      [
+       31,
+       43,
+       "001112345678",
+       0.3
+      ]
+     ]
+    },
+    {
+     "text": "0000-0000000-0 and 1111-1111111-1",
+     "expected": [
+      [
+       0,
+       14,
+       "0000-0000000-0",
+       0.5
+      ],
+      [
+       19,
+       33,
+       "1111-1111111-1",
+       0.5
+      ]
+     ]
+    }
+   ]
+  },
+  "maskpipe.entities.poland.pl_pesel:PL_PESEL": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.poland.pl_pesel_recognizer.PlPeselRecognizer",
+   "source": "test_pl_pesel_recognizer.py",
+   "samples": [
+    {
+     "text": "44051401458",
+     "expected": [
+      [
+       0,
+       11,
+       "44051401458",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "My pesel is 44051401458.",
+     "expected": [
+      [
+       12,
+       23,
+       "44051401458",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "02070803628",
+     "expected": [
+      [
+       0,
+       11,
+       "02070803628",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "11111111116",
+     "expected": [
+      [
+       0,
+       11,
+       "11111111116",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "44051401459",
+     "expected": []
+    },
+    {
+     "text": "85040812345",
+     "expected": []
+    },
+    {
+     "text": "1111321111",
+     "expected": []
+    },
+    {
+     "text": "11110021111",
+     "expected": []
+    },
+    {
+     "text": "11-11-11-11114",
+     "expected": []
+    },
+    {
+     "text": "4405140145",
+     "expected": []
+    },
+    {
+     "text": "440514014588",
+     "expected": [
+      [
+       0,
+       11,
+       "44051401458",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "4405140145A",
+     "expected": []
+    },
+    {
+     "text": "44-051401458",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.singapore.sg_fin:SG_NRIC_FIN": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.singapore.sg_fin_recognizer.SgFinRecognizer",
+   "source": "test_sg_fin_recognizer.py",
+   "samples": [
+    {
+     "text": "S2740116C",
+     "expected": [
+      [
+       0,
+       9,
+       "S2740116C",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "T1234567Z",
+     "expected": [
+      [
+       0,
+       9,
+       "T1234567Z",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "F2346401L",
+     "expected": [
+      [
+       0,
+       9,
+       "F2346401L",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "G1122144L",
+     "expected": [
+      [
+       0,
+       9,
+       "G1122144L",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "M4332674T",
+     "expected": [
+      [
+       0,
+       9,
+       "M4332674T",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "S9108268C T7572225C",
+     "expected": [
+      [
+       0,
+       9,
+       "S9108268C",
+       0.5
+      ],
+      [
+       10,
+       19,
+       "T7572225C",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "NRIC S2740116C was processed",
+     "expected": [
+      [
+       5,
+       14,
+       "S2740116C",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "A1234567Z",
+     "expected": [
+      [
+       0,
+       9,
+       "A1234567Z",
+       0.3
+      ]
+     ]
+    },
+    {
+     "text": "B1234567Z",
+     "expected": [
+      [
+       0,
+       9,
+       "B1234567Z",
+       0.3
+      ]
+     ]
+    },
+    {
+     "text": "PA12348L",
+     "expected": []
+    },
+    {
+     "text": "",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.singapore.sg_uen:SG_UEN": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.singapore.sg_uen_recognizer.SgUenRecognizer",
+   "source": "test_sg_uen_recognizer.py",
+   "samples": [
+    {
+     "text": "53125226D",
+     "expected": [
+      [
+       0,
+       9,
+       "53125226D",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "201434292D",
+     "expected": [
+      [
+       0,
+       10,
+       "201434292D",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "T16RF0037C",
+     "expected": [
+      [
+       0,
+       10,
+       "T16RF0037C",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "S57TU0392K",
+     "expected": [
+      [
+       0,
+       10,
+       "S57TU0392K",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "R16RF0037F",
+     "expected": [
+      [
+       0,
+       10,
+       "R16RF0037F",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "53125226D 201434292D S57TU0392K",
+     "expected": [
+      [
+       0,
+       9,
+       "53125226D",
+       1.0
+      ],
+      [
+       10,
+       20,
+       "201434292D",
+       1.0
+      ],
+      [
+       21,
+       31,
+       "S57TU0392K",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "UEN 53125226D was processed",
+     "expected": [
+      [
+       4,
+       13,
+       "53125226D",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "53125226d",
+     "expected": [
+      [
+       0,
+       9,
+       "53125226d",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "t16rf0037c",
+     "expected": [
+      [
+       0,
+       10,
+       "t16rf0037c",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "53125226",
+     "expected": []
+    },
+    {
+     "text": "",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.south_africa.za_company_registration:ZA_COMPANY_REGISTRATION": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.south_africa.za_company_registration_recognizer.ZaCompanyRegistrationRecognizer",
+   "source": "test_za_company_registration_recognizer.py",
+   "samples": [
+    {
+     "text": "2009/199240/23",
+     "expected": [
+      [
+       0,
+       14,
+       "2009/199240/23",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "2014/256030/07",
+     "expected": [
+      [
+       0,
+       14,
+       "2014/256030/07",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "CIPC registration 2020/804826/07",
+     "expected": [
+      [
+       18,
+       32,
+       "2020/804826/07",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "CK2001/123456",
+     "expected": [
+      [
+       0,
+       13,
+       "CK2001/123456",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "Close corporation CK1998/654321 registered.",
+     "expected": [
+      [
+       18,
+       31,
+       "CK1998/654321",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "99/199240/23",
+     "expected": []
+    },
+    {
+     "text": "2009/19924/23",
+     "expected": []
+    },
+    {
+     "text": "2009/199240/234",
+     "expected": []
+    },
+    {
+     "text": "hello world",
+     "expected": []
+    },
+    {
+     "text": "K2010/654321",
+     "expected": [
+      [
+       0,
+       12,
+       "K2010/654321",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "AB2001/123456",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.south_africa.za_driver_license:ZA_DRIVER_LICENSE": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.south_africa.za_driver_license_recognizer.ZaDriverLicenseRecognizer",
+   "source": "test_za_driver_license_recognizer.py",
+   "samples": [
+    {
+     "text": "60390002CGBV",
+     "expected": [
+      [
+       0,
+       12,
+       "60390002CGBV",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "4024048D4P60",
+     "expected": [
+      [
+       0,
+       12,
+       "4024048D4P60",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "30040008X6Z6",
+     "expected": [
+      [
+       0,
+       12,
+       "30040008X6Z6",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "4046048YPC9T",
+     "expected": [
+      [
+       0,
+       12,
+       "4046048YPC9T",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "Driving licence number 114500482HFF on file.",
+     "expected": [
+      [
+       23,
+       35,
+       "114500482HFF",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "eNaTIS licence 40260039Y068",
+     "expected": [
+      [
+       15,
+       27,
+       "40260039Y068",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "8001015009087",
+     "expected": []
+    },
+    {
+     "text": "60390002",
+     "expected": []
+    },
+    {
+     "text": "ABCDEFGHIJK",
+     "expected": []
+    },
+    {
+     "text": "ABC1234567890",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.south_africa.za_id_number:ZA_ID_NUMBER": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.south_africa.za_id_number_recognizer.ZaIdNumberRecognizer",
+   "source": "test_za_id_number_recognizer.py",
+   "samples": [
+    {
+     "text": "8001015009087",
+     "expected": [
+      [
+       0,
+       13,
+       "8001015009087",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "8001015000086",
+     "expected": [
+      [
+       0,
+       13,
+       "8001015000086",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "My South African ID is 9202201234088.",
+     "expected": [
+      [
+       23,
+       36,
+       "9202201234088",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "RSA ID: 0002294321191",
+     "expected": [
+      [
+       8,
+       21,
+       "0002294321191",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "Permanent resident number 9912316789285 is on file.",
+     "expected": [
+      [
+       26,
+       39,
+       "9912316789285",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "Refugee ID number 0001015002288 is on file.",
+     "expected": [
+      [
+       18,
+       31,
+       "0001015002288",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "8001015009086",
+     "expected": []
+    },
+    {
+     "text": "9913326789285",
+     "expected": []
+    },
+    {
+     "text": "9902294321191",
+     "expected": []
+    },
+    {
+     "text": "8001015000076",
+     "expected": []
+    },
+    {
+     "text": "8001015009176",
+     "expected": []
+    },
+    {
+     "text": "1234567890123",
+     "expected": []
+    },
+    {
+     "text": "ID 80010150090",
+     "expected": []
+    },
+    {
+     "text": "SA ID 80010150090870",
+     "expected": []
+    },
+    {
+     "text": "AB8001015009087CD",
+     "expected": []
+    },
+    {
+     "text": "9202201234088",
+     "expected": [
+      [
+       0,
+       13,
+       "9202201234088",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "0002294321191",
+     "expected": [
+      [
+       0,
+       13,
+       "0002294321191",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "9912316789285",
+     "expected": [
+      [
+       0,
+       13,
+       "9912316789285",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "0001015002288",
+     "expected": [
+      [
+       0,
+       13,
+       "0001015002288",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "80010150090",
+     "expected": []
+    },
+    {
+     "text": "80010150090870",
+     "expected": []
+    },
+    {
+     "text": "80010150090A7",
+     "expected": []
+    },
+    {
+     "text": "050101",
+     "expected": []
+    },
+    {
+     "text": "000229",
+     "expected": []
+    },
+    {
+     "text": "990229",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.south_africa.za_income_tax_number:ZA_INCOME_TAX_NUMBER": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.south_africa.za_income_tax_number_recognizer.ZaIncomeTaxNumberRecognizer",
+   "source": "test_za_income_tax_number_recognizer.py",
+   "samples": [
+    {
+     "text": "0123456789",
+     "expected": [
+      [
+       0,
+       10,
+       "0123456789",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "1234567890",
+     "expected": [
+      [
+       0,
+       10,
+       "1234567890",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "9123456789",
+     "expected": [
+      [
+       0,
+       10,
+       "9123456789",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "SARS tax reference 2987654321 on file.",
+     "expected": [
+      [
+       19,
+       29,
+       "2987654321",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "4020269678",
+     "expected": []
+    },
+    {
+     "text": "5123456789",
+     "expected": []
+    },
+    {
+     "text": "012345678",
+     "expected": []
+    },
+    {
+     "text": "01234567890",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.south_africa.za_license_plate:ZA_LICENSE_PLATE": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.south_africa.za_license_plate_recognizer.ZaLicensePlateRecognizer",
+   "source": "test_za_license_plate_recognizer.py",
+   "samples": [
+    {
+     "text": "KD93GKGP",
+     "expected": [
+      [
+       0,
+       8,
+       "KD93GKGP",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "PMG017GP",
+     "expected": [
+      [
+       0,
+       8,
+       "PMG017GP",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "BJ47HRZN",
+     "expected": [
+      [
+       0,
+       8,
+       "BJ47HRZN",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "DK 28 LF GP",
+     "expected": [
+      [
+       0,
+       11,
+       "DK 28 LF GP",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "CC 75 CX ZN",
+     "expected": [
+      [
+       0,
+       11,
+       "CC 75 CX ZN",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "GET 103 WP",
+     "expected": [
+      [
+       0,
+       10,
+       "GET 103 WP",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "015 SBZ EC",
+     "expected": [
+      [
+       0,
+       10,
+       "015 SBZ EC",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "Licence plate MT77GJGP registered.",
+     "expected": [
+      [
+       14,
+       22,
+       "MT77GJGP",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "YES",
+     "expected": []
+    },
+    {
+     "text": "1234567890",
+     "expected": []
+    },
+    {
+     "text": "hello world",
+     "expected": []
+    },
+    {
+     "text": "DK28LFGP",
+     "expected": [
+      [
+       0,
+       8,
+       "DK28LFGP",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "CC75CXZN",
+     "expected": [
+      [
+       0,
+       8,
+       "CC75CXZN",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "GET103WP",
+     "expected": [
+      [
+       0,
+       8,
+       "GET103WP",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "015SBZEC",
+     "expected": [
+      [
+       0,
+       8,
+       "015SBZEC",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "1234GP",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.south_africa.za_mobile_number:ZA_MOBILE_NUMBER": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.south_africa.za_phone_number_recognizer.ZaMobileNumberRecognizer",
+   "source": "test_za_mobile_number_recognizer.py",
+   "samples": [
+    {
+     "text": "+27632118258",
+     "expected": [
+      [
+       0,
+       12,
+       "+27632118258",
+       0.4
+      ]
+     ]
+    },
+    {
+     "text": "+27615889091",
+     "expected": [
+      [
+       0,
+       12,
+       "+27615889091",
+       0.4
+      ]
+     ]
+    },
+    {
+     "text": "063 211 8258",
+     "expected": [
+      [
+       0,
+       12,
+       "063 211 8258",
+       0.4
+      ]
+     ]
+    },
+    {
+     "text": "082 560 9352",
+     "expected": [
+      [
+       0,
+       12,
+       "082 560 9352",
+       0.4
+      ]
+     ]
+    },
+    {
+     "text": "+27825609352",
+     "expected": [
+      [
+       0,
+       12,
+       "+27825609352",
+       0.4
+      ]
+     ]
+    },
+    {
+     "text": "0825609352",
+     "expected": [
+      [
+       0,
+       10,
+       "0825609352",
+       0.4
+      ]
+     ]
+    },
+    {
+     "text": "My mobile number is +27632118258.",
+     "expected": [
+      [
+       20,
+       32,
+       "+27632118258",
+       0.4
+      ]
+     ]
+    },
+    {
+     "text": "Cellphone: 082 560 9352",
+     "expected": [
+      [
+       11,
+       23,
+       "082 560 9352",
+       0.4
+      ]
+     ]
+    },
+    {
+     "text": "011 262 5500",
+     "expected": []
+    },
+    {
+     "text": "021 447 1234",
+     "expected": []
+    },
+    {
+     "text": "0800 123 456",
+     "expected": []
+    },
+    {
+     "text": "+14155550132",
+     "expected": []
+    },
+    {
+     "text": "1234567890",
+     "expected": []
+    },
+    {
+     "text": "hello world",
+     "expected": []
+    },
+    {
+     "text": "632118258",
+     "expected": []
+    },
+    {
+     "text": "825609352",
+     "expected": []
+    },
+    {
+     "text": "881234567",
+     "expected": []
+    },
+    {
+     "text": "891234567",
+     "expected": []
+    },
+    {
+     "text": "800123456",
+     "expected": []
+    },
+    {
+     "text": "861234567",
+     "expected": []
+    },
+    {
+     "text": "871234567",
+     "expected": []
+    },
+    {
+     "text": "112625500",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.south_africa.za_passport:ZA_PASSPORT": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.south_africa.za_passport_recognizer.ZaPassportRecognizer",
+   "source": "test_za_passport_recognizer.py",
+   "samples": [
+    {
+     "text": "A34855903",
+     "expected": [
+      [
+       0,
+       9,
+       "A34855903",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "D12345678",
+     "expected": [
+      [
+       0,
+       9,
+       "D12345678",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "M87654321",
+     "expected": [
+      [
+       0,
+       9,
+       "M87654321",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "T11223344",
+     "expected": [
+      [
+       0,
+       9,
+       "T11223344",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "Passport number A19299317 on file.",
+     "expected": [
+      [
+       16,
+       25,
+       "A19299317",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "DHA travel document T99887766",
+     "expected": [
+      [
+       20,
+       29,
+       "T99887766",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "B12345678",
+     "expected": []
+    },
+    {
+     "text": "A1234567",
+     "expected": []
+    },
+    {
+     "text": "A123456789",
+     "expected": []
+    },
+    {
+     "text": "X12345678",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.south_africa.za_telephone_number:ZA_TELEPHONE_NUMBER": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.south_africa.za_phone_number_recognizer.ZaTelephoneNumberRecognizer",
+   "source": "test_za_telephone_number_recognizer.py",
+   "samples": [
+    {
+     "text": "011 262 5500",
+     "expected": [
+      [
+       0,
+       12,
+       "011 262 5500",
+       0.4
+      ]
+     ]
+    },
+    {
+     "text": "021 447 1234",
+     "expected": [
+      [
+       0,
+       12,
+       "021 447 1234",
+       0.4
+      ]
+     ]
+    },
+    {
+     "text": "010 222 0057",
+     "expected": [
+      [
+       0,
+       12,
+       "010 222 0057",
+       0.4
+      ]
+     ]
+    },
+    {
+     "text": "(011) 390-9872",
+     "expected": [
+      [
+       0,
+       14,
+       "(011) 390-9872",
+       0.4
+      ]
+     ]
+    },
+    {
+     "text": "0800 123 456",
+     "expected": [
+      [
+       0,
+       12,
+       "0800 123 456",
+       0.4
+      ]
+     ]
+    },
+    {
+     "text": "0860 123 456",
+     "expected": [
+      [
+       0,
+       12,
+       "0860 123 456",
+       0.4
+      ]
+     ]
+    },
+    {
+     "text": "H(011)3909872",
+     "expected": [
+      [
+       1,
+       13,
+       "(011)3909872",
+       0.4
+      ]
+     ]
+    },
+    {
+     "text": "Landline (011) 262-5500 on file.",
+     "expected": [
+      [
+       9,
+       23,
+       "(011) 262-5500",
+       0.4
+      ]
+     ]
+    },
+    {
+     "text": "H(011)3909872 B(011)4517333",
+     "expected": [
+      [
+       1,
+       13,
+       "(011)3909872",
+       0.4
+      ],
+      [
+       15,
+       27,
+       "(011)4517333",
+       0.4
+      ]
+     ]
+    },
+    {
+     "text": "082 560 9352",
+     "expected": []
+    },
+    {
+     "text": "+27632118258",
+     "expected": []
+    },
+    {
+     "text": "+14155550132",
+     "expected": []
+    },
+    {
+     "text": "1234567890",
+     "expected": []
+    },
+    {
+     "text": "hello world",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.south_africa.za_traffic_register_number:ZA_TRAFFIC_REGISTER_NUMBER": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.south_africa.za_traffic_register_number_recognizer.ZaTrafficRegisterNumberRecognizer",
+   "source": "test_za_traffic_register_number_recognizer.py",
+   "samples": [
+    {
+     "text": "Traffic register number 1234567890123 is on file.",
+     "expected": [
+      [
+       24,
+       37,
+       "1234567890123",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "eNaTIS TRN 6001015000076 recorded.",
+     "expected": [
+      [
+       11,
+       24,
+       "6001015000076",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "8001015009087",
+     "expected": []
+    },
+    {
+     "text": "123456789012",
+     "expected": []
+    },
+    {
+     "text": "12345678901234",
+     "expected": []
+    },
+    {
+     "text": "1234567890123",
+     "expected": [
+      [
+       0,
+       13,
+       "1234567890123",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "6001015000076",
+     "expected": [
+      [
+       0,
+       13,
+       "6001015000076",
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "maskpipe.entities.south_africa.za_vat_number:ZA_VAT_NUMBER": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.south_africa.za_vat_number_recognizer.ZaVatNumberRecognizer",
+   "source": "test_za_vat_number_recognizer.py",
+   "samples": [
+    {
+     "text": "4020269678",
+     "expected": [
+      [
+       0,
+       10,
+       "4020269678",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "4170229407",
+     "expected": [
+      [
+       0,
+       10,
+       "4170229407",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "VAT number 4250281542 on invoice.",
+     "expected": [
+      [
+       11,
+       21,
+       "4250281542",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "SARS vat registration 4100168758",
+     "expected": [
+      [
+       22,
+       32,
+       "4100168758",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "3020269678",
+     "expected": []
+    },
+    {
+     "text": "402026967",
+     "expected": []
+    },
+    {
+     "text": "40202696789",
+     "expected": []
+    },
+    {
+     "text": "1234567890",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.spain.es_nie:ES_NIE": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.spain.es_nie_recognizer.EsNieRecognizer",
+   "source": "test_es_nie_recognizer.py",
+   "samples": [
+    {
+     "text": "Z8078221M",
+     "expected": [
+      [
+       0,
+       9,
+       "Z8078221M",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "X9613851N",
+     "expected": [
+      [
+       0,
+       9,
+       "X9613851N",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "Y8063915Z",
+     "expected": [
+      [
+       0,
+       9,
+       "Y8063915Z",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "Y8063915-Z",
+     "expected": [
+      [
+       0,
+       10,
+       "Y8063915-Z",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "Mi NIE es X9613851N",
+     "expected": [
+      [
+       10,
+       19,
+       "X9613851N",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "Z8078221M en mi NIE",
+     "expected": [
+      [
+       0,
+       9,
+       "Z8078221M",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "Mi Número de identificación de extranjero es Y8063915-Z",
+     "expected": [
+      [
+       45,
+       55,
+       "Y8063915-Z",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "x9613851n",
+     "expected": [
+      [
+       0,
+       9,
+       "x9613851n",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "z8078221m",
+     "expected": [
+      [
+       0,
+       9,
+       "z8078221m",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "Y8063915Q",
+     "expected": []
+    },
+    {
+     "text": "Y806391Q",
+     "expected": []
+    },
+    {
+     "text": "58063915Q",
+     "expected": []
+    },
+    {
+     "text": "W8063915Q",
+     "expected": []
+    },
+    {
+     "text": "x9613851q",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.spain.es_nif:ES_NIF": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.spain.es_nif_recognizer.EsNifRecognizer",
+   "source": "test_es_nif_recognizer.py",
+   "samples": [
+    {
+     "text": "55555555K",
+     "expected": [
+      [
+       0,
+       9,
+       "55555555K",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "55555555-K",
+     "expected": [
+      [
+       0,
+       10,
+       "55555555-K",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "1111111-G",
+     "expected": [
+      [
+       0,
+       9,
+       "1111111-G",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "1111111G",
+     "expected": [
+      [
+       0,
+       8,
+       "1111111G",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "01111111G",
+     "expected": [
+      [
+       0,
+       9,
+       "01111111G",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "55555555k",
+     "expected": [
+      [
+       0,
+       9,
+       "55555555k",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "12345678z",
+     "expected": [
+      [
+       0,
+       9,
+       "12345678z",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "12345678Z",
+     "expected": [
+      [
+       0,
+       9,
+       "12345678Z",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "401-023-2138",
+     "expected": []
+    },
+    {
+     "text": "12345678a",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.spain.es_passport:ES_PASSPORT": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.spain.es_passport_recognizer.EsPassportRecognizer",
+   "source": "test_es_passport_recognizer.py",
+   "samples": [
+    {
+     "text": "AAA123456",
+     "expected": [
+      [
+       0,
+       9,
+       "AAA123456",
+       0.05
+      ]
+     ]
+    },
+    {
+     "text": "XYZ987654",
+     "expected": [
+      [
+       0,
+       9,
+       "XYZ987654",
+       0.05
+      ]
+     ]
+    },
+    {
+     "text": "Mi pasaporte es AAA123456",
+     "expected": [
+      [
+       16,
+       25,
+       "AAA123456",
+       0.05
+      ]
+     ]
+    },
+    {
+     "text": "AAA123456 es mi número de pasaporte",
+     "expected": [
+      [
+       0,
+       9,
+       "AAA123456",
+       0.05
+      ]
+     ]
+    },
+    {
+     "text": "aaa123456",
+     "expected": [
+      [
+       0,
+       9,
+       "aaa123456",
+       0.05
+      ]
+     ]
+    },
+    {
+     "text": "xyz987654",
+     "expected": [
+      [
+       0,
+       9,
+       "xyz987654",
+       0.05
+      ]
+     ]
+    },
+    {
+     "text": "Mi pasaporte es aaa123456",
+     "expected": [
+      [
+       16,
+       25,
+       "aaa123456",
+       0.05
+      ]
+     ]
+    },
+    {
+     "text": "aaa123456 es mi número de pasaporte",
+     "expected": [
+      [
+       0,
+       9,
+       "aaa123456",
+       0.05
+      ]
+     ]
+    },
+    {
+     "text": "AaA123456",
+     "expected": [
+      [
+       0,
+       9,
+       "AaA123456",
+       0.05
+      ]
+     ]
+    },
+    {
+     "text": "XyZ987654",
+     "expected": [
+      [
+       0,
+       9,
+       "XyZ987654",
+       0.05
+      ]
+     ]
+    },
+    {
+     "text": "Mi pasaporte es AaA123456",
+     "expected": [
+      [
+       16,
+       25,
+       "AaA123456",
+       0.05
+      ]
+     ]
+    },
+    {
+     "text": "AaA123456 es mi número de pasaporte",
+     "expected": [
+      [
+       0,
+       9,
+       "AaA123456",
+       0.05
+      ]
+     ]
+    },
+    {
+     "text": "AA123456",
+     "expected": []
+    },
+    {
+     "text": "AAAA12345",
+     "expected": []
+    },
+    {
+     "text": "AAA12345",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.sweden.se_organisationsnummer:SE_ORGANISATIONSNUMMER": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.sweden.se_organisationsnummer_recognizer.SeOrganisationsnummerRecognizer",
+   "source": "test_se_organisationsnummer_recognizer.py",
+   "samples": [
+    {
+     "text": "212000-0142",
+     "expected": [
+      [
+       0,
+       11,
+       "212000-0142",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "Our company identity code is: 212000-0142. Thank you.",
+     "expected": [
+      [
+       30,
+       41,
+       "212000-0142",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "2120000142",
+     "expected": [
+      [
+       0,
+       10,
+       "2120000142",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "556703-7485",
+     "expected": [
+      [
+       0,
+       11,
+       "556703-7485",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "5567037485",
+     "expected": [
+      [
+       0,
+       10,
+       "5567037485",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "556703-7485 är vårt orgnummer.",
+     "expected": [
+      [
+       0,
+       11,
+       "556703-7485",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "556703-7485 tillhör vårt företag.",
+     "expected": [
+      [
+       0,
+       11,
+       "556703-7485",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "19000309-3393",
+     "expected": []
+    },
+    {
+     "text": "19001309-2393",
+     "expected": []
+    },
+    {
+     "text": "55670x-7485",
+     "expected": []
+    },
+    {
+     "text": "556703-7r85",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.sweden.se_personnummer:SE_PERSONNUMMER": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.sweden.se_personnummer_recognizer.SePersonnummerRecognizer",
+   "source": "test_se_personnummer_recognizer.py",
+   "samples": [
+    {
+     "text": "189004119807",
+     "expected": [
+      [
+       0,
+       12,
+       "189004119807",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "My personal identity code is: 189110089811. Thank you.",
+     "expected": [
+      [
+       30,
+       42,
+       "189110089811",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "191005059801",
+     "expected": [
+      [
+       0,
+       12,
+       "191005059801",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "198712202384",
+     "expected": [
+      [
+       0,
+       12,
+       "198712202384",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "871220-2384",
+     "expected": [
+      [
+       0,
+       11,
+       "871220-2384",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "199109242397 är mitt pnr.",
+     "expected": [
+      [
+       0,
+       12,
+       "199109242397",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "19910924-2397 är mitt pnr.",
+     "expected": [
+      [
+       0,
+       13,
+       "19910924-2397",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "199201232387",
+     "expected": [
+      [
+       0,
+       12,
+       "199201232387",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "9201232387",
+     "expected": [
+      [
+       0,
+       10,
+       "9201232387",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "Here's my personnummer 200109022392.",
+     "expected": [
+      [
+       23,
+       35,
+       "200109022392",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "201109252385",
+     "expected": [
+      [
+       0,
+       12,
+       "201109252385",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "20110925-2385",
+     "expected": [
+      [
+       0,
+       13,
+       "20110925-2385",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "My swedish id code is199003052397.",
+     "expected": [
+      [
+       21,
+       33,
+       "199003052397",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "19000309-3393",
+     "expected": []
+    },
+    {
+     "text": "19001309-2393",
+     "expected": []
+    },
+    {
+     "text": "200504422381",
+     "expected": []
+    },
+    {
+     "text": "189x09179809",
+     "expected": []
+    },
+    {
+     "text": "18970c17-9809",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.thai.th_tnin:TH_TNIN": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.thai.th_tnin_recognizer.ThTninRecognizer",
+   "source": "test_th_tnin_recognizer.py",
+   "samples": [
+    {
+     "text": "1234567890121",
+     "expected": [
+      [
+       0,
+       13,
+       "1234567890121",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "2345678901234",
+     "expected": [
+      [
+       0,
+       13,
+       "2345678901234",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "3456789012347",
+     "expected": [
+      [
+       0,
+       13,
+       "3456789012347",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "4567890123459",
+     "expected": [
+      [
+       0,
+       13,
+       "4567890123459",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "5678901234560",
+     "expected": [
+      [
+       0,
+       13,
+       "5678901234560",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "1220000000007",
+     "expected": [
+      [
+       0,
+       13,
+       "1220000000007",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "1520000000004",
+     "expected": [
+      [
+       0,
+       13,
+       "1520000000004",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "1580000000004",
+     "expected": [
+      [
+       0,
+       13,
+       "1580000000004",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "My Thai ID is 1234567890121",
+     "expected": [
+      [
+       14,
+       27,
+       "1234567890121",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "TNIN: 2345678901234",
+     "expected": [
+      [
+       6,
+       19,
+       "2345678901234",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "เลขประจำตัวประชาชน: 3456789012347",
+     "expected": [
+      [
+       20,
+       33,
+       "3456789012347",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "123456789012",
+     "expected": []
+    },
+    {
+     "text": "12345678901234",
+     "expected": []
+    },
+    {
+     "text": "123456789012a",
+     "expected": []
+    },
+    {
+     "text": "123456789012 ",
+     "expected": []
+    },
+    {
+     "text": "0234567890124",
+     "expected": []
+    },
+    {
+     "text": "0034567890124",
+     "expected": []
+    },
+    {
+     "text": "1034567890124",
+     "expected": []
+    },
+    {
+     "text": "1304567890124",
+     "expected": []
+    },
+    {
+     "text": "1284567890124",
+     "expected": []
+    },
+    {
+     "text": "1294567890124",
+     "expected": []
+    },
+    {
+     "text": "1594567890124",
+     "expected": []
+    },
+    {
+     "text": "1684567890124",
+     "expected": []
+    },
+    {
+     "text": "1694567890124",
+     "expected": []
+    },
+    {
+     "text": "1784567890124",
+     "expected": []
+    },
+    {
+     "text": "1794567890124",
+     "expected": []
+    },
+    {
+     "text": "1874567890124",
+     "expected": []
+    },
+    {
+     "text": "1884567890124",
+     "expected": []
+    },
+    {
+     "text": "1894567890124",
+     "expected": []
+    },
+    {
+     "text": "1974567890124",
+     "expected": []
+    },
+    {
+     "text": "1984567890124",
+     "expected": []
+    },
+    {
+     "text": "1994567890124",
+     "expected": []
+    },
+    {
+     "text": "1234567890123",
+     "expected": []
+    },
+    {
+     "text": "2345678901235",
+     "expected": []
+    },
+    {
+     "text": "3456789012346",
+     "expected": []
+    },
+    {
+     "text": "0000000000000",
+     "expected": []
+    },
+    {
+     "text": "1111111111111",
+     "expected": []
+    },
+    {
+     "text": "Thai National ID 1234567890121",
+     "expected": [
+      [
+       17,
+       30,
+       "1234567890121",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "เลขบัตรประชาชน 2345678901234",
+     "expected": [
+      [
+       15,
+       28,
+       "2345678901234",
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "maskpipe.entities.turkey.tr_license_plate:TR_LICENSE_PLATE": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.turkey.tr_license_plate_recognizer.TrLicensePlateRecognizer",
+   "source": "test_tr_license_plate_recognizer.py",
+   "samples": [
+    {
+     "text": "34 ABC 1234",
+     "expected": [
+      [
+       0,
+       11,
+       "34 ABC 1234",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "06 A 123",
+     "expected": [
+      [
+       0,
+       8,
+       "06 A 123",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "35 JK 12",
+     "expected": [
+      [
+       0,
+       8,
+       "35 JK 12",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "16 B 1234",
+     "expected": [
+      [
+       0,
+       9,
+       "16 B 1234",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "34ABC1234",
+     "expected": [
+      [
+       0,
+       9,
+       "34ABC1234",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "34 abc 1234",
+     "expected": [
+      [
+       0,
+       11,
+       "34 abc 1234",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "Araç plakası 34 ABC 1234 olarak kayıtlıdır.",
+     "expected": [
+      [
+       13,
+       24,
+       "34 ABC 1234",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "Plaka 34 ABC 1234 ve 06 JK 567",
+     "expected": [
+      [
+       6,
+       17,
+       "34 ABC 1234",
+       1.0
+      ],
+      [
+       21,
+       30,
+       "06 JK 567",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "01 A 12",
+     "expected": [
+      [
+       0,
+       7,
+       "01 A 12",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "81 A 12",
+     "expected": [
+      [
+       0,
+       7,
+       "81 A 12",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "07 AB 123",
+     "expected": [
+      [
+       0,
+       9,
+       "07 AB 123",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "00 ABC 123",
+     "expected": []
+    },
+    {
+     "text": "82 ABC 123",
+     "expected": []
+    },
+    {
+     "text": "99 ABC 123",
+     "expected": []
+    },
+    {
+     "text": "hello world",
+     "expected": []
+    },
+    {
+     "text": "1234567890",
+     "expected": []
+    },
+    {
+     "text": "License plate 34 ABC 1234",
+     "expected": [
+      [
+       14,
+       25,
+       "34 ABC 1234",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "Plaka numarası 06 A 123 olarak kayıtlı",
+     "expected": [
+      [
+       15,
+       23,
+       "06 A 123",
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "maskpipe.entities.turkey.tr_national_id:TR_NATIONAL_ID": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.turkey.tr_national_id_recognizer.TrNationalIdRecognizer",
+   "source": "test_tr_national_id_recognizer.py",
+   "samples": [
+    {
+     "text": "10000000146",
+     "expected": [
+      [
+       0,
+       11,
+       "10000000146",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "76543210794",
+     "expected": [
+      [
+       0,
+       11,
+       "76543210794",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "36493665440",
+     "expected": [
+      [
+       0,
+       11,
+       "36493665440",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "53857632436",
+     "expected": [
+      [
+       0,
+       11,
+       "53857632436",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "94357219628",
+     "expected": [
+      [
+       0,
+       11,
+       "94357219628",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "79059236630",
+     "expected": [
+      [
+       0,
+       11,
+       "79059236630",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "64625294480",
+     "expected": [
+      [
+       0,
+       11,
+       "64625294480",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "TC Kimlik No: 10000000146",
+     "expected": [
+      [
+       14,
+       25,
+       "10000000146",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "Başvuru sahibinin TCKN numarası 10000000146 olarak tescil edilmiştir.",
+     "expected": [
+      [
+       32,
+       43,
+       "10000000146",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "Birinci kişi: 10000000146, ikinci kişi: 76543210794",
+     "expected": [
+      [
+       14,
+       25,
+       "10000000146",
+       1.0
+      ],
+      [
+       40,
+       51,
+       "76543210794",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "00000000000",
+     "expected": []
+    },
+    {
+     "text": "02531814694",
+     "expected": []
+    },
+    {
+     "text": "12345678900",
+     "expected": []
+    },
+    {
+     "text": "76543210780",
+     "expected": []
+    },
+    {
+     "text": "83219500748",
+     "expected": []
+    },
+    {
+     "text": "11798724308",
+     "expected": []
+    },
+    {
+     "text": "10000000145",
+     "expected": []
+    },
+    {
+     "text": "62286775983",
+     "expected": []
+    },
+    {
+     "text": "97485249605",
+     "expected": []
+    },
+    {
+     "text": "1234567890",
+     "expected": []
+    },
+    {
+     "text": "123456789012",
+     "expected": []
+    },
+    {
+     "text": "abcdefghijk",
+     "expected": []
+    },
+    {
+     "text": "Turkish ID 10000000146",
+     "expected": [
+      [
+       11,
+       22,
+       "10000000146",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "Türk kimlik numarası 36493665440",
+     "expected": [
+      [
+       21,
+       32,
+       "36493665440",
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "maskpipe.entities.uk.uk_driving_licence:UK_DRIVING_LICENCE": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.uk.uk_driving_licence_recognizer.UkDrivingLicenceRecognizer",
+   "source": "test_uk_driving_licence_recognizer.py",
+   "samples": [
+    {
+     "text": "MORGA607054SM9IJ",
+     "expected": [
+      [
+       0,
+       16,
+       "MORGA607054SM9IJ",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "MORGA657054SM9IJ",
+     "expected": [
+      [
+       0,
+       16,
+       "MORGA657054SM9IJ",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "FO999512018AA1AB",
+     "expected": [
+      [
+       0,
+       16,
+       "FO999512018AA1AB",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "SMIT9801015JK2CD",
+     "expected": [
+      [
+       0,
+       16,
+       "SMIT9801015JK2CD",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "Licence: MORGA607054SM9IJ ok",
+     "expected": [
+      [
+       9,
+       25,
+       "MORGA607054SM9IJ",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "morga607054sm9ij",
+     "expected": [
+      [
+       0,
+       16,
+       "morga607054sm9ij",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "JONES710153J99EF",
+     "expected": [
+      [
+       0,
+       16,
+       "JONES710153J99EF",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "SMITH802290AB1CD",
+     "expected": [
+      [
+       0,
+       16,
+       "SMITH802290AB1CD",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "SMITH812310AB1CD",
+     "expected": [
+      [
+       0,
+       16,
+       "SMITH812310AB1CD",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "SMITH851010AB1CD",
+     "expected": [
+      [
+       0,
+       16,
+       "SMITH851010AB1CD",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "SMITH862310AB1CD",
+     "expected": [
+      [
+       0,
+       16,
+       "SMITH862310AB1CD",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "MORGA600054SM9IJ",
+     "expected": []
+    },
+    {
+     "text": "MORGA613054SM9IJ",
+     "expected": []
+    },
+    {
+     "text": "MORGA650054SM9IJ",
+     "expected": []
+    },
+    {
+     "text": "MORGA663054SM9IJ",
+     "expected": []
+    },
+    {
+     "text": "MORGA601004SM9IJ",
+     "expected": []
+    },
+    {
+     "text": "MORGA601324SM9IJ",
+     "expected": []
+    },
+    {
+     "text": "MORGA65705SM9IJ",
+     "expected": []
+    },
+    {
+     "text": "MORGA6570544SM9IJ",
+     "expected": []
+    },
+    {
+     "text": "99999657054SM9IJ",
+     "expected": []
+    },
+    {
+     "text": "MO9G9657054SM9IJ",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.uk.uk_nhs:UK_NHS": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.uk.uk_nhs_recognizer.NhsRecognizer",
+   "source": "test_uk_nhs_recognizer.py",
+   "samples": [
+    {
+     "text": "401-023-2137",
+     "expected": [
+      [
+       0,
+       12,
+       "401-023-2137",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "221 395 1837",
+     "expected": [
+      [
+       0,
+       12,
+       "221 395 1837",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "0032698674",
+     "expected": [
+      [
+       0,
+       10,
+       "0032698674",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "401-023-2138",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.uk.uk_nino:UK_NINO": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.uk.uk_nino_recognizer.UkNinoRecognizer",
+   "source": "test_uk_nino_recognizer.py",
+   "samples": [
+    {
+     "text": "AA 12 34 56 B",
+     "expected": [
+      [
+       0,
+       13,
+       "AA 12 34 56 B",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "hh 01 02 03 d",
+     "expected": [
+      [
+       0,
+       13,
+       "hh 01 02 03 d",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "tw987654a",
+     "expected": [
+      [
+       0,
+       9,
+       "tw987654a",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "nino: PR 123612C",
+     "expected": [
+      [
+       6,
+       16,
+       "PR 123612C",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "Here is my National Insurance Number YZ 61 48 68 B",
+     "expected": [
+      [
+       37,
+       50,
+       "YZ 61 48 68 B",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "my AB123456C",
+     "expected": [
+      [
+       3,
+       12,
+       "AB123456C",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "contact AB 12 34 56 C now",
+     "expected": [
+      [
+       8,
+       21,
+       "AB 12 34 56 C",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "AA 12 34 56 H",
+     "expected": []
+    },
+    {
+     "text": "AB 12 34 56 1",
+     "expected": []
+    },
+    {
+     "text": "ab1234561",
+     "expected": []
+    },
+    {
+     "text": "FQ 00 00 00 C",
+     "expected": []
+    },
+    {
+     "text": "BG123612A",
+     "expected": []
+    },
+    {
+     "text": "my BG123612A",
+     "expected": []
+    },
+    {
+     "text": "nino BG 12 36 12 A",
+     "expected": []
+    },
+    {
+     "text": "nino: nt 99 88 77 a",
+     "expected": []
+    },
+    {
+     "text": "This isn't a valid national insurance number UV 98 76 54 B",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.uk.uk_passport:UK_PASSPORT": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.uk.uk_passport_recognizer.UkPassportRecognizer",
+   "source": "test_uk_passport_recognizer.py",
+   "samples": [
+    {
+     "text": "AB1234567",
+     "expected": [
+      [
+       0,
+       9,
+       "AB1234567",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "XY9876543",
+     "expected": [
+      [
+       0,
+       9,
+       "XY9876543",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "ab1234567",
+     "expected": [
+      [
+       0,
+       9,
+       "ab1234567",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "My passport number is CD7654321 and it expires soon",
+     "expected": [
+      [
+       22,
+       31,
+       "CD7654321",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "Passports: AB1234567 and XY9876543",
+     "expected": [
+      [
+       11,
+       20,
+       "AB1234567",
+       0.1
+      ],
+      [
+       25,
+       34,
+       "XY9876543",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "A12345678",
+     "expected": []
+    },
+    {
+     "text": "ABC123456",
+     "expected": []
+    },
+    {
+     "text": "AB123456",
+     "expected": []
+    },
+    {
+     "text": "AB12345678",
+     "expected": []
+    },
+    {
+     "text": "123456789",
+     "expected": []
+    },
+    {
+     "text": "AB 1234567",
+     "expected": []
+    },
+    {
+     "text": "1234567AB",
+     "expected": []
+    },
+    {
+     "text": "XYZAB1234567QRS",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.uk.uk_postcode:UK_POSTCODE": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.uk.uk_postcode_recognizer.UkPostcodeRecognizer",
+   "source": "test_uk_postcode_recognizer.py",
+   "samples": [
+    {
+     "text": "M1 1AA",
+     "expected": [
+      [
+       0,
+       6,
+       "M1 1AA",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "M60 1NW",
+     "expected": [
+      [
+       0,
+       7,
+       "M60 1NW",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "W1A 1HQ",
+     "expected": [
+      [
+       0,
+       7,
+       "W1A 1HQ",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "CR2 6XH",
+     "expected": [
+      [
+       0,
+       7,
+       "CR2 6XH",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "DN55 1PT",
+     "expected": [
+      [
+       0,
+       8,
+       "DN55 1PT",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "EC1A 1BB",
+     "expected": [
+      [
+       0,
+       8,
+       "EC1A 1BB",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "GIR 0AA",
+     "expected": [
+      [
+       0,
+       7,
+       "GIR 0AA",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "M11AA",
+     "expected": [
+      [
+       0,
+       5,
+       "M11AA",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "EC1A1BB",
+     "expected": [
+      [
+       0,
+       7,
+       "EC1A1BB",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "DN551PT",
+     "expected": [
+      [
+       0,
+       7,
+       "DN551PT",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "GIR0AA",
+     "expected": [
+      [
+       0,
+       6,
+       "GIR0AA",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "My address is SW1A 1AA in London",
+     "expected": [
+      [
+       14,
+       22,
+       "SW1A 1AA",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "Send to postcode EC2A 1NT please",
+     "expected": [
+      [
+       17,
+       25,
+       "EC2A 1NT",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "From SW1A 1AA to EC1A 1BB",
+     "expected": [
+      [
+       5,
+       13,
+       "SW1A 1AA",
+       0.1
+      ],
+      [
+       17,
+       25,
+       "EC1A 1BB",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "QA1 1AA",
+     "expected": []
+    },
+    {
+     "text": "VA1 1AA",
+     "expected": []
+    },
+    {
+     "text": "XA1 1AA",
+     "expected": []
+    },
+    {
+     "text": "M1 1CA",
+     "expected": []
+    },
+    {
+     "text": "M1 1AI",
+     "expected": []
+    },
+    {
+     "text": "1A1 1AA",
+     "expected": []
+    },
+    {
+     "text": "ABCM11AADEF",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.uk.uk_vehicle_registration:UK_VEHICLE_REGISTRATION": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.uk.uk_vehicle_registration_recognizer.UkVehicleRegistrationRecognizer",
+   "source": "test_uk_vehicle_registration_recognizer.py",
+   "samples": [
+    {
+     "text": "AB51 ABC",
+     "expected": [
+      [
+       0,
+       8,
+       "AB51 ABC",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "BD62XYZ",
+     "expected": [
+      [
+       0,
+       7,
+       "BD62XYZ",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "LN14-HGT",
+     "expected": [
+      [
+       0,
+       8,
+       "LN14-HGT",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "aa02 aaa",
+     "expected": [
+      [
+       0,
+       8,
+       "aa02 aaa",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "My car reg is AB51 ABC and it expires",
+     "expected": [
+      [
+       14,
+       22,
+       "AB51 ABC",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "Vehicles AB51 ABC and BD62XYZ were seen",
+     "expected": [
+      [
+       9,
+       17,
+       "AB51 ABC",
+       1.0
+      ],
+      [
+       22,
+       29,
+       "BD62XYZ",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "AB70 DEF",
+     "expected": [
+      [
+       0,
+       8,
+       "AB70 DEF",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "IB51 ABC",
+     "expected": []
+    },
+    {
+     "text": "AQ51 ABC",
+     "expected": []
+    },
+    {
+     "text": "AB00 ABC",
+     "expected": []
+    },
+    {
+     "text": "AB35 ABC",
+     "expected": []
+    },
+    {
+     "text": "AB49 ABC",
+     "expected": []
+    },
+    {
+     "text": "AB80 ABC",
+     "expected": []
+    },
+    {
+     "text": "AB51 AIB",
+     "expected": []
+    },
+    {
+     "text": "A123 BCD",
+     "expected": [
+      [
+       0,
+       8,
+       "A123 BCD",
+       0.2
+      ]
+     ]
+    },
+    {
+     "text": "K1 ABC",
+     "expected": [
+      [
+       0,
+       6,
+       "K1 ABC",
+       0.2
+      ]
+     ]
+    },
+    {
+     "text": "M456DEF",
+     "expected": [
+      [
+       0,
+       7,
+       "M456DEF",
+       0.2
+      ]
+     ]
+    },
+    {
+     "text": "I123 BCD",
+     "expected": []
+    },
+    {
+     "text": "O123 BCD",
+     "expected": []
+    },
+    {
+     "text": "ABC 123D",
+     "expected": [
+      [
+       0,
+       8,
+       "ABC 123D",
+       0.15
+      ]
+     ]
+    },
+    {
+     "text": "ABC 1D",
+     "expected": [
+      [
+       0,
+       6,
+       "ABC 1D",
+       0.15
+      ]
+     ]
+    },
+    {
+     "text": "DEF456G",
+     "expected": [
+      [
+       0,
+       7,
+       "DEF456G",
+       0.15
+      ]
+     ]
+    },
+    {
+     "text": "ABC 123I",
+     "expected": []
+    },
+    {
+     "text": "ABC 123Z",
+     "expected": []
+    },
+    {
+     "text": "hello world",
+     "expected": []
+    },
+    {
+     "text": "1234567890",
+     "expected": []
+    },
+    {
+     "text": "XXXAB51ABCYYY",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.us.aba_routing:ABA_ROUTING_NUMBER": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.us.aba_routing_recognizer.AbaRoutingRecognizer",
+   "source": "test_aba_routing_recognizer.py",
+   "samples": [
+    {
+     "text": "121000358",
+     "expected": [
+      [
+       0,
+       9,
+       "121000358",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "3222-7162-7",
+     "expected": [
+      [
+       0,
+       11,
+       "3222-7162-7",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "121042882",
+     "expected": [
+      [
+       0,
+       9,
+       "121042882",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "0711-0130-7",
+     "expected": [
+      [
+       0,
+       11,
+       "0711-0130-7",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "421042111",
+     "expected": []
+    },
+    {
+     "text": "1234-0000-0",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.us.us_bank:US_BANK_NUMBER": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.us.us_bank_recognizer.UsBankRecognizer",
+   "source": "test_us_bank_recognizer.py",
+   "samples": [
+    {
+     "text": "945456787654",
+     "expected": [
+      [
+       0,
+       12,
+       "945456787654",
+       0.05
+      ]
+     ]
+    },
+    {
+     "text": "1234567",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.us.us_claim_number:US_CLAIM_NUMBER": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.us.us_healthcare_admin_recognizers.UsClaimNumberRecognizer",
+   "source": "test_us_healthcare_admin_recognizers.py",
+   "samples": [
+    {
+     "text": "Processed healthcare claim CLM456789123 was paid.",
+     "expected": [
+      [
+       27,
+       39,
+       "CLM456789123",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "cLaIm clm123456",
+     "expected": [
+      [
+       6,
+       15,
+       "clm123456",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "Claim CLM123456 and claim CLM654321.",
+     "expected": [
+      [
+       6,
+       15,
+       "CLM123456",
+       0.35
+      ],
+      [
+       26,
+       35,
+       "CLM654321",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "Claim CLM123456,",
+     "expected": [
+      [
+       6,
+       15,
+       "CLM123456",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "Claim CLM123456",
+     "expected": [
+      [
+       6,
+       15,
+       "CLM123456",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "Claim CLM123456789012345",
+     "expected": [
+      [
+       6,
+       24,
+       "CLM123456789012345",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "CLM12345",
+     "expected": []
+    },
+    {
+     "text": "CLM1234567890123456",
+     "expected": []
+    },
+    {
+     "text": "Claim number: 1234567890123 was paid.",
+     "expected": [
+      [
+       14,
+       27,
+       "1234567890123",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "Claim ID 123456789012345 was paid.",
+     "expected": [
+      [
+       9,
+       24,
+       "123456789012345",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "Billing provider EIN: 12-3456789",
+     "expected": []
+    },
+    {
+     "text": "Rendering provider TIN 20-1234567",
+     "expected": []
+    },
+    {
+     "text": "Healthcare provider tax number: 67-1234567",
+     "expected": []
+    },
+    {
+     "text": "Billing provider: 99-1234567",
+     "expected": []
+    },
+    {
+     "text": "Provider TIN# 12-3456789",
+     "expected": []
+    },
+    {
+     "text": "Billing provider EIN No. 20-1234567",
+     "expected": []
+    },
+    {
+     "text": "CLM456789123",
+     "expected": [
+      [
+       0,
+       12,
+       "CLM456789123",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "Tracking number CLM456789123 is active.",
+     "expected": [
+      [
+       16,
+       28,
+       "CLM456789123",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "Provider phone extension 12-3456789",
+     "expected": []
+    },
+    {
+     "text": "provider 00-0000000 listed",
+     "expected": []
+    },
+    {
+     "text": "Employee tax ID 12-3456789",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.us.us_driver_license:US_DRIVER_LICENSE": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.us.us_driver_license_recognizer.UsLicenseRecognizer",
+   "source": "test_us_driver_license_recognizer.py",
+   "samples": [
+    {
+     "text": "H12234567",
+     "expected": [
+      [
+       0,
+       9,
+       "H12234567",
+       0.3
+      ]
+     ]
+    },
+    {
+     "text": "C12T345672",
+     "expected": []
+    },
+    {
+     "text": "123456789 1234567890 12345679012 123456790123 1234567901234 1234",
+     "expected": [
+      [
+       0,
+       9,
+       "123456789",
+       0.01
+      ],
+      [
+       10,
+       20,
+       "1234567890",
+       0.01
+      ],
+      [
+       21,
+       32,
+       "12345679012",
+       0.01
+      ],
+      [
+       33,
+       45,
+       "123456790123",
+       0.01
+      ],
+      [
+       46,
+       59,
+       "1234567901234",
+       0.01
+      ]
+     ]
+    },
+    {
+     "text": "ABCDEFG ABCDEFGH ABCDEFGHI",
+     "expected": []
+    },
+    {
+     "text": "ABCD ABCDEFGHIJ",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.us.us_health_insurance_member_id:US_HEALTH_INSURANCE_MEMBER_ID": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.us.us_health_insurance_member_id_recognizer.UsHealthInsuranceMemberIdRecognizer",
+   "source": "test_us_health_insurance_member_id_recognizer.py",
+   "samples": [
+    {
+     "text": "Member ID ABC123456789",
+     "expected": [
+      [
+       10,
+       22,
+       "ABC123456789",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "member number ZX-987654321 appears on the card",
+     "expected": [
+      [
+       14,
+       26,
+       "ZX-987654321",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "Subscriber ID HPN12345A9 is active",
+     "expected": [
+      [
+       14,
+       24,
+       "HPN12345A9",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "Insurance ID BCBSM1234567 was verified",
+     "expected": [
+      [
+       13,
+       25,
+       "BCBSM1234567",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "Insurance plan ID UHC-12345AB covers the visit",
+     "expected": [
+      [
+       18,
+       29,
+       "UHC-12345AB",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "Plan member ID AET987654 for this policy",
+     "expected": [
+      [
+       15,
+       24,
+       "AET987654",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "Policy ID CIGNA123456 belongs to the patient",
+     "expected": [
+      [
+       10,
+       21,
+       "CIGNA123456",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "The insurance card lists subscriber number K123456789",
+     "expected": [
+      [
+       43,
+       53,
+       "K123456789",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "member id abc123456",
+     "expected": [
+      [
+       10,
+       19,
+       "abc123456",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "MeMbEr Id AbC123456",
+     "expected": [
+      [
+       10,
+       19,
+       "AbC123456",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "Subscriber ID zx-987654321.",
+     "expected": [
+      [
+       14,
+       26,
+       "zx-987654321",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "Member ID A12345",
+     "expected": [
+      [
+       10,
+       16,
+       "A12345",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "Member ID ABCDE-12345678901234",
+     "expected": [
+      [
+       10,
+       30,
+       "ABCDE-12345678901234",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "ABC123456789",
+     "expected": [
+      [
+       0,
+       12,
+       "ABC123456789",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "Please store HPN12345A9 in the table",
+     "expected": [
+      [
+       13,
+       23,
+       "HPN12345A9",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "Order number ABC123456789 shipped yesterday",
+     "expected": [
+      [
+       13,
+       25,
+       "ABC123456789",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "Tracking number ZX-987654321 is in transit",
+     "expected": [
+      [
+       16,
+       28,
+       "ZX-987654321",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "Case number HPN12345A9 is pending review",
+     "expected": [
+      [
+       12,
+       22,
+       "HPN12345A9",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "Claim number BCBSM1234567 was denied",
+     "expected": [
+      [
+       13,
+       25,
+       "BCBSM1234567",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "covid19",
+     "expected": [
+      [
+       0,
+       7,
+       "covid19",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "sha256",
+     "expected": [
+      [
+       0,
+       6,
+       "sha256",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "iphone15pro",
+     "expected": [
+      [
+       0,
+       11,
+       "iphone15pro",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "rfc2119",
+     "expected": [
+      [
+       0,
+       7,
+       "rfc2119",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "gpt4turbo",
+     "expected": [
+      [
+       0,
+       9,
+       "gpt4turbo",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "ICD10CM123",
+     "expected": [
+      [
+       0,
+       10,
+       "ICD10CM123",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "ABC-1234567",
+     "expected": [
+      [
+       0,
+       11,
+       "ABC-1234567",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "Member ID 1234567890",
+     "expected": []
+    },
+    {
+     "text": "Subscriber ID A123",
+     "expected": []
+    },
+    {
+     "text": "Member ID ABCDE-123456789012345",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.us.us_itin:US_ITIN": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.us.us_itin_recognizer.UsItinRecognizer",
+   "source": "test_us_itin_recognizer.py",
+   "samples": [
+    {
+     "text": "911-701234 91170-1234",
+     "expected": [
+      [
+       0,
+       10,
+       "911-701234",
+       0.05
+      ],
+      [
+       11,
+       21,
+       "91170-1234",
+       0.05
+      ]
+     ]
+    },
+    {
+     "text": "911701234",
+     "expected": [
+      [
+       0,
+       9,
+       "911701234",
+       0.3
+      ]
+     ]
+    },
+    {
+     "text": "911-70-1234",
+     "expected": [
+      [
+       0,
+       11,
+       "911-70-1234",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "911-53-1234",
+     "expected": [
+      [
+       0,
+       11,
+       "911-53-1234",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "911-64-1234",
+     "expected": [
+      [
+       0,
+       11,
+       "911-64-1234",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "911-89-1234",
+     "expected": []
+    },
+    {
+     "text": "my tax id 911-89-1234",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.us.us_mbi:US_MBI": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.us.us_mbi_recognizer.UsMbiRecognizer",
+   "source": "test_us_mbi_recognizer.py",
+   "samples": [
+    {
+     "text": "1EG4-TE5-MK73",
+     "expected": [
+      [
+       0,
+       13,
+       "1EG4-TE5-MK73",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "1EG4TE5MK73",
+     "expected": [
+      [
+       0,
+       11,
+       "1EG4TE5MK73",
+       0.3
+      ]
+     ]
+    },
+    {
+     "text": "Patient 1EG4-TE5-MK73 and 2AG9-XC4-NN22",
+     "expected": [
+      [
+       8,
+       21,
+       "1EG4-TE5-MK73",
+       0.5
+      ],
+      [
+       26,
+       39,
+       "2AG9-XC4-NN22",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "9XX9-XX9-XX99",
+     "expected": [
+      [
+       0,
+       13,
+       "9XX9-XX9-XX99",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "Medicare ID: 3CD5-FG7-HJ89",
+     "expected": [
+      [
+       13,
+       26,
+       "3CD5-FG7-HJ89",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "The MBI is 4EF6GH8JK12 for this patient",
+     "expected": [
+      [
+       11,
+       22,
+       "4EF6GH8JK12",
+       0.3
+      ]
+     ]
+    },
+    {
+     "text": "1SG4-TE5-MK73",
+     "expected": []
+    },
+    {
+     "text": "1EG4-LE5-MK73",
+     "expected": []
+    },
+    {
+     "text": "1EG4-TE5-OK73",
+     "expected": []
+    },
+    {
+     "text": "1EG4-TE5-MI73",
+     "expected": []
+    },
+    {
+     "text": "1BG4-TE5-MK73",
+     "expected": []
+    },
+    {
+     "text": "1EG4-ZE5-MK73",
+     "expected": []
+    },
+    {
+     "text": "AEG4-TE5-MK73",
+     "expected": []
+    },
+    {
+     "text": "12G4-TE5-MK73",
+     "expected": []
+    },
+    {
+     "text": "1EG4TE5MK7",
+     "expected": []
+    },
+    {
+     "text": "1EG4TE5MK734",
+     "expected": []
+    },
+    {
+     "text": "1eg4-te5-mk73",
+     "expected": [
+      [
+       0,
+       13,
+       "1eg4-te5-mk73",
+       0.5
+      ]
+     ]
+    }
+   ]
+  },
+  "maskpipe.entities.us.us_npi:US_NPI": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.us.us_npi_recognizer.UsNpiRecognizer",
+   "source": "test_us_npi_recognizer.py",
+   "samples": [
+    {
+     "text": "1234567893",
+     "expected": [
+      [
+       0,
+       10,
+       "1234567893",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "1245319599",
+     "expected": [
+      [
+       0,
+       10,
+       "1245319599",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "1003000126",
+     "expected": [
+      [
+       0,
+       10,
+       "1003000126",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "1234-567-893",
+     "expected": [
+      [
+       0,
+       12,
+       "1234-567-893",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "1234 567 893",
+     "expected": [
+      [
+       0,
+       12,
+       "1234 567 893",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "NPI: 1234567893",
+     "expected": [
+      [
+       5,
+       15,
+       "1234567893",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "Provider identifier 1245319599",
+     "expected": [
+      [
+       20,
+       30,
+       "1245319599",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "NPI 1234567893 and NPI 1245319599",
+     "expected": [
+      [
+       4,
+       14,
+       "1234567893",
+       1.0
+      ],
+      [
+       23,
+       33,
+       "1245319599",
+       1.0
+      ]
+     ]
+    },
+    {
+     "text": "0234567893",
+     "expected": []
+    },
+    {
+     "text": "3234567893",
+     "expected": []
+    },
+    {
+     "text": "9234567893",
+     "expected": []
+    },
+    {
+     "text": "123456789",
+     "expected": []
+    },
+    {
+     "text": "12345678934",
+     "expected": []
+    },
+    {
+     "text": "1111111112",
+     "expected": []
+    },
+    {
+     "text": "1234567890",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.us.us_passport:US_PASSPORT": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.us.us_passport_recognizer.UsPassportRecognizer",
+   "source": "test_us_passport_recognizer.py",
+   "samples": [
+    {
+     "text": "912803456",
+     "expected": [
+      [
+       0,
+       9,
+       "912803456",
+       0.05
+      ]
+     ]
+    },
+    {
+     "text": "Z12803456",
+     "expected": [
+      [
+       0,
+       9,
+       "Z12803456",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "A12803456",
+     "expected": [
+      [
+       0,
+       9,
+       "A12803456",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "my travel document is A12803456",
+     "expected": [
+      [
+       22,
+       31,
+       "A12803456",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "my travel passport is A12803456",
+     "expected": [
+      [
+       22,
+       31,
+       "A12803456",
+       0.1
+      ]
+     ]
+    }
+   ]
+  },
+  "maskpipe.entities.us.us_prescription_number:US_PRESCRIPTION_NUMBER": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.us.us_healthcare_admin_recognizers.UsPrescriptionNumberRecognizer",
+   "source": "test_us_healthcare_admin_recognizers.py",
+   "samples": [
+    {
+     "text": "Prescription number RX789456123 was filled by the pharmacy.",
+     "expected": [
+      [
+       20,
+       31,
+       "RX789456123",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "pReScRiPtIoN rX123456",
+     "expected": [
+      [
+       13,
+       21,
+       "rX123456",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "Prescription RX123456 and prescription RX654321.",
+     "expected": [
+      [
+       13,
+       21,
+       "RX123456",
+       0.35
+      ],
+      [
+       39,
+       47,
+       "RX654321",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "Prescription RX123456;",
+     "expected": [
+      [
+       13,
+       21,
+       "RX123456",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "Prescription RX123456",
+     "expected": [
+      [
+       13,
+       21,
+       "RX123456",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "Prescription RX123456789012",
+     "expected": [
+      [
+       13,
+       27,
+       "RX123456789012",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "RX12345",
+     "expected": []
+    },
+    {
+     "text": "RX1234567890123",
+     "expected": []
+    },
+    {
+     "text": "Rx #1234567",
+     "expected": [
+      [
+       4,
+       11,
+       "1234567",
+       0.6
+      ]
+     ]
+    },
+    {
+     "text": "Prescription number: 7654321",
+     "expected": [
+      [
+       21,
+       28,
+       "7654321",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "prescription 4455667",
+     "expected": [
+      [
+       13,
+       20,
+       "4455667",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "Billing provider EIN: 12-3456789",
+     "expected": []
+    },
+    {
+     "text": "Rendering provider TIN 20-1234567",
+     "expected": []
+    },
+    {
+     "text": "Healthcare provider tax number: 67-1234567",
+     "expected": []
+    },
+    {
+     "text": "Billing provider: 99-1234567",
+     "expected": []
+    },
+    {
+     "text": "Provider TIN# 12-3456789",
+     "expected": []
+    },
+    {
+     "text": "Billing provider EIN No. 20-1234567",
+     "expected": []
+    },
+    {
+     "text": "RX789456123",
+     "expected": [
+      [
+       0,
+       11,
+       "RX789456123",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "Case number RX789456123 is pending.",
+     "expected": [
+      [
+       12,
+       23,
+       "RX789456123",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "Provider phone extension 12-3456789",
+     "expected": []
+    },
+    {
+     "text": "provider 00-0000000 listed",
+     "expected": []
+    },
+    {
+     "text": "Employee tax ID 12-3456789",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.us.us_prior_authorization_number:US_PRIOR_AUTHORIZATION_NUMBER": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.us.us_healthcare_admin_recognizers.UsPriorAuthorizationNumberRecognizer",
+   "source": "test_us_healthcare_admin_recognizers.py",
+   "samples": [
+    {
+     "text": "Prior authorization PA-987654321 approved for treatment.",
+     "expected": [
+      [
+       20,
+       32,
+       "PA-987654321",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "pRiOr AuThOrIzAtIoN pa-123456",
+     "expected": [
+      [
+       20,
+       29,
+       "pa-123456",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "Prior authorization PA-123456; prior authorization PA-654321.",
+     "expected": [
+      [
+       20,
+       29,
+       "PA-123456",
+       0.35
+      ],
+      [
+       51,
+       60,
+       "PA-654321",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "Prior authorization PA-123456.",
+     "expected": [
+      [
+       20,
+       29,
+       "PA-123456",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "Prior authorization PA-123456",
+     "expected": [
+      [
+       20,
+       29,
+       "PA-123456",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "Prior authorization PA-123456789012",
+     "expected": [
+      [
+       20,
+       35,
+       "PA-123456789012",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "PA-12345",
+     "expected": []
+    },
+    {
+     "text": "PA-1234567890123",
+     "expected": []
+    },
+    {
+     "text": "Prior authorization number: 987654321 approved.",
+     "expected": [
+      [
+       28,
+       37,
+       "987654321",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "Billing provider EIN: 12-3456789",
+     "expected": []
+    },
+    {
+     "text": "Rendering provider TIN 20-1234567",
+     "expected": []
+    },
+    {
+     "text": "Healthcare provider tax number: 67-1234567",
+     "expected": []
+    },
+    {
+     "text": "Billing provider: 99-1234567",
+     "expected": []
+    },
+    {
+     "text": "Provider TIN# 12-3456789",
+     "expected": []
+    },
+    {
+     "text": "Billing provider EIN No. 20-1234567",
+     "expected": []
+    },
+    {
+     "text": "PA-987654321",
+     "expected": [
+      [
+       0,
+       12,
+       "PA-987654321",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "Order number PA-987654321 is ready.",
+     "expected": [
+      [
+       13,
+       25,
+       "PA-987654321",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "Provider phone extension 12-3456789",
+     "expected": []
+    },
+    {
+     "text": "provider 00-0000000 listed",
+     "expected": []
+    },
+    {
+     "text": "Employee tax ID 12-3456789",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.us.us_provider_tax_id:US_PROVIDER_TAX_ID": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.us.us_healthcare_admin_recognizers.UsProviderTaxIdRecognizer",
+   "source": "test_us_healthcare_admin_recognizers.py",
+   "samples": [
+    {
+     "text": "Provider Tax ID 12-3456789 belongs to the billing provider.",
+     "expected": [
+      [
+       16,
+       26,
+       "12-3456789",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "bIlLiNg PrOvIdEr eIn: 12-3456789",
+     "expected": [
+      [
+       22,
+       32,
+       "12-3456789",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "Provider EIN 12-3456789 and provider TIN 20-1234567.",
+     "expected": [
+      [
+       13,
+       23,
+       "12-3456789",
+       0.35
+      ],
+      [
+       41,
+       51,
+       "20-1234567",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "Provider EIN 12-3456789.",
+     "expected": [
+      [
+       13,
+       23,
+       "12-3456789",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "12-123456",
+     "expected": []
+    },
+    {
+     "text": "12-12345678",
+     "expected": []
+    },
+    {
+     "text": "Billing provider EIN: 12-3456789",
+     "expected": [
+      [
+       22,
+       32,
+       "12-3456789",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "Rendering provider TIN 20-1234567",
+     "expected": [
+      [
+       23,
+       33,
+       "20-1234567",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "Healthcare provider tax number: 67-1234567",
+     "expected": [
+      [
+       32,
+       42,
+       "67-1234567",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "Billing provider: 99-1234567",
+     "expected": [
+      [
+       18,
+       28,
+       "99-1234567",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "Provider TIN# 12-3456789",
+     "expected": [
+      [
+       14,
+       24,
+       "12-3456789",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "Billing provider EIN No. 20-1234567",
+     "expected": [
+      [
+       25,
+       35,
+       "20-1234567",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "12-3456789",
+     "expected": [
+      [
+       0,
+       10,
+       "12-3456789",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "Invoice number 12-3456789 was posted.",
+     "expected": [
+      [
+       15,
+       25,
+       "12-3456789",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "Provider phone extension 12-3456789",
+     "expected": [
+      [
+       25,
+       35,
+       "12-3456789",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "provider 00-0000000 listed",
+     "expected": []
+    },
+    {
+     "text": "Employee tax ID 12-3456789",
+     "expected": [
+      [
+       16,
+       26,
+       "12-3456789",
+       0.1
+      ]
+     ]
+    }
+   ]
+  },
+  "maskpipe.entities.us.us_referral_number:US_REFERRAL_NUMBER": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.us.us_healthcare_admin_recognizers.UsReferralNumberRecognizer",
+   "source": "test_us_healthcare_admin_recognizers.py",
+   "samples": [
+    {
+     "text": "Infusion referral number INF2025001234 is ready for scheduling.",
+     "expected": [
+      [
+       25,
+       38,
+       "INF2025001234",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "rEfErRaL inf123456",
+     "expected": [
+      [
+       9,
+       18,
+       "inf123456",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "Referral REF123456 and referral INF654321.",
+     "expected": [
+      [
+       9,
+       18,
+       "REF123456",
+       0.35
+      ],
+      [
+       32,
+       41,
+       "INF654321",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "Referral REF123456.",
+     "expected": [
+      [
+       9,
+       18,
+       "REF123456",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "Referral REF123456",
+     "expected": [
+      [
+       9,
+       18,
+       "REF123456",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "Referral INF123456789012",
+     "expected": [
+      [
+       9,
+       24,
+       "INF123456789012",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "REF12345",
+     "expected": []
+    },
+    {
+     "text": "INF1234567890123",
+     "expected": []
+    },
+    {
+     "text": "Infusion referral number: 2025001234",
+     "expected": [
+      [
+       26,
+       36,
+       "2025001234",
+       0.35
+      ]
+     ]
+    },
+    {
+     "text": "Billing provider EIN: 12-3456789",
+     "expected": []
+    },
+    {
+     "text": "Rendering provider TIN 20-1234567",
+     "expected": []
+    },
+    {
+     "text": "Healthcare provider tax number: 67-1234567",
+     "expected": []
+    },
+    {
+     "text": "Billing provider: 99-1234567",
+     "expected": []
+    },
+    {
+     "text": "Provider TIN# 12-3456789",
+     "expected": []
+    },
+    {
+     "text": "Billing provider EIN No. 20-1234567",
+     "expected": []
+    },
+    {
+     "text": "INF2025001234",
+     "expected": [
+      [
+       0,
+       13,
+       "INF2025001234",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "Claim number INF2025001234 was denied.",
+     "expected": [
+      [
+       13,
+       26,
+       "INF2025001234",
+       0.1
+      ]
+     ]
+    },
+    {
+     "text": "Provider phone extension 12-3456789",
+     "expected": []
+    },
+    {
+     "text": "provider 00-0000000 listed",
+     "expected": []
+    },
+    {
+     "text": "Employee tax ID 12-3456789",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.us.us_ssn:US_SSN": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.country_specific.us.us_ssn_recognizer.UsSsnRecognizer",
+   "source": "test_us_ssn_recognizer.py",
+   "samples": [
+    {
+     "text": "078-051121 07805-1121",
+     "expected": [
+      [
+       0,
+       10,
+       "078-051121",
+       0.05
+      ],
+      [
+       11,
+       21,
+       "07805-1121",
+       0.05
+      ]
+     ]
+    },
+    {
+     "text": "078051121",
+     "expected": [
+      [
+       0,
+       9,
+       "078051121",
+       0.05
+      ]
+     ]
+    },
+    {
+     "text": "078-05-1123",
+     "expected": [
+      [
+       0,
+       11,
+       "078-05-1123",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "078.05.1123",
+     "expected": [
+      [
+       0,
+       11,
+       "078.05.1123",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "078 05 1123",
+     "expected": [
+      [
+       0,
+       11,
+       "078 05 1123",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "abc 078 05 1123 abc",
+     "expected": [
+      [
+       4,
+       15,
+       "078 05 1123",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "987-65-4321",
+     "expected": [
+      [
+       0,
+       11,
+       "987-65-4321",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "987-65-4322",
+     "expected": [
+      [
+       0,
+       11,
+       "987-65-4322",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "987-65-4323",
+     "expected": [
+      [
+       0,
+       11,
+       "987-65-4323",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "987-65-4324",
+     "expected": [
+      [
+       0,
+       11,
+       "987-65-4324",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "987-65-4325",
+     "expected": [
+      [
+       0,
+       11,
+       "987-65-4325",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "987-65-4326",
+     "expected": [
+      [
+       0,
+       11,
+       "987-65-4326",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "987-65-4327",
+     "expected": [
+      [
+       0,
+       11,
+       "987-65-4327",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "987-65-4328",
+     "expected": [
+      [
+       0,
+       11,
+       "987-65-4328",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "987-65-4329",
+     "expected": [
+      [
+       0,
+       11,
+       "987-65-4329",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "219-09-9999",
+     "expected": [
+      [
+       0,
+       11,
+       "219-09-9999",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "0780511201",
+     "expected": []
+    },
+    {
+     "text": "078051120",
+     "expected": []
+    },
+    {
+     "text": "000000000",
+     "expected": []
+    },
+    {
+     "text": "666000000",
+     "expected": []
+    },
+    {
+     "text": "078-05-0000",
+     "expected": []
+    },
+    {
+     "text": "078 00 1123",
+     "expected": []
+    },
+    {
+     "text": "693-09.4444",
+     "expected": []
+    },
+    {
+     "text": "987-65-4320",
+     "expected": []
+    },
+    {
+     "text": "078-05-1120",
+     "expected": []
+    },
+    {
+     "text": "123-45-6789",
+     "expected": []
+    },
+    {
+     "text": "000-12-3456",
+     "expected": []
+    },
+    {
+     "text": "666-12-3456",
+     "expected": []
+    }
+   ]
+  },
+  "maskpipe.entities.uuid:UUID": {
+   "recognizer": "presidio_analyzer.predefined_recognizers.generic.uuid_recognizer.UuidRecognizer",
+   "source": "test_uuid_recognizer.py",
+   "samples": [
+    {
+     "text": "Request ID: 550e8400-e29b-41d4-a716-446655440000",
+     "expected": [
+      [
+       12,
+       48,
+       "550e8400-e29b-41d4-a716-446655440000",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "User UUID: 6fa459ea-ee8a-3ca4-894e-db77e160355e",
+     "expected": [
+      [
+       11,
+       47,
+       "6fa459ea-ee8a-3ca4-894e-db77e160355e",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "Trace: f47ac10b-58cc-1372-8567-0e02b2c3d479",
+     "expected": [
+      [
+       7,
+       43,
+       "f47ac10b-58cc-1372-8567-0e02b2c3d479",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "DCE UUID: 550e8400-e29b-21d4-a716-446655440000",
+     "expected": [
+      [
+       10,
+       46,
+       "550e8400-e29b-21d4-a716-446655440000",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "6ba7b810-9dad-31d1-80b4-00c04fd430c8",
+     "expected": [
+      [
+       0,
+       36,
+       "6ba7b810-9dad-31d1-80b4-00c04fd430c8",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "Object id 74738ff5-5367-5958-9aee-98fffdcd1876 created",
+     "expected": [
+      [
+       10,
+       46,
+       "74738ff5-5367-5958-9aee-98fffdcd1876",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "Sortable ID: 1ec9414c-232a-6b00-b3c8-9e6bdeced846",
+     "expected": [
+      [
+       13,
+       49,
+       "1ec9414c-232a-6b00-b3c8-9e6bdeced846",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "New record: 018f4f8e-9a3b-7c3d-8e9f-1a2b3c4d5e6f",
+     "expected": [
+      [
+       12,
+       48,
+       "018f4f8e-9a3b-7c3d-8e9f-1a2b3c4d5e6f",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "Custom UUID: 550e8400-e29b-81d4-a716-446655440000",
+     "expected": [
+      [
+       13,
+       49,
+       "550e8400-e29b-81d4-a716-446655440000",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "GUID: 550E8400-E29B-41D4-A716-446655440000",
+     "expected": [
+      [
+       6,
+       42,
+       "550E8400-E29B-41D4-A716-446655440000",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "unique identifier: 550e8400-e29b-41d4-a716-446655440000",
+     "expected": [
+      [
+       19,
+       55,
+       "550e8400-e29b-41d4-a716-446655440000",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "The guid is 6fa459ea-ee8a-3ca4-894e-db77e160355e",
+     "expected": [
+      [
+       12,
+       48,
+       "6fa459ea-ee8a-3ca4-894e-db77e160355e",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "IDs: 550e8400-e29b-41d4-a716-446655440000 and f47ac10b-58cc-1372-8567-0e02b2c3d479",
+     "expected": [
+      [
+       5,
+       41,
+       "550e8400-e29b-41d4-a716-446655440000",
+       0.5
+      ],
+      [
+       46,
+       82,
+       "f47ac10b-58cc-1372-8567-0e02b2c3d479",
+       0.5
+      ]
+     ]
+    },
+    {
+     "text": "Not a UUID: 550e8400-e29b-41d4-a716",
+     "expected": []
+    },
+    {
+     "text": "Invalid: zzzzzzzz-zzzz-zzzz-zzzz-zzzzzzzzzzzz",
+     "expected": []
+    },
+    {
+     "text": "Nil UUID: 00000000-0000-0000-0000-000000000000",
+     "expected": []
+    },
+    {
+     "text": "Bad version: 550e8400-e29b-01d4-a716-446655440000",
+     "expected": []
+    },
+    {
+     "text": "Bad version: 550e8400-e29b-91d4-a716-446655440000",
+     "expected": []
+    },
+    {
+     "text": "Bad variant: 550e8400-e29b-41d4-1716-446655440000",
+     "expected": []
+    }
+   ]
+  }
+ }
+}

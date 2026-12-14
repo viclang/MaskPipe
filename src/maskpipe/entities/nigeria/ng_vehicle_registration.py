@@ -7,13 +7,16 @@ from maskpipe.entities.entity import ContextPattern, Entity, Pattern
 
 # BEGIN GENERATED: patterns
 _PATTERNS: list[Pattern] = [
-    {"score": 0.5, "pattern": [{"TEXT": {"REGEX": r"\b[A-Z]{3}[- ]?\d{3}[A-Z]{2}\b"}}]},
+    {
+        "score": 0.5,
+        "pattern": [{"TEXT": {"REGEX": r"(?i)\b[A-Z]{3}[- ]?\d{3}[A-Z]{2}\b"}}],
+    },
     {
         "score": 0.5,
         "pattern": [
-            {"TEXT": {"REGEX": r"\b[A-Z]{3}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b[A-Z]{3}\b"}},
             {"TEXT": "-", "OP": "?"},
-            {"TEXT": {"REGEX": r"\b\d{3}[A-Z]{2}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b\d{3}[A-Z]{2}\b"}},
         ],
     },
 ]

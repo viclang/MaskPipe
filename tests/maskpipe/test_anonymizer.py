@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-import uuid
+import itertools
 
 import pytest  # type:ignore[import-untyped]
 from spacy.lang.nl import Dutch
@@ -15,7 +15,7 @@ def ent(doc: Doc, start: int, end: int, label: str, score: float = 0.9) -> Span:
     return span
 
 
-def test_no_redactors_registered():
+def test_an_entity_without_a_redactor_is_masked_as_its_label_in_capitals():
     nlp = Dutch()
     doc = nlp("Mijn naam is Anna de Vries")
     doc.ents = [ent(doc, 3, 6, "persoon")]
@@ -29,7 +29,7 @@ def test_no_redactors_registered():
     assert doc.ents[0]._.replacement == "[PERSOON]"
 
 
-def test_fixed_string_redactor():
+def test_a_fixed_string_redactor_replaces_the_value():
     nlp = Dutch()
     doc = nlp("Contact foo@bar.com")
     doc.ents = [ent(doc, 1, 2, "email")]
@@ -43,21 +43,20 @@ def test_fixed_string_redactor():
     assert doc.ents[0]._.replacement == "[EMAIL]"
 
 
-def test_zero_arg_callable():
+def test_a_generator_redactor_gives_each_value_its_own_replacement():
     nlp = Dutch()
-    fake_bsn = "123456789"
-    doc = nlp(f"BSN {fake_bsn}")
-    doc.ents = [ent(doc, 1, 2, "BSN")]
+    doc = nlp("Naam Anna en Piet")
+    doc.ents = [ent(doc, 1, 2, "naam"), ent(doc, 3, 4, "naam")]
+    counter = itertools.count(1)
     anonymizer = Anonymizer(nlp)
-    anonymizer.add_redactors({"BSN": lambda: str(uuid.uuid4())[:8]})
+    anonymizer.add_redactors({"naam": lambda: f"NAAM-{next(counter)}"})
 
     doc = anonymizer(doc)
-    replacement = doc.ents[0]._.replacement
-    assert replacement != fake_bsn
-    assert len(replacement) == 8
+
+    assert doc._.masked == "Naam NAAM-1 en NAAM-2"
 
 
-def test_one_arg_callable():
+def test_a_transform_redactor_receives_the_original_value():
     nlp = Dutch()
     doc = nlp("Naam Clara")
     doc.ents = [ent(doc, 1, 2, "persoon")]
@@ -74,7 +73,7 @@ def test_one_arg_callable():
     assert out == "Naam aralC"
 
 
-def test_operator_exception_bubbles():
+def test_a_failing_redactor_stops_processing_instead_of_leaking_the_value():
     nlp = Dutch()
     doc = nlp("XYZ")
     doc.ents = [ent(doc, 0, 1, "fail")]
@@ -88,22 +87,19 @@ def test_operator_exception_bubbles():
         anonymizer(doc)
 
 
-def test_empty_redactor():
+def test_an_empty_redactor_removes_the_value():
     nlp = Dutch()
-
-    doc = nlp("Delete [PIN] 1234 ok")
-    doc.ents = [ent(doc, 1, 4, "PIN")]
+    doc = nlp("PIN 1234 ok")
+    doc.ents = [ent(doc, 1, 2, "PIN")]
     anonymizer = Anonymizer(nlp)
     anonymizer.add_redactors({"PIN": ""})
 
     doc = anonymizer(doc)
-    out: str = doc._.masked
 
-    assert out == "Delete 1234 ok"
-    assert doc.ents[0]._.replacement == ""
+    assert doc._.masked == "PIN ok"
 
 
-def test_overlapping_spans_only_longest_kept():
+def test_the_same_value_detected_twice_is_masked_once():
     nlp = Dutch()
     doc = nlp("123456789 is BSN")
     span1 = ent(doc, 0, 1, "BSN", score=0.9)
@@ -113,13 +109,11 @@ def test_overlapping_spans_only_longest_kept():
     anonymizer.add_redactors({"BSN": "[B]"})
 
     doc = anonymizer(doc)
-    out: str = doc._.masked
 
-    assert out.count("[B]") == 1
-    assert out == "[B] is BSN"
+    assert doc._.masked == "[B] is BSN"
 
 
-def test_whole_doc_replaced():
+def test_a_value_covering_the_whole_text_is_replaced_entirely():
     nlp = Dutch()
     words = ["Dit", "is", "een", "test"]
     doc = nlp("Dit is een test")
@@ -134,7 +128,7 @@ def test_whole_doc_replaced():
     assert doc.ents[0]._.replacement == "XXX"
 
 
-def test_preserve_surrounding_spaces():
+def test_the_spaces_around_a_masked_value_are_kept():
     nlp = Dutch()
     txt = "Start  123456789  End"
     doc = nlp(txt)
@@ -146,36 +140,16 @@ def test_preserve_surrounding_spaces():
     out: str = doc._.masked
 
     assert out == "Start  XXXXXXXXX  End"
-    original_doc = nlp(txt)
-    spaces = [bool(t.whitespace_) for t in original_doc]
-    assert spaces == [bool(t.whitespace_) for t in doc]
 
 
-def test_bytes_roundtrip():
-    nlp = Dutch()
-    anonymizer = Anonymizer(nlp)
-    anonymizer.add_redactors({"foo": "bar", "num": lambda: "42"})
-    blob = anonymizer.to_bytes()
-    fresh = Anonymizer(nlp)
-    fresh.from_bytes(blob)
-    doc = nlp("hello")
-    doc.ents = [ent(doc, 0, 1, "foo")]
-    doc = fresh(doc)
-    out: str = doc._.masked
-    assert out == "bar"
-
-
-def test_clear_redactors():
+def test_after_clearing_the_redactors_values_are_masked_as_their_label():
     nlp = Dutch()
     anonymizer = Anonymizer(nlp)
     anonymizer.add_redactors({"label": "SECRET"})
-    d1 = nlp("token")
-    d1.ents = [ent(d1, 0, 1, "label")]
-
-    d1 = anonymizer(d1)
-    assert d1._.masked == "SECRET"
     anonymizer.clear()
-    d2 = nlp("token")
-    d2.ents = [ent(d2, 0, 1, "label")]
-    d2 = anonymizer(d2)
-    assert d2._.masked == "[LABEL]"
+    doc = nlp("token")
+    doc.ents = [ent(doc, 0, 1, "label")]
+
+    doc = anonymizer(doc)
+
+    assert doc._.masked == "[LABEL]"

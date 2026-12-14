@@ -12,14 +12,14 @@ from maskpipe.entities.util import sanitize_value
 _PATTERNS: list[Pattern] = [
     {
         "score": 0.5,
-        "pattern": [{"TEXT": {"REGEX": r"\b[X-Z]?[0-9]?[0-9]{7}[-]?[A-Z]\b"}}],
+        "pattern": [{"TEXT": {"REGEX": r"(?i)\b[X-Z]?[0-9]?[0-9]{7}[-]?[A-Z]\b"}}],
     },
     {
         "score": 0.5,
         "pattern": [
-            {"TEXT": {"REGEX": r"\b[X-Z]?[0-9]?[0-9]{7}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b[X-Z]?[0-9]?[0-9]{7}\b"}},
             {"TEXT": "-"},
-            {"TEXT": {"REGEX": r"\b[A-Z]\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b[A-Z]\b"}},
         ],
     },
 ]

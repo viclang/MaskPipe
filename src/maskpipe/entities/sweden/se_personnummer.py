@@ -9,8 +9,8 @@ from maskpipe.entities.entity import ContextPattern, Entity, Pattern
 
 # BEGIN GENERATED: patterns
 _PATTERNS: list[Pattern] = [
-    {"score": 0.5, "pattern": [{"TEXT": {"REGEX": r"\b(\d{6,8})([-+]?)\d{4}\b"}}]},
-    {"score": 0.1, "pattern": [{"TEXT": {"REGEX": r"(\d{6,8})([-+]?)\d{4}"}}]},
+    {"score": 0.5, "pattern": [{"TEXT": {"REGEX": r"(?i)\b(\d{6,8})([-+]?)\d{4}\b"}}]},
+    {"score": 0.1, "pattern": [{"TEXT": {"REGEX": r"(?i)(\d{6,8})([-+]?)\d{4}"}}]},
 ]
 # END GENERATED: patterns
 

@@ -1,4 +1,6 @@
+from collections.abc import Iterable, Sequence
 from collections.abc import Set as AbstractSet
+from pathlib import Path
 from typing import (
     Any,
     NotRequired,
@@ -6,10 +8,13 @@ from typing import (
     TypedDict,
 )
 
+import srsly
+from spacy import util
 from spacy.language import Language
 from spacy.matcher import Matcher
 from spacy.pipeline import Pipe
 from spacy.tokens import Doc, Span
+from spacy.util import SimpleFrozenList, ensure_path
 
 
 class ContextPattern(TypedDict):
@@ -31,7 +36,8 @@ class ContextEnhancer(Pipe):
         style: str = "span",
         default_score: float = 0.35,
         min_enhanced_score: float = 0.4,
-        context_window: tuple[int, int] = (5, 3),
+        # Sequence, not tuple: a saved config stores the window as a JSON list.
+        context_window: Sequence[int] = (5, 3),
         allow_dependency_link: bool = True,
     ):
         """Initialize ContextEnhancer.
@@ -143,9 +149,50 @@ class ContextEnhancer(Pipe):
         self._set_spans(doc, processed_spans)
         return doc
 
-    def add_patterns(self, patterns: list[ContextPattern]) -> None:
+    def add_patterns(self, patterns: Iterable[ContextPattern]) -> None:
         """Add patterns to the context enhancer."""
         self._patterns.extend(patterns)
+
+    def from_bytes(
+        self,
+        bytes_data: bytes,
+        *,
+        exclude: Iterable[str] = SimpleFrozenList(),
+    ) -> "ContextEnhancer":
+        """Load context patterns from a byte blob, replacing the current ones."""
+        self._patterns = []
+        deserializers = {"patterns": lambda b: self.add_patterns(srsly.json_loads(b))}
+        util.from_bytes(bytes_data, deserializers, exclude)  # ty:ignore[invalid-argument-type]
+        return self
+
+    def to_bytes(self, *, exclude: Iterable[str] = SimpleFrozenList()) -> bytes:
+        """Serialize the context patterns to a byte blob."""
+        serializers = {"patterns": lambda: srsly.json_dumps(self._patterns)}
+        return util.to_bytes(serializers, exclude)  # ty:ignore[invalid-argument-type]
+
+    def from_disk(
+        self,
+        path: str | Path,
+        *,
+        exclude: Iterable[str] = SimpleFrozenList(),
+    ) -> "ContextEnhancer":
+        """Load context patterns from a directory, replacing the current ones."""
+        self._patterns = []
+        path = ensure_path(path)
+        deserializers = {"patterns": lambda p: self.add_patterns(srsly.read_jsonl(p))}
+        util.from_disk(path, deserializers, exclude)  # ty:ignore[invalid-argument-type]
+        return self
+
+    def to_disk(
+        self,
+        path: str | Path,
+        *,
+        exclude: Iterable[str] = SimpleFrozenList(),
+    ) -> None:
+        """Save the context patterns to a directory."""
+        path = ensure_path(path)
+        serializers = {"patterns": lambda p: srsly.write_jsonl(p, self._patterns)}
+        util.to_disk(path, serializers, exclude)  # ty:ignore[invalid-argument-type]
 
     def _get_spans(self, doc: Doc) -> list[Span]:
         """Get current spans."""

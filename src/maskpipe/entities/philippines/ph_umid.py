@@ -7,18 +7,18 @@ from maskpipe.entities.entity import ContextPattern, Entity, Pattern
 
 # BEGIN GENERATED: patterns
 _PATTERNS: list[Pattern] = [
-    {"score": 0.5, "pattern": [{"TEXT": {"REGEX": r"\b\d{4}-\d{7}-\d\b"}}]},
+    {"score": 0.5, "pattern": [{"TEXT": {"REGEX": r"(?i)\b\d{4}-\d{7}-\d\b"}}]},
     {
         "score": 0.5,
         "pattern": [
-            {"TEXT": {"REGEX": r"\b\d{4}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b\d{4}\b"}},
             {"TEXT": "-"},
-            {"TEXT": {"REGEX": r"\b\d{7}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b\d{7}\b"}},
             {"TEXT": "-"},
-            {"TEXT": {"REGEX": r"\b\d\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b\d\b"}},
         ],
     },
-    {"score": 0.3, "pattern": [{"TEXT": {"REGEX": r"\b\d{12}\b"}}]},
+    {"score": 0.3, "pattern": [{"TEXT": {"REGEX": r"(?i)\b\d{12}\b"}}]},
 ]
 # END GENERATED: patterns
 

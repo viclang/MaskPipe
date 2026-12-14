@@ -11,7 +11,7 @@ from maskpipe.entities.entity import ContextPattern, Entity, Pattern
 
 # BEGIN GENERATED: patterns
 _PATTERNS: list[Pattern] = [
-    {"score": 0.2, "pattern": [{"TEXT": {"REGEX": r"\b\d{10}[0-2][89]\d\b"}}]},
+    {"score": 0.2, "pattern": [{"TEXT": {"REGEX": r"(?i)\b\d{10}[0-2][89]\d\b"}}]},
 ]
 # END GENERATED: patterns
 

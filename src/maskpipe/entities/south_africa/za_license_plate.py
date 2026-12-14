@@ -15,7 +15,7 @@ _PATTERNS: list[Pattern] = [
         "pattern": [
             {
                 "TEXT": {
-                    "REGEX": r"\b[A-Z]{2,4}\d{2,4}[A-Z]{0,4}(?:GP|ZN|WP|EC|NC|FS|LP|MP|NW)\b"
+                    "REGEX": r"(?i)\b[A-Z]{2,4}\d{2,4}[A-Z]{0,4}(?:GP|ZN|WP|EC|NC|FS|LP|MP|NW)\b"
                 }
             }
         ],
@@ -25,7 +25,7 @@ _PATTERNS: list[Pattern] = [
         "pattern": [
             {
                 "TEXT": {
-                    "REGEX": r"\b[A-Z]{2}\s?\d{2}\s?[A-Z]{2}\s?(?:GP|ZN|WP|EC|NC|FS|LP|MP|NW)\b"
+                    "REGEX": r"(?i)\b[A-Z]{2}\s?\d{2}\s?[A-Z]{2}\s?(?:GP|ZN|WP|EC|NC|FS|LP|MP|NW)\b"
                 }
             }
         ],
@@ -33,10 +33,10 @@ _PATTERNS: list[Pattern] = [
     {
         "score": 0.3,
         "pattern": [
-            {"TEXT": {"REGEX": r"\b[A-Z]{2}\b"}},
-            {"TEXT": {"REGEX": r"\b\d{2}\b"}},
-            {"TEXT": {"REGEX": r"\b[A-Z]{2}\b"}},
-            {"TEXT": {"REGEX": r"\b(?:GP|ZN|WP|EC|NC|FS|LP|MP|NW)\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b[A-Z]{2}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b\d{2}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b[A-Z]{2}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b(?:GP|ZN|WP|EC|NC|FS|LP|MP|NW)\b"}},
         ],
     },
     {
@@ -44,7 +44,7 @@ _PATTERNS: list[Pattern] = [
         "pattern": [
             {
                 "TEXT": {
-                    "REGEX": r"\b[A-Z]{2,3}\s?\d{2,3}\s?(?:GP|ZN|WP|EC|NC|FS|LP|MP|NW)\b"
+                    "REGEX": r"(?i)\b[A-Z]{2,3}\s?\d{2,3}\s?(?:GP|ZN|WP|EC|NC|FS|LP|MP|NW)\b"
                 }
             }
         ],
@@ -52,18 +52,21 @@ _PATTERNS: list[Pattern] = [
     {
         "score": 0.3,
         "pattern": [
-            {"TEXT": {"REGEX": r"\b[A-Z]{2,3}\b"}},
-            {"TEXT": {"REGEX": r"\b\d{2,3}\b"}},
-            {"TEXT": {"REGEX": r"\b(?:GP|ZN|WP|EC|NC|FS|LP|MP|NW)\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b[A-Z]{2,3}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b\d{2,3}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b(?:GP|ZN|WP|EC|NC|FS|LP|MP|NW)\b"}},
         ],
     },
-    {"score": 0.3, "pattern": [{"TEXT": {"REGEX": r"\b\d{2,3}\s?[A-Z]{2,3}\s?EC\b"}}]},
+    {
+        "score": 0.3,
+        "pattern": [{"TEXT": {"REGEX": r"(?i)\b\d{2,3}\s?[A-Z]{2,3}\s?EC\b"}}],
+    },
     {
         "score": 0.3,
         "pattern": [
-            {"TEXT": {"REGEX": r"\b\d{2,3}\b"}},
-            {"TEXT": {"REGEX": r"\b[A-Z]{2,3}\b"}},
-            {"TEXT": {"REGEX": r"\bEC\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b\d{2,3}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b[A-Z]{2,3}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\bEC\b"}},
         ],
     },
 ]

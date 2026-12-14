@@ -10,16 +10,19 @@ from maskpipe.entities.util import sanitize_value
 
 # BEGIN GENERATED: patterns
 _PATTERNS: list[Pattern] = [
-    {"score": 0.05, "pattern": [{"TEXT": {"REGEX": r"\b[0123678]\d{8}\b"}}]},
-    {"score": 0.3, "pattern": [{"TEXT": {"REGEX": r"\b[0123678]\d{3}-\d{4}-\d\b"}}]},
+    {"score": 0.05, "pattern": [{"TEXT": {"REGEX": r"(?i)\b[0123678]\d{8}\b"}}]},
+    {
+        "score": 0.3,
+        "pattern": [{"TEXT": {"REGEX": r"(?i)\b[0123678]\d{3}-\d{4}-\d\b"}}],
+    },
     {
         "score": 0.3,
         "pattern": [
-            {"TEXT": {"REGEX": r"\b[0123678]\d{3}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b[0123678]\d{3}\b"}},
             {"TEXT": "-"},
-            {"TEXT": {"REGEX": r"\b\d{4}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b\d{4}\b"}},
             {"TEXT": "-"},
-            {"TEXT": {"REGEX": r"\b\d\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b\d\b"}},
         ],
     },
 ]

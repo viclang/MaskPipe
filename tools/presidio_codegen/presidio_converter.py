@@ -63,8 +63,14 @@ class PresidioConverter:
     # Used to mask char classes when scanning for bare literal separators.
     _CC_MASK = re.compile(r"\[[^\]]*\]")
     _MARKER = "\x00"
+    # A global inline flag group such as (?i), which Python's re only accepts at the
+    # very start of a pattern; Presidio compiles with the regex module, which allows
+    # it anywhere.
+    _INLINE_FLAGS = re.compile(r"\(\?([aiLmsux]+)\)")
 
-    def translate_pattern(self, regex: str, score: float) -> list[Pattern]:
+    def translate_pattern(
+        self, regex: str, score: float, *, ignore_case: bool = False
+    ) -> list[Pattern]:
         """Translate a Presidio regex to one or two maskpipe Pattern dicts.
 
         Always produces the original as a single-token pattern (covers tokenizers
@@ -77,7 +83,34 @@ class PresidioConverter:
 
         If the split produces unbalanced regex fragments (e.g. from an outer
         capturing group), the multi-token variant is silently skipped.
+
+        Inline flag groups move to the front of every produced regex, and
+        ``ignore_case`` adds ``(?i)`` there: Presidio matches case-insensitively
+        by default. Returns no patterns when Python's ``re`` cannot compile the
+        regex (e.g. a variable-width look-behind, which only the regex module
+        supports); spaCy would raise on it.
         """
+        flags = set("".join(self._INLINE_FLAGS.findall(regex)))
+        if ignore_case:
+            flags.add("i")
+        regex = self._INLINE_FLAGS.sub("", regex)
+        if not self._all_valid(regex):
+            return []
+        prefix = f"(?{''.join(sorted(flags))})" if flags else ""
+        return [
+            Pattern(
+                pattern=[
+                    {**token, "TEXT": {"REGEX": prefix + token["TEXT"]["REGEX"]}}
+                    if isinstance(token.get("TEXT"), dict) and "REGEX" in token["TEXT"]
+                    else token
+                    for token in p["pattern"]
+                ],
+                score=p["score"],
+            )
+            for p in self._translate_unflagged(regex, score)
+        ]
+
+    def _translate_unflagged(self, regex: str, score: float) -> list[Pattern]:
         single = Pattern(pattern=[{"TEXT": {"REGEX": regex}}], score=score)
         sep_matches = list(self._SEP_CLASS.finditer(regex))
 

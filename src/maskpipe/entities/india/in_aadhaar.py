@@ -10,19 +10,19 @@ from maskpipe.entities.util import is_verhoeff_number, sanitize_value
 
 # BEGIN GENERATED: patterns
 _PATTERNS: list[Pattern] = [
-    {"score": 0.01, "pattern": [{"TEXT": {"REGEX": r"\b[0-9]{12}\b"}}]},
+    {"score": 0.01, "pattern": [{"TEXT": {"REGEX": r"(?i)\b[0-9]{12}\b"}}]},
     {
         "score": 0.01,
-        "pattern": [{"TEXT": {"REGEX": r"\b[0-9]{4}[- :][0-9]{4}[- :][0-9]{4}\b"}}],
+        "pattern": [{"TEXT": {"REGEX": r"(?i)\b[0-9]{4}[- :][0-9]{4}[- :][0-9]{4}\b"}}],
     },
     {
         "score": 0.01,
         "pattern": [
-            {"TEXT": {"REGEX": r"\b[0-9]{4}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b[0-9]{4}\b"}},
             {"TEXT": "-", "OP": "?"},
-            {"TEXT": {"REGEX": r"\b[0-9]{4}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b[0-9]{4}\b"}},
             {"TEXT": "-", "OP": "?"},
-            {"TEXT": {"REGEX": r"\b[0-9]{4}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b[0-9]{4}\b"}},
         ],
     },
 ]

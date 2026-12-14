@@ -7,17 +7,7 @@ from maskpipe.entities.entity import ContextPattern, Entity, Pattern
 
 # BEGIN GENERATED: patterns
 _PATTERNS: list[Pattern] = [
-    {
-        "score": 0.35,
-        "pattern": [
-            {
-                "TEXT": {
-                    "REGEX": r"(?<=\b(?:referral|infusion\s+referral)(?:\s*(?:#|no\.?|number|id)\s*:?\s*|\s*:\s*|\s+))(?:(?:REF|INF)-?)?\d{6,12}\b"
-                }
-            }
-        ],
-    },
-    {"score": 0.1, "pattern": [{"TEXT": {"REGEX": r"\b(?:REF|INF)-?\d{6,12}\b"}}]},
+    {"score": 0.1, "pattern": [{"TEXT": {"REGEX": r"(?i)\b(?:REF|INF)-?\d{6,12}\b"}}]},
 ]
 # END GENERATED: patterns
 

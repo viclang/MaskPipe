@@ -10,7 +10,7 @@ from maskpipe.entities.util import sanitize_value
 
 # BEGIN GENERATED: patterns
 _PATTERNS: list[Pattern] = [
-    {"score": 0.3, "pattern": [{"TEXT": {"REGEX": r"\b[1-9][0-9]{10}\b"}}]},
+    {"score": 0.3, "pattern": [{"TEXT": {"REGEX": r"(?i)\b[1-9][0-9]{10}\b"}}]},
 ]
 # END GENERATED: patterns
 

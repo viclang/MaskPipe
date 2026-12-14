@@ -9,7 +9,7 @@ from maskpipe.entities.entity import ContextPattern, Entity, Pattern
 _PATTERNS: list[Pattern] = [
     {
         "score": 0.1,
-        "pattern": [{"TEXT": {"REGEX": r"\b(?:[A-Z]\d{7}[A-Z]|[A-Z]{2}\d{7})\b"}}],
+        "pattern": [{"TEXT": {"REGEX": r"(?i)\b(?:[A-Z]\d{7}[A-Z]|[A-Z]{2}\d{7})\b"}}],
     },
 ]
 # END GENERATED: patterns

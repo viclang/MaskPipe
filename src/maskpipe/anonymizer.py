@@ -176,7 +176,7 @@ class Anonymizer(Pipe):
             token_index = current_span.end
             span_index += 1
 
-        return "".join(new_tokens).rstrip()
+        return "".join(new_tokens)
 
     def from_bytes(
         self,

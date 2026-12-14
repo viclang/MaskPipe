@@ -12,7 +12,7 @@ _PATTERNS: list[Pattern] = [
         "pattern": [
             {
                 "TEXT": {
-                    "REGEX": r"(?<![\w-])[A-ZÄÖÜ]{1,3}\s[A-Z]{1,2}\s\d{1,4}[EH]?(?!\w)"
+                    "REGEX": r"(?i)(?<![\w-])[A-ZÄÖÜ]{1,3}\s[A-Z]{1,2}\s\d{1,4}[EH]?(?!\w)"
                 }
             }
         ],
@@ -20,9 +20,9 @@ _PATTERNS: list[Pattern] = [
     {
         "score": 0.3,
         "pattern": [
-            {"TEXT": {"REGEX": r"\b(?<![\w-])[A-ZÄÖÜ]{1,3}\b"}},
-            {"TEXT": {"REGEX": r"\b[A-Z]{1,2}\b"}},
-            {"TEXT": {"REGEX": r"\b\d{1,4}[EH]?(?!\w)\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b(?<![\w-])[A-ZÄÖÜ]{1,3}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b[A-Z]{1,2}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b\d{1,4}[EH]?(?!\w)\b"}},
         ],
     },
     {
@@ -30,7 +30,7 @@ _PATTERNS: list[Pattern] = [
         "pattern": [
             {
                 "TEXT": {
-                    "REGEX": r"(?<![\w-])[A-ZÄÖÜ]{1,3}-[A-Z]{1,2}-\d{1,4}[EH]?(?!\w)"
+                    "REGEX": r"(?i)(?<![\w-])[A-ZÄÖÜ]{1,3}-[A-Z]{1,2}-\d{1,4}[EH]?(?!\w)"
                 }
             }
         ],
@@ -38,11 +38,11 @@ _PATTERNS: list[Pattern] = [
     {
         "score": 0.3,
         "pattern": [
-            {"TEXT": {"REGEX": r"\b(?<![\w-])[A-ZÄÖÜ]{1,3}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b(?<![\w-])[A-ZÄÖÜ]{1,3}\b"}},
             {"TEXT": "-"},
-            {"TEXT": {"REGEX": r"\b[A-Z]{1,2}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b[A-Z]{1,2}\b"}},
             {"TEXT": "-"},
-            {"TEXT": {"REGEX": r"\b\d{1,4}[EH]?(?!\w)\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b\d{1,4}[EH]?(?!\w)\b"}},
         ],
     },
     {
@@ -50,7 +50,7 @@ _PATTERNS: list[Pattern] = [
         "pattern": [
             {
                 "TEXT": {
-                    "REGEX": r"(?<![\w-])[A-ZÄÖÜ]{1,3}-[A-Z]{1,2}\s\d{1,4}[EH]?(?!\w)"
+                    "REGEX": r"(?i)(?<![\w-])[A-ZÄÖÜ]{1,3}-[A-Z]{1,2}\s\d{1,4}[EH]?(?!\w)"
                 }
             }
         ],
@@ -58,35 +58,43 @@ _PATTERNS: list[Pattern] = [
     {
         "score": 0.3,
         "pattern": [
-            {"TEXT": {"REGEX": r"\b(?<![\w-])[A-ZÄÖÜ]{1,3}-[A-Z]{1,2}\b"}},
-            {"TEXT": {"REGEX": r"\b\d{1,4}[EH]?(?!\w)\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b(?<![\w-])[A-ZÄÖÜ]{1,3}-[A-Z]{1,2}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b\d{1,4}[EH]?(?!\w)\b"}},
         ],
     },
     {
         "score": 0.2,
         "pattern": [
-            {"TEXT": {"REGEX": r"(?<![\w-])[A-Z]{1,3}\s[A-Z]{1,2}\s\d{1,4}[EH]?(?!\w)"}}
+            {
+                "TEXT": {
+                    "REGEX": r"(?i)(?<![\w-])[A-Z]{1,3}\s[A-Z]{1,2}\s\d{1,4}[EH]?(?!\w)"
+                }
+            }
         ],
     },
     {
         "score": 0.2,
         "pattern": [
-            {"TEXT": {"REGEX": r"\b(?<![\w-])[A-Z]{1,3}\b"}},
-            {"TEXT": {"REGEX": r"\b[A-Z]{1,2}\b"}},
-            {"TEXT": {"REGEX": r"\b\d{1,4}[EH]?(?!\w)\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b(?<![\w-])[A-Z]{1,3}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b[A-Z]{1,2}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b\d{1,4}[EH]?(?!\w)\b"}},
         ],
     },
     {
         "score": 0.2,
         "pattern": [
-            {"TEXT": {"REGEX": r"(?<![\w-])[A-Z]{1,3}-[A-Z]{1,2}\s\d{1,4}[EH]?(?!\w)"}}
+            {
+                "TEXT": {
+                    "REGEX": r"(?i)(?<![\w-])[A-Z]{1,3}-[A-Z]{1,2}\s\d{1,4}[EH]?(?!\w)"
+                }
+            }
         ],
     },
     {
         "score": 0.2,
         "pattern": [
-            {"TEXT": {"REGEX": r"\b(?<![\w-])[A-Z]{1,3}-[A-Z]{1,2}\b"}},
-            {"TEXT": {"REGEX": r"\b\d{1,4}[EH]?(?!\w)\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b(?<![\w-])[A-Z]{1,3}-[A-Z]{1,2}\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b\d{1,4}[EH]?(?!\w)\b"}},
         ],
     },
 ]

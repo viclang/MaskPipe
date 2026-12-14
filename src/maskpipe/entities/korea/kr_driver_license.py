@@ -15,7 +15,7 @@ _PATTERNS: list[Pattern] = [
         "pattern": [
             {
                 "TEXT": {
-                    "REGEX": r"(?<!\d)(\d{2})[- ]?(\d{2})[- ]?(\d{6})[- ]?(\d{2})(?!\d)"
+                    "REGEX": r"(?i)(?<!\d)(\d{2})[- ]?(\d{2})[- ]?(\d{6})[- ]?(\d{2})(?!\d)"
                 }
             }
         ],
@@ -23,13 +23,13 @@ _PATTERNS: list[Pattern] = [
     {
         "score": 0.05,
         "pattern": [
-            {"TEXT": {"REGEX": r"\b(?<!\d)(\d{2})\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b(?<!\d)(\d{2})\b"}},
             {"TEXT": "-", "OP": "?"},
-            {"TEXT": {"REGEX": r"\b(\d{2})\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b(\d{2})\b"}},
             {"TEXT": "-", "OP": "?"},
-            {"TEXT": {"REGEX": r"\b(\d{6})\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b(\d{6})\b"}},
             {"TEXT": "-", "OP": "?"},
-            {"TEXT": {"REGEX": r"\b(\d{2})(?!\d)\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b(\d{2})(?!\d)\b"}},
         ],
     },
 ]

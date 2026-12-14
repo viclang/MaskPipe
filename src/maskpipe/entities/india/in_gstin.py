@@ -14,7 +14,7 @@ _PATTERNS: list[Pattern] = [
         "pattern": [
             {
                 "TEXT": {
-                    "REGEX": r"\b((?:0[1-9]|[1-3][0-7])[A-Za-z0-9]{10}[A-Za-z0-9]{1}Z[A-Za-z0-9]{1})\b"
+                    "REGEX": r"(?i)\b((?:0[1-9]|[1-3][0-7])[A-Za-z0-9]{10}[A-Za-z0-9]{1}Z[A-Za-z0-9]{1})\b"
                 }
             }
         ],
@@ -24,7 +24,7 @@ _PATTERNS: list[Pattern] = [
         "pattern": [
             {
                 "TEXT": {
-                    "REGEX": r"\b((?:0[1-9]|[1-3][0-7])[A-Za-z0-9]{11}Z[A-Za-z0-9]{1})\b"
+                    "REGEX": r"(?i)\b((?:0[1-9]|[1-3][0-7])[A-Za-z0-9]{11}Z[A-Za-z0-9]{1})\b"
                 }
             }
         ],
@@ -32,7 +32,7 @@ _PATTERNS: list[Pattern] = [
     {
         "score": 0.1,
         "pattern": [
-            {"TEXT": {"REGEX": r"\b([0-9]{2}[A-Za-z0-9]{11}Z[A-Za-z0-9]{1})\b"}}
+            {"TEXT": {"REGEX": r"(?i)\b([0-9]{2}[A-Za-z0-9]{11}Z[A-Za-z0-9]{1})\b"}}
         ],
     },
 ]

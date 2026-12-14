@@ -6,6 +6,8 @@ render.py consumes the entity; this file knows nothing about formatting.
 
 from __future__ import annotations
 
+import re
+import sys
 from dataclasses import dataclass
 from typing import Any, TypeVar
 
@@ -110,8 +112,18 @@ def _attach_patterns(
     entity: RecognizerEntity,
 ) -> None:
     patterns = []
+    ignore_case = bool(int(recognizer.global_regex_flags or 0) & re.IGNORECASE)
     for p in recognizer.patterns:
-        patterns.extend(converter.translate_pattern(p.regex, p.score))
+        translated = converter.translate_pattern(
+            p.regex, p.score, ignore_case=ignore_case
+        )
+        if not translated:
+            print(
+                f"warning: {type(recognizer).__name__} pattern {p.name!r} skipped: "
+                "Python's re cannot compile it",
+                file=sys.stderr,
+            )
+        patterns.extend(translated)
     entity.attach(PatternsComponent(patterns=patterns))
 
 

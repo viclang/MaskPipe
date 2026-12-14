@@ -14,12 +14,12 @@ _PATTERNS: list[Pattern] = [
         "pattern": [
             {
                 "TEXT": {
-                    "REGEX": r"\b[CFGHJKLMNPRTVWXYZ][CFGHJKLMNPRTVWXYZ0-9]{7}[0-9]\b"
+                    "REGEX": r"(?i)\b[CFGHJKLMNPRTVWXYZ][CFGHJKLMNPRTVWXYZ0-9]{7}[0-9]\b"
                 }
             }
         ],
     },
-    {"score": 0.5, "pattern": [{"TEXT": {"REGEX": r"\bT\d{8}\b"}}]},
+    {"score": 0.5, "pattern": [{"TEXT": {"REGEX": r"(?i)\bT\d{8}\b"}}]},
 ]
 # END GENERATED: patterns
 

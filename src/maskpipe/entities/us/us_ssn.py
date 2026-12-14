@@ -11,43 +11,43 @@ from maskpipe.entities.entity import ContextPattern, Entity, Pattern
 
 # BEGIN GENERATED: patterns
 _PATTERNS: list[Pattern] = [
-    {"score": 0.05, "pattern": [{"TEXT": {"REGEX": r"\b([0-9]{5})-([0-9]{4})\b"}}]},
+    {"score": 0.05, "pattern": [{"TEXT": {"REGEX": r"(?i)\b([0-9]{5})-([0-9]{4})\b"}}]},
     {
         "score": 0.05,
         "pattern": [
-            {"TEXT": {"REGEX": r"\b([0-9]{5})\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b([0-9]{5})\b"}},
             {"TEXT": "-"},
-            {"TEXT": {"REGEX": r"\b([0-9]{4})\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b([0-9]{4})\b"}},
         ],
     },
-    {"score": 0.05, "pattern": [{"TEXT": {"REGEX": r"\b([0-9]{3})-([0-9]{6})\b"}}]},
+    {"score": 0.05, "pattern": [{"TEXT": {"REGEX": r"(?i)\b([0-9]{3})-([0-9]{6})\b"}}]},
     {
         "score": 0.05,
         "pattern": [
-            {"TEXT": {"REGEX": r"\b([0-9]{3})\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b([0-9]{3})\b"}},
             {"TEXT": "-"},
-            {"TEXT": {"REGEX": r"\b([0-9]{6})\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b([0-9]{6})\b"}},
         ],
     },
     {
         "score": 0.05,
-        "pattern": [{"TEXT": {"REGEX": r"\b(([0-9]{3})-([0-9]{2})-([0-9]{4}))\b"}}],
+        "pattern": [{"TEXT": {"REGEX": r"(?i)\b(([0-9]{3})-([0-9]{2})-([0-9]{4}))\b"}}],
     },
-    {"score": 0.05, "pattern": [{"TEXT": {"REGEX": r"\b[0-9]{9}\b"}}]},
+    {"score": 0.05, "pattern": [{"TEXT": {"REGEX": r"(?i)\b[0-9]{9}\b"}}]},
     {
         "score": 0.5,
         "pattern": [
-            {"TEXT": {"REGEX": r"\b([0-9]{3})[- .]([0-9]{2})[- .]([0-9]{4})\b"}}
+            {"TEXT": {"REGEX": r"(?i)\b([0-9]{3})[- .]([0-9]{2})[- .]([0-9]{4})\b"}}
         ],
     },
     {
         "score": 0.5,
         "pattern": [
-            {"TEXT": {"REGEX": r"\b([0-9]{3})\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b([0-9]{3})\b"}},
             {"TEXT": {"IN": ["-", "."]}, "OP": "?"},
-            {"TEXT": {"REGEX": r"\b([0-9]{2})\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b([0-9]{2})\b"}},
             {"TEXT": {"IN": ["-", "."]}, "OP": "?"},
-            {"TEXT": {"REGEX": r"\b([0-9]{4})\b"}},
+            {"TEXT": {"REGEX": r"(?i)\b([0-9]{4})\b"}},
         ],
     },
 ]

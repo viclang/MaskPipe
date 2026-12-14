@@ -151,6 +151,7 @@ class Recognizer(Pipe):
     def match(self, doc: Doc) -> list[Span]:
         """Find all matches in the document."""
         spans: dict[tuple[int, int], Span] = {}
+        existing = self._existing_spans(doc)
 
         # Get matches from the main pattern matcher
         matches = list(self.matcher(doc)) + list(self.phrase_matcher(doc))
@@ -164,7 +165,7 @@ class Recognizer(Pipe):
             score = min(pattern_info.get("score", self.default_score), 1.0)
 
             key = (start, end)
-            if key in spans and spans[key]._.score >= score:
+            if key in spans and not self._outranks(label, score, spans[key]):
                 continue
 
             span = doc[start:end]
@@ -173,6 +174,8 @@ class Recognizer(Pipe):
             if isinstance(span_id, str):
                 span_id = doc.vocab.strings.add(span_id)
             span.id = span_id
+            if self._keep_existing(existing, span, score):
+                continue
             span._.score = score
             if self._validators and not self._is_valid(span):
                 continue
@@ -190,11 +193,13 @@ class Recognizer(Pipe):
                     if score <= 0.0:
                         score = self.default_score
 
-                    if key in spans and spans[key]._.score >= score:
+                    if key in spans and not self._outranks(label, score, spans[key]):
                         continue
 
                     span = doc[start:end]
                     span.label_ = label
+                    if self._keep_existing(existing, span, score):
+                        continue
                     span._.score = score
 
                     if self._validators and not self._is_valid(span):
@@ -305,6 +310,47 @@ class Recognizer(Pipe):
         """
         self._validators.update(validators)
 
+    def _outranks(self, label: str, score: float, current: Span) -> bool:
+        """Whether a candidate (label, score) should replace the span already
+        stored for the same tokens.
+
+        Higher confidence wins. At equal confidence, a label backed by a validator
+        (e.g. a checksum) beats one without, so a valid BSN is not labelled as a
+        generic NUMBER just because NUMBER was registered first.
+        """
+        candidate = (score, label in self._validators)
+        incumbent = (current._.score, current.label_ in self._validators)
+        return candidate > incumbent
+
+    def _existing_spans(self, doc: Doc) -> dict[tuple[int, int, str], Span]:
+        """The spans already on the doc that this recognizer will keep."""
+        if not self.spans_key or self.overwrite:
+            return {}
+        return {
+            (span.start, span.end, span.label_): span
+            for span in doc.spans.get(self.spans_key, [])
+        }
+
+    def _keep_existing(
+        self,
+        existing: dict[tuple[int, int, str], Span],
+        span: Span,
+        score: float,
+    ) -> bool:
+        """Whether the doc already holds a span for these tokens and this label.
+
+        spaCy shares custom attributes between spans with the same offsets and
+        label, so annotating such a span again would overwrite what it carries:
+        an external model's score, or a boost from context on an earlier run.
+        Keep that span instead, raising its score if this match is more confident.
+        """
+        current = existing.get((span.start, span.end, span.label_))
+        if current is None:
+            return False
+        if score > current._.score and self._is_valid(span):
+            current._.score = score
+        return True
+
     def _is_valid(self, span: Span) -> bool:
         return self._validators.get(span.label_, lambda x: True)(span)
 
@@ -410,6 +456,7 @@ class Recognizer(Pipe):
         deserializers = {
             "patterns": lambda p: self.add_patterns(srsly.read_jsonl(p)),  # ty:ignore[invalid-argument-type]
             "custom_matchers": lambda p: self.add_custom_matchers(read_pickle(p)),
+            "validators": lambda p: self.add_validators(read_pickle(p)),
         }
         util.from_disk(path, deserializers, exclude)  # ty:ignore[invalid-argument-type]
         return self

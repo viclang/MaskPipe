@@ -12,14 +12,16 @@ _PATTERNS: list[Pattern] = [
         "pattern": [
             {
                 "TEXT": {
-                    "REGEX": r"(?<![A-Z0-9a-z])[MmSsRrOoDd]\d{3}[A-Za-z]\d{4}(?![0-9])"
+                    "REGEX": r"(?i)(?<![A-Z0-9a-z])[MmSsRrOoDd]\d{3}[A-Za-z]\d{4}(?![0-9])"
                 }
             }
         ],
     },
     {
         "score": 0.05,
-        "pattern": [{"TEXT": {"REGEX": r"(?<![A-Z0-9a-z])[MmSsRrOoDd]\d{8}(?![0-9])"}}],
+        "pattern": [
+            {"TEXT": {"REGEX": r"(?i)(?<![A-Z0-9a-z])[MmSsRrOoDd]\d{8}(?![0-9])"}}
+        ],
     },
 ]
 # END GENERATED: patterns

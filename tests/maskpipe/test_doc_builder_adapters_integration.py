@@ -1,7 +1,13 @@
-"""Integration tests for DocBuilder adapter methods using real model packages.
+"""Contract tests: what real models return becomes spans unchanged.
 
-Each test is skipped when the required package is not installed.
-Install all with: uv sync --group dev
+The adapter tests elsewhere feed hand-written dicts in each model's output format.
+These run the real model, so a renamed key or a changed output shape shows up here.
+For every entity the model returns, the doc must hold exactly one span with the same
+text, label and score.
+
+They download models on first use, so they only run when selected:
+    uv run pytest -m models
+Each test is skipped when its package is not installed (uv sync --group dev).
 """
 
 import pytest
@@ -9,108 +15,75 @@ from spacy.lang.en import English
 
 from maskpipe.doc_builder import DocBuilder
 
+pytestmark = pytest.mark.models
+
 TEXT = "John Smith works at Google in New York."
+LABELS = ["person", "organization", "location"]
 
 
-def _nlp():
-    return English()
+def _spans(doc):
+    return sorted(
+        (span.text, span.label_, round(span._.score, 4)) for span in doc.spans["sc"]
+    )
 
 
-# --- GLiNER ---
-
-try:
-    from gliner import GLiNER
-
-    HAS_GLINER = True
-except ImportError:
-    HAS_GLINER = False
-
-skip_no_gliner = pytest.mark.skipif(not HAS_GLINER, reason="gliner not installed")
+def _as_found(entities, label_key, score_key):
+    return sorted(
+        (TEXT[e["start"] : e["end"]], e[label_key], round(float(e[score_key]), 4))
+        for e in entities
+    )
 
 
-@skip_no_gliner
-def test_with_gliner_integration():
-    model = GLiNER.from_pretrained("urchade/gliner_small-v2.1")
-    entities = model.predict_entities(TEXT, ["person", "organization", "location"])
-    doc = DocBuilder(_nlp(), TEXT).with_gliner(entities).build()
-    spans = doc.spans["sc"]
-    assert len(spans) > 0
-    assert all(isinstance(s.label_, str) and s.label_ for s in spans)
-    assert all(0.0 <= s._.score <= 1.0 for s in spans)
+def test_every_gliner_entity_becomes_one_span():
+    gliner = pytest.importorskip("gliner")
+    model = gliner.GLiNER.from_pretrained("urchade/gliner_small-v2.1")
+    entities = model.predict_entities(TEXT, LABELS)
+    expected = _as_found(entities, "label", "score")
+    assert expected, "the model found nothing, so there is nothing to compare"
+
+    doc = DocBuilder(English(), TEXT).with_gliner(entities).build()
+
+    assert _spans(doc) == expected
 
 
-# --- HuggingFace Transformers ---
-
-try:
-    from transformers import pipeline as hf_pipeline
-
-    HAS_TRANSFORMERS = True
-except ImportError:
-    HAS_TRANSFORMERS = False
-
-skip_no_transformers = pytest.mark.skipif(
-    not HAS_TRANSFORMERS, reason="transformers not installed"
-)
-
-
-@skip_no_transformers
-def test_with_transformers_integration():
-    ner = hf_pipeline(
+def test_every_transformers_entity_becomes_one_span():
+    transformers = pytest.importorskip("transformers")
+    ner = transformers.pipeline(
         "ner", model="dslim/distilbert-NER", aggregation_strategy="simple"
     )
     entities = ner(TEXT)
-    doc = DocBuilder(_nlp(), TEXT).with_transformers(entities).build()
-    spans = doc.spans["sc"]
-    assert len(spans) > 0
-    assert all(isinstance(s.label_, str) and s.label_ for s in spans)
-    assert all(0.0 <= s._.score <= 1.0 for s in spans)
+    expected = _as_found(entities, "entity_group", "score")
+    assert expected, "the model found nothing, so there is nothing to compare"
+
+    doc = DocBuilder(English(), TEXT).with_transformers(entities).build()
+
+    assert _spans(doc) == expected
 
 
-# --- GLiNER2 ---
-
-try:
-    from gliner2 import GLiNER2
-
-    HAS_GLINER2 = True
-except ImportError:
-    HAS_GLINER2 = False
-
-skip_no_gliner2 = pytest.mark.skipif(not HAS_GLINER2, reason="gliner2 not installed")
-
-
-@skip_no_gliner2
-def test_with_gliner2_integration():
-    model = GLiNER2.from_pretrained("fastino/gliner2-base-v1")
+def test_every_gliner2_entity_becomes_one_span():
+    gliner2 = pytest.importorskip("gliner2")
+    model = gliner2.GLiNER2.from_pretrained("fastino/gliner2-base-v1")
     result = model.extract_entities(
-        TEXT,
-        ["person", "organization", "location"],
-        include_confidence=True,
-        include_spans=True,
+        TEXT, LABELS, include_confidence=True, include_spans=True
     )
-    doc = DocBuilder(_nlp(), TEXT).with_gliner2(result).build()
-    spans = doc.spans["sc"]
-    assert len(spans) > 0
-    assert all(isinstance(s.label_, str) and s.label_ for s in spans)
-    assert all(0.0 <= s._.score <= 1.0 for s in spans)
+    expected = sorted(
+        (TEXT[e["start"] : e["end"]], label, round(float(e["confidence"]), 4))
+        for label, found in result["entities"].items()
+        for e in found
+    )
+    assert expected, "the model found nothing, so there is nothing to compare"
+
+    doc = DocBuilder(English(), TEXT).with_gliner2(result).build()
+
+    assert _spans(doc) == expected
 
 
-# --- OpenMed ---
+def test_every_openmed_entity_becomes_one_span():
+    openmed = pytest.importorskip("openmed")
+    result = openmed.extract_pii(TEXT, "OpenMed/OpenMed-PII-ClinicalE5-Small-33M-v1")
+    expected = _as_found(result.to_dict()["entities"], "label", "confidence")
+    assert expected, "the model found nothing, so there is nothing to compare"
 
-try:
-    from openmed import extract_pii
+    doc = DocBuilder(English(), TEXT).with_openmed(result).build()
 
-    HAS_OPENMED = True
-except ImportError:
-    HAS_OPENMED = False
-
-skip_no_openmed = pytest.mark.skipif(not HAS_OPENMED, reason="openmed not installed")
-
-
-@skip_no_openmed
-def test_with_openmed_integration():
-    result = extract_pii(TEXT, "OpenMed/OpenMed-PII-ClinicalE5-Small-33M-v1")
-    doc = DocBuilder(_nlp(), TEXT).with_openmed(result).build()
-    spans = doc.spans["sc"]
-    assert len(spans) > 0
-    assert all(isinstance(s.label_, str) and s.label_ for s in spans)
-    assert all(0.0 <= s._.score <= 1.0 for s in spans)
+    assert _spans(doc) == expected
